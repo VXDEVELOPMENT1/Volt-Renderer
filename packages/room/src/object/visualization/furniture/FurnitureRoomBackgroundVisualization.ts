@@ -15,8 +15,14 @@ export class FurnitureRoomBackgroundVisualization extends FurnitureBrandedImageV
 
         if(!texture) return;
 
-        // AIR FurnitureRoomBackgroundVisualization: offsets for the full image at size 64 and its half at size 32.
-        this._imageOffsets = new Map([ [ 64, this.createImageOffset(texture.width, texture.height) ], [ 32, this.createImageOffset((texture.width / 2), (texture.height / 2)) ] ]);
+        this._imageOffsets = new Map();
+
+        for(const scale of [ 64, 32 ])
+        {
+            const factor = this.getImageFactor(scale);
+
+            this._imageOffsets.set(scale, this.createImageOffset(texture.width * factor, texture.height * factor));
+        }
     }
 
     private createImageOffset(width: number, height: number): DirectionalOffsetData
