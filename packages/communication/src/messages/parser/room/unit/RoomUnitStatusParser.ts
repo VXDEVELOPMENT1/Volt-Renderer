@@ -57,6 +57,7 @@ export class RoomUnitStatusParser implements IMessageParser
         const direction = ((wrapper.readInt() % 8) * 45);
         const jumpingPower = wrapper.readInt();
         const actions = wrapper.readString();
+        const roomGroupRole = wrapper.readInt();
 
         let targetX = 0;
         let targetY = 0;
@@ -114,7 +115,7 @@ export class RoomUnitStatusParser implements IMessageParser
                 statusActions.push(new RoomUnitStatusAction(parts[0], parts[1]));
             }
 
-            this._statuses.push(new RoomUnitStatusMessage(unitId, x, y, z, height, headDirection, direction, targetX, targetY, targetZ, didMove, canStandUp, statusActions, jumpingPower));
+            this._statuses.push(new RoomUnitStatusMessage(unitId, x, y, z, height, headDirection, direction, targetX, targetY, targetZ, didMove, canStandUp, statusActions, jumpingPower, roomGroupRole));
         }
     }
 

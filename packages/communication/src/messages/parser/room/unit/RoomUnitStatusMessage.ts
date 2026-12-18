@@ -16,8 +16,9 @@ export class RoomUnitStatusMessage
     private _canStandUp: boolean;
     private _actions: RoomUnitStatusAction[];
     private _jumpingPower: number;
+    private _roomGroupRole: number;
 
-    constructor(id: number, x: number, y: number, z: number, height: number, headDirection: number, direction: number, targetX: number = 0, targetY: number = 0, targetZ: number = 0, didMove: boolean, canStandUp: boolean, actions: RoomUnitStatusAction[], jumpingPower: number)
+    constructor(id: number, x: number, y: number, z: number, height: number, headDirection: number, direction: number, targetX: number = 0, targetY: number = 0, targetZ: number = 0, didMove: boolean, canStandUp: boolean, actions: RoomUnitStatusAction[], jumpingPower: number, roomGroupRole: number = 0)
     {
         this._id = id;
         this._x = x;
@@ -33,6 +34,7 @@ export class RoomUnitStatusMessage
         this._canStandUp = canStandUp;
         this._actions = actions || [];
         this._jumpingPower = jumpingPower;
+        this._roomGroupRole = roomGroupRole;
     }
 
     public get id(): number
@@ -103,5 +105,10 @@ export class RoomUnitStatusMessage
     public get jumpingPower(): number
     {
         return this._jumpingPower;
+    }
+
+    public get roomGroupRole(): number
+    {
+        return this._roomGroupRole;
     }
 }

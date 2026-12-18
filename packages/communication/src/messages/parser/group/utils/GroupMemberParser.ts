@@ -9,6 +9,7 @@ export class GroupRank
     public static readonly DELETED: number = 4;
     /** AIR 13: a member blocked by a group admin (same rank value the official client calls `blocked`). */
     public static readonly BLOCKED: number = 4;
+    public static readonly INVITED: number = 5;
 }
 
 export class GroupMemberParser
@@ -18,6 +19,7 @@ export class GroupMemberParser
     private _name: string;
     private _figure: string;
     private _joinedAt: string;
+    private _invitationId: number;
 
     constructor(wrapper: IMessageDataWrapper)
     {
@@ -34,6 +36,7 @@ export class GroupMemberParser
         this._name = null;
         this._figure = null;
         this._joinedAt = null;
+        this._invitationId = 0;
 
         return true;
     }
@@ -47,6 +50,8 @@ export class GroupMemberParser
         this._name = wrapper.readString();
         this._figure = wrapper.readString();
         this._joinedAt = wrapper.readString();
+
+        if(this._rank === GroupRank.INVITED) this._invitationId = wrapper.readInt();
 
         return true;
     }
@@ -74,5 +79,10 @@ export class GroupMemberParser
     public get joinedAt(): string
     {
         return this._joinedAt;
+    }
+
+    public get invitationId(): number
+    {
+        return this._invitationId;
     }
 }

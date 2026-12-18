@@ -18,6 +18,8 @@ export class UserSettingsParser implements IMessageParser
     private _chatBubbleWidth: number;
     private _chatScrollSpeed: number;
     private _onlineIndicatorPreference: number;
+    private _keyboardLayout: number;
+    private _wiredVolume: number;
     private _profileVisible: boolean;
     private _fontScale: number;
     private _wiredStylePreference: string;
@@ -42,6 +44,8 @@ export class UserSettingsParser implements IMessageParser
         this._chatBubbleWidth = 1;
         this._chatScrollSpeed = 1;
         this._onlineIndicatorPreference = 0;
+        this._keyboardLayout = 0;
+        this._wiredVolume = -1;
         this._profileVisible = true;
         this._fontScale = 0;
         this._wiredStylePreference = '';
@@ -126,6 +130,20 @@ export class UserSettingsParser implements IMessageParser
             if(wrapper.remainingBytes < 4) return false;
 
             this._onlineIndicatorPreference = wrapper.readInt();
+        }
+
+        if(wrapper.remainingBytes > 0)
+        {
+            if(wrapper.remainingBytes < 4) return false;
+
+            this._keyboardLayout = wrapper.readInt();
+        }
+
+        if(wrapper.remainingBytes > 0)
+        {
+            if(wrapper.remainingBytes < 4) return false;
+
+            this._wiredVolume = wrapper.readInt();
         }
 
         if(wrapper.remainingBytes !== 0) return false;
@@ -213,6 +231,18 @@ export class UserSettingsParser implements IMessageParser
     public get onlineIndicatorPreference(): number
     {
         return this._onlineIndicatorPreference;
+    }
+
+    /** 0 QWERTY, 1 AZERTY, 2 QWERTZ. */
+    public get keyboardLayout(): number
+    {
+        return this._keyboardLayout;
+    }
+
+    /** -1 when the account has no wired volume yet. */
+    public get wiredVolume(): number
+    {
+        return this._wiredVolume;
     }
 
     public get profileVisible(): boolean

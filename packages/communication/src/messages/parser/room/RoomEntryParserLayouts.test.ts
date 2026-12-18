@@ -82,7 +82,7 @@ describe('room entry parsers (AIR WIN63-202610131318-860371703)', () =>
             [ 'int', 3 ],
             ...common(7, 'Dennis', 1, 1),
             [ 'string', 'm' ], [ 'int', 9 ], [ 'int', 0 ], [ 'string', 'Club' ], [ 'string', '' ], [ 'int', 12 ],
-            [ 'bool', false ], [ 'int', 5 ],
+            [ 'bool', false ], [ 'int', 5 ], [ 'int', 0 ],
             ...common(10, 'Rex', 2, 2),
             [ 'int', 13 ], [ 'int', 7 ], [ 'string', 'Dennis' ], [ 'int', 1 ], [ 'bool', true ], [ 'bool', false ],
             [ 'bool', false ], [ 'bool', false ], [ 'bool', false ], [ 'bool', false ], [ 'int', 6 ], [ 'string', '' ],

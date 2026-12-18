@@ -74,6 +74,7 @@ export class RoomUnitParser implements IMessageParser
                 user.activityPoints = wrapper.readInt();
                 user.isModerator = wrapper.readBoolean();
                 user.badgesRank = wrapper.readInt();
+                user.roomGroupRole = wrapper.readInt();
             }
 
             else if(type === 2)

@@ -38,6 +38,11 @@ export type WiredEditorContext =
     | { type: 6; placeholders: { roomId: number; roomName: string; name: string }[] }
     | { type: 7; placeholderNames: string[]; capturerNames: string[] }
     | { type: 8; overlayInstanceId: number; physicalTileX: number; physicalTileY: number; totalCandidateCount: number; choices: IWiredLeaderboardChoice[] }
+    | { type: 9; groups: { groupId: number; name: string }[] }
+    | { type: 10; inputs: string[] }
+    | { type: 11; options: { id: number; text: string; enabled: boolean }[] }
+    | { type: 12; speechVisible: boolean }
+    | { type: 13; values: number[] }
     | { type: typeof UnreleasedHabboHeaders.WIRED_EDITOR_CONTEXT_BUTTON_IDS; buttonIds: string[] };
 
 /** `package_127.VariableLeaderboardChoice`. */
@@ -52,7 +57,7 @@ export interface IWiredLeaderboardChoice
 
 export function readWiredContexts(wrapper: IMessageDataWrapper): WiredEditorContext[]
 {
-    return Array.from({ length: readWiredCount(wrapper, 9) }, () =>
+    return Array.from({ length: readWiredCount(wrapper, 15) }, () =>
     {
         const type = wrapper.readInt();
         switch(type)
@@ -100,6 +105,11 @@ export function readWiredContexts(wrapper: IMessageDataWrapper): WiredEditorCont
                 }));
                 return { type, overlayInstanceId, physicalTileX, physicalTileY, totalCandidateCount, choices };
             }
+            case 9: return { type, groups: Array.from({ length: readWiredCount(wrapper) }, () => ({ groupId: wrapper.readInt(), name: wrapper.readString() })) };
+            case 10: return { type, inputs: Array.from({ length: readWiredCount(wrapper) }, () => wrapper.readString()) };
+            case 11: return { type, options: Array.from({ length: readWiredCount(wrapper) }, () => ({ id: wrapper.readInt(), text: wrapper.readString(), enabled: wrapper.readBoolean() })) };
+            case 12: return { type, speechVisible: wrapper.readBoolean() };
+            case 13: return { type, values: readWiredInts(wrapper) };
             case UnreleasedHabboHeaders.WIRED_EDITOR_CONTEXT_BUTTON_IDS:
                 return { type, buttonIds: Array.from({ length: readWiredCount(wrapper) }, () => wrapper.readString()) };
             default: throw new Error('Unsupported Wired context');

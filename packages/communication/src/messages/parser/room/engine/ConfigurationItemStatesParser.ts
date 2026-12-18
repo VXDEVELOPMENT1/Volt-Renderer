@@ -14,6 +14,7 @@ export class ConfigurationItemStatesParser implements IMessageParser
     private _freeFurniMovementsEnabled: boolean;
     private _invisibleFurni: boolean;
     private _fifthFlag: boolean;
+    private _cameraDisabled: boolean;
 
     public flush(): boolean
     {
@@ -22,6 +23,7 @@ export class ConfigurationItemStatesParser implements IMessageParser
         this._freeFurniMovementsEnabled = false;
         this._invisibleFurni = false;
         this._fifthFlag = false;
+        this._cameraDisabled = false;
 
         return true;
     }
@@ -39,6 +41,7 @@ export class ConfigurationItemStatesParser implements IMessageParser
 
         // The server sends a fifth byte. The official client ignores it; it is kept for completeness.
         this._fifthFlag = wrapper.bytesAvailable ? wrapper.readBoolean() : false;
+        this._cameraDisabled = wrapper.bytesAvailable ? wrapper.readBoolean() : false;
 
         return true;
     }
@@ -67,5 +70,10 @@ export class ConfigurationItemStatesParser implements IMessageParser
     public get fifthFlag(): boolean
     {
         return this._fifthFlag;
+    }
+
+    public get cameraDisabled(): boolean
+    {
+        return this._cameraDisabled;
     }
 }

@@ -2,7 +2,7 @@ import { ClientDeviceCategoryEnum, ClientPlatformEnum, IMessageComposer } from '
 
 export class ClientHelloMessageComposer implements IMessageComposer<ConstructorParameters<typeof ClientHelloMessageComposer>>
 {
-    public static readonly BUILD = 'WIN63-202611201617-120873662';
+    public static readonly BUILD = 'WIN63-202612171457-167960893';
 
     private _data: ConstructorParameters<typeof ClientHelloMessageComposer>;
 

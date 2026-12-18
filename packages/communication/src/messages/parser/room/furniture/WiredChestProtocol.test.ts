@@ -19,7 +19,7 @@ import { WIRED_TRADE_REQUIREMENT_ANY_COINS, WIRED_TRADE_REQUIREMENT_RULES, WIRED
 import { WiredTransactionFailMessageParser } from './WiredTransactionFailMessageParser';
 import { WIRED_TRANSACTION_SUCCESS_DEPOSIT, WIRED_TRANSACTION_SUCCESS_REWARD, WiredTransactionSuccessMessageParser } from './WiredTransactionSuccessMessageParser';
 
-// Ids: AIR WIN63-202611201617-120873662. Field orders: the WIN63-202610131318-860371703 classes
+// Ids: AIR WIN63-202612171457-167960893. Field orders: the WIN63-202610131318-860371703 classes
 // named in PlusEMU reviews/chest-protocol-map.md.
 
 const hex = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2, '0')).join('');
@@ -83,15 +83,15 @@ describe('wired chest AIR protocol (build 202610201032 ids)', () =>
     {
         const messages = new VoltMessages();
         const outgoing: [number, unknown][] = [
-            [2781, ChestOpenComposer], [349, ChestCloseComposer], [1372, ChestStartDepositComposer], [1997, ChestWithdrawAllComposer],
-            [713, ChestWithdrawFurniComposer], [447, ChestWithdrawCoinsComposer], [3684, ChestSaveSettingsComposer],
-            [2249, ChestSaveOptionsComposer], [1754, ChestSaveNotificationsComposer], [3620, ChestUpgradeCapacityComposer],
-            [663, WiredChestLockComposer], [339, WiredTradeOfferItemsComposer], [2164, WiredTradeAcceptComposer], [742, WiredTradeCancelComposer]
+            [1749, ChestOpenComposer], [2809, ChestCloseComposer], [474, ChestStartDepositComposer], [298, ChestWithdrawAllComposer],
+            [3413, ChestWithdrawFurniComposer], [2729, ChestWithdrawCoinsComposer], [2548, ChestSaveSettingsComposer],
+            [1078, ChestSaveOptionsComposer], [2535, ChestSaveNotificationsComposer], [660, ChestUpgradeCapacityComposer],
+            [1593, WiredChestLockComposer], [874, WiredTradeOfferItemsComposer], [2342, WiredTradeAcceptComposer], [3168, WiredTradeCancelComposer]
         ];
         const incoming: [number, unknown][] = [
-            [1350, ChestOpenEvent], [1401, ChestSettingsUpdatedEvent], [2773, ChestUpgradeResultEvent], [2054, ChestCoinsEvent],
-            [3562, ChestFurniChunkEvent], [2991, ChestFurniUpdateEvent], [3412, WiredTransactionFailEvent], [1320, WiredTransactionSuccessEvent],
-            [391, WiredTradeErrorEvent], [1583, WiredTradeOpenEvent], [317, WiredTradeItemsEvent], [2948, WiredTradeCancelledEvent], [1883, WiredTradeCompletedEvent]
+            [1270, ChestOpenEvent], [1542, ChestSettingsUpdatedEvent], [23, ChestUpgradeResultEvent], [149, ChestCoinsEvent],
+            [1868, ChestFurniChunkEvent], [504, ChestFurniUpdateEvent], [1382, WiredTransactionFailEvent], [652, WiredTransactionSuccessEvent],
+            [3645, WiredTradeErrorEvent], [333, WiredTradeOpenEvent], [26, WiredTradeItemsEvent], [2537, WiredTradeCancelledEvent], [2014, WiredTradeCompletedEvent]
         ];
 
         for(const [header, composer] of outgoing) expect(messages.composers.get(header), `outgoing ${ header }`).toBe(composer);

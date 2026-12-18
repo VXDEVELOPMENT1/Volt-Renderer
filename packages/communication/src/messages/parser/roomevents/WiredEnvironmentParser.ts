@@ -4,11 +4,15 @@ export class WiredEnvironmentParser implements IMessageParser
 {
     private _hasClickUserWired: boolean;
     private _enabledAchievements: string[];
+    private _listenedUIInputs: string[];
+    private _hasCustomInputUI: boolean;
 
     public flush(): boolean
     {
         this._hasClickUserWired = false;
         this._enabledAchievements = [];
+        this._listenedUIInputs = [];
+        this._hasCustomInputUI = false;
 
         return true;
     }
@@ -27,6 +31,16 @@ export class WiredEnvironmentParser implements IMessageParser
             for(let i = 0; i < totalAchievements; i++) this._enabledAchievements.push(wrapper.readString());
         }
 
+        this._listenedUIInputs = [];
+
+        if(!wrapper.bytesAvailable) return true;
+
+        const totalInputs = wrapper.readInt();
+
+        for(let i = 0; i < totalInputs; i++) this._listenedUIInputs.push(wrapper.readString());
+
+        this._hasCustomInputUI = (wrapper.bytesAvailable && wrapper.readBoolean());
+
         return true;
     }
 
@@ -38,5 +52,15 @@ export class WiredEnvironmentParser implements IMessageParser
     public get enabledAchievements(): string[]
     {
         return this._enabledAchievements;
+    }
+
+    public get listenedUIInputs(): string[]
+    {
+        return this._listenedUIInputs;
+    }
+
+    public get hasCustomInputUI(): boolean
+    {
+        return this._hasCustomInputUI;
     }
 }

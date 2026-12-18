@@ -33,6 +33,7 @@ export class UserMessageData
     private _botSkills: number[] = [];
     private _isModerator: boolean = false;
     private _badgesRank: number = -1;
+    private _roomGroupRole: number = 0;
     private _roomEntryMethod: string = 'unknown';
     private _roomEntryTeleportId: number = 0;
     private _isReadOnly: boolean = false;
@@ -423,6 +424,19 @@ export class UserMessageData
         if(!this._isReadOnly)
         {
             this._badgesRank = value;
+        }
+    }
+
+    public get roomGroupRole(): number
+    {
+        return this._roomGroupRole;
+    }
+
+    public set roomGroupRole(value: number)
+    {
+        if(!this._isReadOnly)
+        {
+            this._roomGroupRole = value;
         }
     }
 

@@ -12,6 +12,7 @@ export class RoomUnitChatParser implements IMessageParser
     private _receiverRoomIndex: number;
     private _hideUsername: boolean;
     private _location: { x: number; y: number } = null;
+    private _speechIndicatorColor: number = -1;
 
     public flush(): boolean
     {
@@ -25,6 +26,7 @@ export class RoomUnitChatParser implements IMessageParser
         this._receiverRoomIndex = -1;
         this._hideUsername = false;
         this._location = null;
+        this._speechIndicatorColor = -1;
 
         return true;
     }
@@ -48,6 +50,7 @@ export class RoomUnitChatParser implements IMessageParser
         this._bubbleWidthOverride = (wrapper.bytesAvailable ? wrapper.readInt() : -1);
         this._hideUsername = (wrapper.bytesAvailable ? wrapper.readBoolean() : false);
         this._location = (wrapper.bytesAvailable ? { x: wrapper.readInt(), y: wrapper.readInt() } : null);
+        this._speechIndicatorColor = (wrapper.bytesAvailable ? wrapper.readInt() : -1);
 
         return true;
     }
@@ -123,5 +126,10 @@ export class RoomUnitChatParser implements IMessageParser
     public get location(): { x: number; y: number }
     {
         return this._location;
+    }
+
+    public get speechIndicatorColor(): number
+    {
+        return this._speechIndicatorColor;
     }
 }
