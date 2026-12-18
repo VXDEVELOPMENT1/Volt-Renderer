@@ -5,6 +5,7 @@ export class GroupSettingsParser implements IMessageParser
 {
     private _roomId: number;
     private _roomName: string;
+    private _isOwner: boolean;
     private _id: number;
     private _title: string;
     private _description: string;
@@ -20,6 +21,7 @@ export class GroupSettingsParser implements IMessageParser
     {
         this._roomId = 0;
         this._roomName = null;
+        this._isOwner = false;
         this._id = 0;
         this._title = null;
         this._description = null;
@@ -49,7 +51,7 @@ export class GroupSettingsParser implements IMessageParser
             wrapper.readBoolean();
         }
 
-        wrapper.readBoolean();
+        this._isOwner = wrapper.readBoolean();
 
         this._id = wrapper.readInt();
         this._title = wrapper.readString();
@@ -93,6 +95,11 @@ export class GroupSettingsParser implements IMessageParser
     public get roomName(): string
     {
         return this._roomName;
+    }
+
+    public get isOwner(): boolean
+    {
+        return this._isOwner;
     }
 
     public get id(): number

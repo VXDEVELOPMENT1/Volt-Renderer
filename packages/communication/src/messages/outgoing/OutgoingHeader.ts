@@ -1,5 +1,3 @@
-import { UnreleasedHabboHeaders } from '../UnreleasedHabboHeaders';
-
 export class OutgoingHeader
 {
     public static ROOM_WALK_PREVIEW = 6298;
@@ -107,7 +105,14 @@ export class OutgoingHeader
     public static GROUP_SAVE_PREFERENCES = 1407;
     public static GROUP_BADGES = 239;
     public static GROUP_UNBLOCK_MEMBER = 2406;
-    public static GROUP_INVITATION_REPLY = UnreleasedHabboHeaders.GROUP_INVITATION_REPLY;
+    public static GET_GROUP_LIST = 2562;
+    public static RESPOND_TO_GROUP_INVITATION = 187;
+    public static REJECT_ALL_GROUP_INVITATIONS = 757;
+    public static CANCEL_GROUP_INVITATION = 2411;
+    public static GET_GROUP_INVITATION_SETTINGS = 2755;
+    public static SET_GROUP_INVITATION_SETTINGS = 2041;
+    public static INVITE_USER_TO_GROUP = 2711;
+    public static INVITE_ROOM_USER_TO_GROUP = 1451;
     public static GET_BADGE_POINTS_LIMITS = 3967;
     public static REQUESTABADGE = 1962;
     public static GETISBADGEREQUESTFULFILLED = 1311;

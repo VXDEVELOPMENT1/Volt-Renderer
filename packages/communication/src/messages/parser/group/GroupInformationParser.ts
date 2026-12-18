@@ -3,6 +3,7 @@ import { IMessageDataWrapper, IMessageParser } from '@volt/api';
 export class GroupInformationParser implements IMessageParser
 {
     private _id: number;
+    private _isGuild: boolean;
     private _type: number;
     private _title: string;
     private _description: string;
@@ -24,6 +25,7 @@ export class GroupInformationParser implements IMessageParser
     public flush(): boolean
     {
         this._id = 0;
+        this._isGuild = false;
         this._type = 0;
         this._title = null;
         this._description = null;
@@ -50,7 +52,7 @@ export class GroupInformationParser implements IMessageParser
         if(!wrapper) return false;
 
         this._id = wrapper.readInt();
-        wrapper.readBoolean();
+        this._isGuild = wrapper.readBoolean();
         this._type = wrapper.readInt();
         this._title = wrapper.readString();
         this._description = wrapper.readString();
@@ -75,6 +77,11 @@ export class GroupInformationParser implements IMessageParser
     public get id(): number
     {
         return this._id;
+    }
+
+    public get isGuild(): boolean
+    {
+        return this._isGuild;
     }
 
     public get type(): number

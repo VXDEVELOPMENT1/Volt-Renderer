@@ -49,7 +49,7 @@ import { ActiveDailyTasksMessageEvent, ClaimDailyTaskMessageComposer, ClaimRewar
 import { TreasureHuntFirstWinnerMessageEvent, TreasureHuntFailMessageEvent, TreasureHuntUpdateMessageEvent } from './messages';
 import { SelfDonationResultMessageEvent, SelfDonationMessageComposer } from './messages';
 import { WiredAllVariableHoldersEvent, WiredDeleteAllVariableHoldersComposer, WiredGetAllVariableHoldersComposer, WiredGetUserPermanentVariablesComposer, WiredGetVariableOwnersPageComposer, WiredMenuErrorEvent, WiredSetUserPermanentVariableComposer, WiredSetUserPermanentVariableResultEvent, WiredUserPermanentVariablesEvent, WiredUserVariablesListEvent } from './messages';
-import { GroupInvitationEvent, GroupInvitationReplyComposer } from './messages';
+import { CancelGroupInvitationComposer, GetGroupInvitationSettingsComposer, GetGroupListComposer, GroupInvitationActionResultEvent, GroupInvitationChangedEvent, GroupInvitationCountEvent, GroupInvitationSentEvent, GroupInvitationSettingsEvent, GroupListResultEvent, InviteRoomUserToGroupComposer, InviteUserToGroupComposer, RejectAllGroupInvitationsComposer, RespondToGroupInvitationComposer, SetGroupInvitationSettingsComposer } from './messages';
 import { WiredClickFurniResponseEvent, WiredContextMenuClickComposer } from './messages';
 import { WiredUICloseComposer, WiredUICloseEvent, WiredUIConfigurationEvent, WiredUIGetConfigurationComposer, WiredUIInputComposer, WiredUIInputResultEvent, WiredUIOpenConfigurationEvent, WiredUIShowEvent, WiredUIUpdateConfigurationComposer, WiredUIUpdateResultEvent } from './messages';
 export class VoltMessages implements IMessageConfiguration
@@ -287,7 +287,12 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.GROUP_MEMBERSHIP_REQUESTED, GroupMembershipRequestedMessageEvent);
         this._events.set(IncomingHeader.GROUP_DETAILS_CHANGED, GroupDetailsChangedMessageEvent);
         this._events.set(IncomingHeader.GROUP_HABBO_JOIN_FAILED, HabboGroupJoinFailedMessageEvent);
-        this._events.set(IncomingHeader.GROUP_INVITATION, GroupInvitationEvent);
+        this._events.set(IncomingHeader.GROUP_LIST_RESULT, GroupListResultEvent);
+        this._events.set(IncomingHeader.GROUP_INVITATION_ACTION_RESULT, GroupInvitationActionResultEvent);
+        this._events.set(IncomingHeader.GROUP_INVITATION_COUNT, GroupInvitationCountEvent);
+        this._events.set(IncomingHeader.GROUP_INVITATION_CHANGED, GroupInvitationChangedEvent);
+        this._events.set(IncomingHeader.GROUP_INVITATION_SETTINGS, GroupInvitationSettingsEvent);
+        this._events.set(IncomingHeader.GROUP_INVITATION_SENT, GroupInvitationSentEvent);
 
         // GROUP FORUMS
         this._events.set(IncomingHeader.GROUP_FORUM_DATA, ForumDataMessageEvent);
@@ -1131,7 +1136,14 @@ export class VoltMessages implements IMessageConfiguration
         this._composers.set(OutgoingHeader.GROUP_BADGES, GetHabboGroupBadgesMessageComposer);
         this._composers.set(OutgoingHeader.APPROVE_ALL_MEMBERSHIP_REQUESTS, ApproveAllMembershipRequestsMessageComposer);
         this._composers.set(OutgoingHeader.GROUP_UNBLOCK_MEMBER, UnblockGroupMemberMessageComposer);
-        this._composers.set(OutgoingHeader.GROUP_INVITATION_REPLY, GroupInvitationReplyComposer);
+        this._composers.set(OutgoingHeader.GET_GROUP_LIST, GetGroupListComposer);
+        this._composers.set(OutgoingHeader.RESPOND_TO_GROUP_INVITATION, RespondToGroupInvitationComposer);
+        this._composers.set(OutgoingHeader.REJECT_ALL_GROUP_INVITATIONS, RejectAllGroupInvitationsComposer);
+        this._composers.set(OutgoingHeader.CANCEL_GROUP_INVITATION, CancelGroupInvitationComposer);
+        this._composers.set(OutgoingHeader.GET_GROUP_INVITATION_SETTINGS, GetGroupInvitationSettingsComposer);
+        this._composers.set(OutgoingHeader.SET_GROUP_INVITATION_SETTINGS, SetGroupInvitationSettingsComposer);
+        this._composers.set(OutgoingHeader.INVITE_USER_TO_GROUP, InviteUserToGroupComposer);
+        this._composers.set(OutgoingHeader.INVITE_ROOM_USER_TO_GROUP, InviteRoomUserToGroupComposer);
 
         // NAVIGATOR
         this._composers.set(OutgoingHeader.ROOM_FAVORITE, AddFavouriteRoomMessageComposer);

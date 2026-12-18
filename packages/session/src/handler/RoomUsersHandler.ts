@@ -1,5 +1,5 @@
 import { IConnection, IRoomHandlerListener, IRoomUserData } from '@volt/api';
-import { BotErrorEvent, ConfirmBreedingRequestEvent, ConfirmBreedingResultEvent, DoorbellMessageEvent, FavoriteMembershipUpdateMessageEvent, NestBreedingSuccessEvent, NewFriendRequestEvent, PetBreedingMessageEvent, PetBreedingResultEvent, PetFigureUpdateEvent, PetInfoEvent, PetLevelUpdateMessageEvent, PetPlacingErrorEvent, PetStatusUpdateEvent, RoomUnitDanceEvent, RoomUnitEvent, RoomUnitInfoEvent, RoomUnitRemoveEvent, UserCurrentBadgesEvent, UserNameChangeMessageEvent } from '@volt/communication';
+import { BotErrorEvent, ConfirmBreedingRequestEvent, ConfirmBreedingResultEvent, DoorbellMessageEvent, FavoriteMembershipUpdateMessageEvent, NestBreedingSuccessEvent, NewFriendRequestEvent, PetBreedingMessageEvent, PetBreedingResultEvent, PetFigureUpdateEvent, PetInfoEvent, PetLevelUpdateMessageEvent, PetPlacingErrorEvent, PetStatusUpdateEvent, RoomUnitDanceEvent, RoomUnitEvent, RoomUnitInfoEvent, RoomUnitRemoveEvent, RoomUnitStatusEvent, UserCurrentBadgesEvent, UserNameChangeMessageEvent } from '@volt/communication';
 import { GetEventDispatcher, RoomSessionConfirmPetBreedingEvent, RoomSessionConfirmPetBreedingResultEvent, RoomSessionDanceEvent, RoomSessionDoorbellEvent, RoomSessionErrorMessageEvent, RoomSessionFavoriteGroupUpdateEvent, RoomSessionFriendRequestEvent, RoomSessionNestBreedingSuccessEvent, RoomSessionPetBreedingEvent, RoomSessionPetBreedingResultEvent, RoomSessionPetFigureUpdateEvent, RoomSessionPetInfoUpdateEvent, RoomSessionPetLevelUpdateEvent, RoomSessionPetStatusUpdateEvent, RoomSessionUserBadgesEvent, RoomSessionUserDataUpdateEvent, RoomSessionUserFigureUpdateEvent } from '@volt/events';
 import { RoomPetData } from '../RoomPetData';
 import { RoomUserData } from '../RoomUserData';
@@ -14,6 +14,7 @@ export class RoomUsersHandler extends BaseHandler
         connection.addMessageEvent(new RoomUnitEvent(this.onRoomUnitEvent.bind(this)));
         connection.addMessageEvent(new RoomUnitInfoEvent(this.onRoomUnitInfoEvent.bind(this)));
         connection.addMessageEvent(new RoomUnitRemoveEvent(this.onRoomUnitRemoveEvent.bind(this)));
+        connection.addMessageEvent(new RoomUnitStatusEvent(this.onRoomUnitStatusEvent.bind(this)));
         connection.addMessageEvent(new RoomUnitDanceEvent(this.onRoomUnitDanceEvent.bind(this)));
         connection.addMessageEvent(new UserCurrentBadgesEvent(this.onUserCurrentBadgesEvent.bind(this)));
         connection.addMessageEvent(new DoorbellMessageEvent(this.onRoomDoorbellEvent.bind(this)));
@@ -63,6 +64,7 @@ export class RoomUsersHandler extends BaseHandler
                 userData.groupId = user.groupID;
                 userData.groupName = user.groupName;
                 userData.groupStatus = user.groupStatus;
+                userData.roomGroupRole = user.roomGroupRole;
                 userData.sex = user.sex;
                 userData.ownerId = user.ownerId;
                 userData.ownerName = user.ownerName;
@@ -117,6 +119,17 @@ export class RoomUsersHandler extends BaseHandler
         if(!session) return;
 
         session.userDataManager.removeUserData(event.getParser().unitId);
+    }
+
+    private onRoomUnitStatusEvent(event: RoomUnitStatusEvent): void
+    {
+        if(!this.listener) return;
+
+        const session = this.listener.getSession(this.roomId);
+
+        if(!session) return;
+
+        for(const status of event.getParser().statuses) session.userDataManager.updateRoomGroupRole(status.id, status.roomGroupRole);
     }
 
     private onRoomUnitDanceEvent(event: RoomUnitDanceEvent): void

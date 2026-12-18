@@ -13,6 +13,7 @@ export class RoomUserData implements IRoomUserData
     private _webID: number = 0;
     private _groupID: number = 0;
     private _groupStatus: number = 0;
+    private _roomGroupRole: number = 0;
     private _groupName: string = '';
     private _ownerId: number = 0;
     private _ownerName: string = '';
@@ -147,6 +148,16 @@ export class RoomUserData implements IRoomUserData
     public set groupStatus(value: number)
     {
         this._groupStatus = value;
+    }
+
+    public get roomGroupRole(): number
+    {
+        return this._roomGroupRole;
+    }
+
+    public set roomGroupRole(value: number)
+    {
+        this._roomGroupRole = value;
     }
 
     public get ownerId(): number

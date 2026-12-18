@@ -12,6 +12,7 @@ export interface IRoomUserData
     groupId: number;
     groupName: string;
     groupStatus: number;
+    roomGroupRole: number;
     ownerId: number;
     ownerName: string;
     rarityLevel: number;

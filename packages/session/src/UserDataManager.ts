@@ -200,6 +200,17 @@ export class UserDataManager implements IUserDataManager
         this.invalidateRoomUserListSnapshot();
     }
 
+    public updateRoomGroupRole(roomIndex: number, role: number): void
+    {
+        const userData = this.getUserDataByIndex(roomIndex);
+
+        if(!userData || (userData.roomGroupRole === role)) return;
+
+        userData.roomGroupRole = role;
+
+        this.invalidateRoomUserListSnapshot();
+    }
+
     public updatePetLevel(roomIndex: number, level: number): void
     {
         const userData = this.getUserDataByIndex(roomIndex);

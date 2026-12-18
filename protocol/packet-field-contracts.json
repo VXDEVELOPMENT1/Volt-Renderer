@@ -13440,7 +13440,7 @@
     {
       "name": "GROUP_MEMBER_REMOVE_CONFIRM",
       "direction": "server_to_client",
-      "header": 65505,
+      "header": 1047,
       "java": {
         "symbol": "GuildConfirmRemoveMemberComposer",
         "className": "GuildConfirmRemoveMemberComposer",
@@ -20036,22 +20036,6 @@
     {
       "direction": "server_to_client",
       "side": "typescript",
-      "header": 10301,
-      "symbol": "GROUP_INVITATION",
-      "path": "packages/communication/src/messages/parser/group/GroupInvitationParser.ts",
-      "reason": "Plus id from UnreleasedHabboHeaders for a teased Habbo feature that no Habbo client has shipped yet; the PlusEMU companion has no verified field contract yet"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 10302,
-      "symbol": "GROUP_INVITATION_REPLY",
-      "path": "packages/communication/src/messages/outgoing/group/GroupInvitationReplyComposer.ts",
-      "reason": "Plus id from UnreleasedHabboHeaders for a teased Habbo feature that no Habbo client has shipped yet; the PlusEMU companion has no verified field contract yet"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
       "header": 3571,
       "symbol": "WIRED_CLICK_FURNI_RESPONSE",
       "path": "packages/communication/src/messages/parser/roomevents/WiredClickFurniResponseParser.ts",
@@ -20144,6 +20128,118 @@
       "symbol": "WIRED_UI_CLOSE",
       "path": "packages/communication/src/messages/outgoing/roomevents/WiredUICloseComposer.ts",
       "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 3388,
+      "symbol": "GROUP_LIST_RESULT",
+      "path": "packages/communication/src/messages/parser/group/GroupListResultParser.ts",
+      "reason": "AIR 44 group list message read from class_3497; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 2354,
+      "symbol": "GROUP_INVITATION_ACTION_RESULT",
+      "path": "packages/communication/src/messages/parser/group/GroupInvitationActionResultParser.ts",
+      "reason": "AIR 44 group invitation message read from class_2699; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 1937,
+      "symbol": "GROUP_INVITATION_COUNT",
+      "path": "packages/communication/src/messages/parser/group/GroupInvitationCountParser.ts",
+      "reason": "AIR 44 group invitation message read from class_3322; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 1022,
+      "symbol": "GROUP_INVITATION_CHANGED",
+      "path": "packages/communication/src/messages/parser/group/GroupInvitationChangedParser.ts",
+      "reason": "AIR 44 group invitation message read from class_3797; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 3946,
+      "symbol": "GROUP_INVITATION_SETTINGS",
+      "path": "packages/communication/src/messages/parser/group/GroupInvitationSettingsParser.ts",
+      "reason": "AIR 44 group invitation message read from class_2510; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 2326,
+      "symbol": "GROUP_INVITATION_SENT",
+      "path": "packages/communication/src/messages/parser/group/GroupInvitationSentParser.ts",
+      "reason": "AIR 44 group invitation message read from class_2392; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 2562,
+      "symbol": "GET_GROUP_LIST",
+      "path": "packages/communication/src/messages/outgoing/group/GetGroupListComposer.ts",
+      "reason": "AIR 44 group list message read from class_3935; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 187,
+      "symbol": "RESPOND_TO_GROUP_INVITATION",
+      "path": "packages/communication/src/messages/outgoing/group/RespondToGroupInvitationComposer.ts",
+      "reason": "AIR 44 group invitation message read from class_2832; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 757,
+      "symbol": "REJECT_ALL_GROUP_INVITATIONS",
+      "path": "packages/communication/src/messages/outgoing/group/RejectAllGroupInvitationsComposer.ts",
+      "reason": "AIR 44 group invitation message read from class_3108; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 2411,
+      "symbol": "CANCEL_GROUP_INVITATION",
+      "path": "packages/communication/src/messages/outgoing/group/CancelGroupInvitationComposer.ts",
+      "reason": "AIR 44 group invitation message read from class_3527; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 2755,
+      "symbol": "GET_GROUP_INVITATION_SETTINGS",
+      "path": "packages/communication/src/messages/outgoing/group/GetGroupInvitationSettingsComposer.ts",
+      "reason": "AIR 44 group invitation message read from class_3918; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 2041,
+      "symbol": "SET_GROUP_INVITATION_SETTINGS",
+      "path": "packages/communication/src/messages/outgoing/group/SetGroupInvitationSettingsComposer.ts",
+      "reason": "AIR 44 group invitation message read from class_2567; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 2711,
+      "symbol": "INVITE_USER_TO_GROUP",
+      "path": "packages/communication/src/messages/outgoing/group/InviteUserToGroupComposer.ts",
+      "reason": "AIR 44 group invitation message read from class_2782; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 1451,
+      "symbol": "INVITE_ROOM_USER_TO_GROUP",
+      "path": "packages/communication/src/messages/outgoing/group/InviteRoomUserToGroupComposer.ts",
+      "reason": "AIR 44 group invitation message read from class_3877; PlusEMU provides the companion implementation."
     }
   ],
   "exemptions": [

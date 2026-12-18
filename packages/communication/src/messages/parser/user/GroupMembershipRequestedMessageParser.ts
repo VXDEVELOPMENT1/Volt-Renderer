@@ -1,10 +1,10 @@
 import { IMessageDataWrapper, IMessageParser } from '@volt/api';
-import { MemberData } from '../../incoming';
+import { GroupMemberParser } from '../group/utils';
 
 export class GroupMembershipRequestedMessageParser implements IMessageParser
 {
     private _groupId: number;
-    private _requester: MemberData;
+    private _requester: GroupMemberParser;
 
     public flush(): boolean
     {
@@ -19,7 +19,7 @@ export class GroupMembershipRequestedMessageParser implements IMessageParser
         if(!wrapper) return false;
 
         this._groupId = wrapper.readInt();
-        this._requester = new MemberData(wrapper);
+        this._requester = new GroupMemberParser(wrapper);
 
         return true;
     }
@@ -29,7 +29,7 @@ export class GroupMembershipRequestedMessageParser implements IMessageParser
         return this._groupId;
     }
 
-    public get requester(): MemberData
+    public get requester(): GroupMemberParser
     {
         return this._requester;
     }
