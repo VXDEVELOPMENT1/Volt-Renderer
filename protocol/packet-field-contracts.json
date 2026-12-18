@@ -6386,7 +6386,7 @@
     {
       "name": "WIRED_USER_SELECTED",
       "direction": "client_to_server",
-      "header": 65439,
+      "header": 1921,
       "java": {
         "symbol": "WiredUserSelectedEvent",
         "className": "WiredUserSelectedEvent",
@@ -9522,7 +9522,7 @@
     {
       "name": "CLICK_USER",
       "direction": "client_to_server",
-      "header": 10020,
+      "header": 3507,
       "java": {
         "symbol": "ClickUserEvent",
         "className": "ClickUserEvent",
@@ -20052,26 +20052,18 @@
     {
       "direction": "server_to_client",
       "side": "typescript",
-      "header": 10300,
-      "symbol": "WIRED_CONTEXT_MENU",
-      "path": "packages/communication/src/messages/parser/roomevents/WiredContextMenuParser.ts",
-      "reason": "Plus id from UnreleasedHabboHeaders for a teased Habbo feature that no Habbo client has shipped yet; the PlusEMU companion has no verified field contract yet"
+      "header": 3571,
+      "symbol": "WIRED_CLICK_FURNI_RESPONSE",
+      "path": "packages/communication/src/messages/parser/roomevents/WiredClickFurniResponseParser.ts",
+      "reason": "AIR 44 Custom Context Menu message read from class_2071; PlusEMU provides the companion implementation."
     },
     {
       "direction": "client_to_server",
       "side": "typescript",
-      "header": 10300,
-      "symbol": "GET_WIRED_CONTEXT_MENU",
-      "path": "packages/communication/src/messages/outgoing/roomevents/GetWiredContextMenuComposer.ts",
-      "reason": "Plus id from UnreleasedHabboHeaders for a teased Habbo feature that no Habbo client has shipped yet; the PlusEMU companion has no verified field contract yet"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 10301,
+      "header": 1390,
       "symbol": "WIRED_CONTEXT_MENU_CLICK",
       "path": "packages/communication/src/messages/outgoing/roomevents/WiredContextMenuClickComposer.ts",
-      "reason": "Plus id from UnreleasedHabboHeaders for a teased Habbo feature that no Habbo client has shipped yet; the PlusEMU companion has no verified field contract yet"
+      "reason": "AIR 44 Custom Context Menu message read from class_2071; PlusEMU provides the companion implementation."
     },
     {
       "direction": "server_to_client",

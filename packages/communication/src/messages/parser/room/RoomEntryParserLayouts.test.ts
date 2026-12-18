@@ -57,7 +57,7 @@ describe('room entry parsers (AIR WIN63-202610131318-860371703)', () =>
         const parser = new WiredEnvironmentParser();
 
         expect(parser.parse(wrapper)).toBe(true);
-        expect(parser.hasClickUserWired).toBe(true);
+        expect(parser.requiresUserClickResponse).toBe(true);
         expect(parser.enabledAchievements).toEqual([ 'ACH_RoomEntry' ]);
         expect(wrapper.bytesAvailable).toBe(false);
     });

@@ -50,7 +50,7 @@ import { TreasureHuntFirstWinnerMessageEvent, TreasureHuntFailMessageEvent, Trea
 import { SelfDonationResultMessageEvent, SelfDonationMessageComposer } from './messages';
 import { WiredAllVariableHoldersEvent, WiredDeleteAllVariableHoldersComposer, WiredGetAllVariableHoldersComposer, WiredGetUserPermanentVariablesComposer, WiredGetVariableOwnersPageComposer, WiredMenuErrorEvent, WiredSetUserPermanentVariableComposer, WiredSetUserPermanentVariableResultEvent, WiredUserPermanentVariablesEvent, WiredUserVariablesListEvent } from './messages';
 import { GroupInvitationEvent, GroupInvitationReplyComposer } from './messages';
-import { GetWiredContextMenuComposer, WiredContextMenuClickComposer, WiredContextMenuEvent } from './messages';
+import { WiredClickFurniResponseEvent, WiredContextMenuClickComposer } from './messages';
 import { WiredUICloseComposer, WiredUICloseEvent, WiredUIConfigurationEvent, WiredUIGetConfigurationComposer, WiredUIInputComposer, WiredUIInputResultEvent, WiredUIOpenConfigurationEvent, WiredUIShowEvent, WiredUIUpdateConfigurationComposer, WiredUIUpdateResultEvent } from './messages';
 export class VoltMessages implements IMessageConfiguration
 {
@@ -659,6 +659,7 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.WIRED_ENVIRONMENT, WiredEnvironmentEvent);
         this._events.set(IncomingHeader.WIRED_PERMISSIONS, WiredPermissionsEvent);
         this._events.set(IncomingHeader.WIRED_CLICK_USER_RESPONSE, WiredClickUserResponseEvent);
+        this._events.set(IncomingHeader.WIRED_CLICK_FURNI_RESPONSE, WiredClickFurniResponseEvent);
         this._events.set(IncomingHeader.WIRED_CLICK_SETTINGS, WiredClickSettingsEvent);
         this._events.set(IncomingHeader.WIRED_LOG_PAGE, WiredLogPageEvent);
         this._events.set(IncomingHeader.WIRED_VARIABLE_HOLDERS_PAGE, WiredVariableHoldersPageEvent);
@@ -687,7 +688,6 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.WIRED_LINK_OPERATION_RESULT, WiredLinkOperationResultEvent);
         this._events.set(IncomingHeader.WIRED_LINK_CONNECTIONS, WiredLinkConnectionsEvent);
         this._events.set(IncomingHeader.WIRED_LINK_NETWORK_INVALIDATED, WiredLinkNetworkInvalidatedEvent);
-        this._events.set(IncomingHeader.WIRED_CONTEXT_MENU, WiredContextMenuEvent);
         this._events.set(IncomingHeader.WIRED_UI_OPEN_CONFIGURATION, WiredUIOpenConfigurationEvent);
         this._events.set(IncomingHeader.WIRED_UI_CONFIGURATION, WiredUIConfigurationEvent);
         this._events.set(IncomingHeader.WIRED_UI_UPDATE_RESULT, WiredUIUpdateResultEvent);
@@ -1442,7 +1442,6 @@ export class VoltMessages implements IMessageConfiguration
         this._composers.set(OutgoingHeader.WIRED_LINK_RENAME_NETWORK, WiredLinkRenameNetworkComposer);
         this._composers.set(OutgoingHeader.WIRED_LINK_DELETE_NETWORK, WiredLinkDeleteNetworkComposer);
         this._composers.set(OutgoingHeader.WIRED_LINK_GET_CONNECTIONS, WiredLinkGetConnectionsComposer);
-        this._composers.set(OutgoingHeader.GET_WIRED_CONTEXT_MENU, GetWiredContextMenuComposer);
         this._composers.set(OutgoingHeader.WIRED_CONTEXT_MENU_CLICK, WiredContextMenuClickComposer);
         this._composers.set(OutgoingHeader.WIRED_UI_GET_CONFIGURATION, WiredUIGetConfigurationComposer);
         this._composers.set(OutgoingHeader.WIRED_UI_UPDATE_CONFIGURATION, WiredUIUpdateConfigurationComposer);

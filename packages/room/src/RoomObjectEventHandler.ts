@@ -363,7 +363,7 @@ export class RoomObjectEventHandler implements IRoomCanvasMouseListener, IRoomOb
         }
     }
 
-    private clickRoomObject(event: RoomObjectMouseEvent, operation: string): void
+    private clickRoomObject(event: RoomObjectMouseEvent): void
     {
         if(!event || event.altKey || event.ctrlKey || event.shiftKey) return;
 
@@ -386,7 +386,7 @@ export class RoomObjectEventHandler implements IRoomCanvasMouseListener, IRoomOb
             return;
         }
 
-        if((category === RoomObjectCategory.UNIT) && (operation === RoomObjectOperationType.OBJECT_UNDEFINED) && (objectType === RoomObjectUserType.USER))
+        if(category === RoomObjectCategory.UNIT)
         {
             GetCommunication().connection.send(new ClickUserMessageComposer(objectId));
         }
@@ -505,7 +505,7 @@ export class RoomObjectEventHandler implements IRoomCanvasMouseListener, IRoomOb
 
         if(this.applyWiredClickSettings(event, roomId, operation)) return;
 
-        this.clickRoomObject(event, operation);
+        this.clickRoomObject(event);
 
         let didWalk = false;
         let didMove = false;
@@ -2404,7 +2404,7 @@ export class RoomObjectEventHandler implements IRoomCanvasMouseListener, IRoomOb
     {
         const control = (globalThis as any).__voltAvatarClickControl;
 
-        return !!control && (control.suppressRotateUntil > Date.now());
+        return !!control?.requiresUserClickResponse;
     }
 
     private resetSelectedObjectData(roomId: number): void

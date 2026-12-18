@@ -15,7 +15,7 @@ export class OutgoingHeader
     public static WIRED_USER_VARIABLE_UPDATE_64 = 10110;
     public static WIRED_USER_VARIABLE_MANAGE_64 = 10111;
     public static CLICK_FURNI = 2324;
-    public static CLICK_USER = 10020;
+    public static CLICK_USER = 3507;
 
     public static ACHIEVEMENT_LIST = 3674;
     public static BOT_CONFIGURATION = 1929;
@@ -344,7 +344,7 @@ export class OutgoingHeader
     public static WIRED_ARRAY_INSPECTION_REQUEST = 10034;
     public static WIRED_ARRAY_INSPECTION_UPDATE = 10035;
     // AIR 13 wired leftovers, all on their official ids.
-    public static WIRED_USER_SELECTED = 65439;
+    public static WIRED_USER_SELECTED = 1921;
     public static WIRED_MENU_PERMISSIONS_SAVE = 65465;
     public static WIRED_ROOM_UPDATE = 1470;
     public static WIRED_ROOM_LOGS_PAGE = 2918;
@@ -664,8 +664,7 @@ export class OutgoingHeader
     public static WIRED_LINK_RENAME_NETWORK = 208;
     public static WIRED_LINK_DELETE_NETWORK = 524;
     public static WIRED_LINK_GET_CONNECTIONS = 1688;
-    public static GET_WIRED_CONTEXT_MENU = UnreleasedHabboHeaders.GET_WIRED_CONTEXT_MENU;
-    public static WIRED_CONTEXT_MENU_CLICK = UnreleasedHabboHeaders.WIRED_CONTEXT_MENU_CLICK;
+    public static WIRED_CONTEXT_MENU_CLICK = 1390;
     public static WIRED_UI_GET_CONFIGURATION = 3257;
     public static WIRED_UI_UPDATE_CONFIGURATION = 2196;
     public static WIRED_UI_INPUT = 1372;

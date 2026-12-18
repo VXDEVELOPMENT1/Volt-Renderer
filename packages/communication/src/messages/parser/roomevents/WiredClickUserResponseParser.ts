@@ -1,6 +1,6 @@
 import { IMessageDataWrapper, IMessageParser } from '@volt/api';
 
-export interface IWiredClickUserMenuItem
+export interface IWiredContextMenuItem
 {
     id: number;
     text: string;
@@ -11,7 +11,7 @@ export class WiredClickUserResponseParser implements IMessageParser
 {
     private _index: number;
     private _openMenu: boolean;
-    private _menu: IWiredClickUserMenuItem[];
+    private _menu: IWiredContextMenuItem[];
 
     public flush(): boolean
     {
@@ -53,7 +53,7 @@ export class WiredClickUserResponseParser implements IMessageParser
         return this._openMenu;
     }
 
-    public get menu(): IWiredClickUserMenuItem[]
+    public get menu(): IWiredContextMenuItem[]
     {
         return this._menu;
     }

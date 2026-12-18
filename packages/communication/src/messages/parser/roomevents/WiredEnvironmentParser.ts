@@ -2,14 +2,14 @@ import { IMessageDataWrapper, IMessageParser } from '@volt/api';
 
 export class WiredEnvironmentParser implements IMessageParser
 {
-    private _hasClickUserWired: boolean;
+    private _requiresUserClickResponse: boolean;
     private _enabledAchievements: string[];
     private _listenedUIInputs: string[];
     private _hasCustomInputUI: boolean;
 
     public flush(): boolean
     {
-        this._hasClickUserWired = false;
+        this._requiresUserClickResponse = false;
         this._enabledAchievements = [];
         this._listenedUIInputs = [];
         this._hasCustomInputUI = false;
@@ -21,7 +21,7 @@ export class WiredEnvironmentParser implements IMessageParser
     {
         if(!wrapper) return false;
 
-        this._hasClickUserWired = wrapper.readBoolean();
+        this._requiresUserClickResponse = wrapper.readBoolean();
         this._enabledAchievements = [];
 
         if(wrapper.bytesAvailable)
@@ -44,9 +44,9 @@ export class WiredEnvironmentParser implements IMessageParser
         return true;
     }
 
-    public get hasClickUserWired(): boolean
+    public get requiresUserClickResponse(): boolean
     {
-        return this._hasClickUserWired;
+        return this._requiresUserClickResponse;
     }
 
     public get enabledAchievements(): string[]

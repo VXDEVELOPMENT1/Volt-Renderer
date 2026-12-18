@@ -1,10 +1,6 @@
 import { IMessageComposer } from '@volt/api';
 
-/**
- * Official AIR 13 `HabboUserDefinedRoomEvents.userSelected`: sent only while the
- * room has a "user clicks user" wired trigger, so the server decides whether the
- * avatar menu may still open.
- */
+/** Sent on a user click while the room's `WiredEnvironment` requires a user click response; the server answers with `WiredClickUserResponse`. */
 export class WiredUserSelectedComposer implements IMessageComposer<ConstructorParameters<typeof WiredUserSelectedComposer>>
 {
     private _data: ConstructorParameters<typeof WiredUserSelectedComposer>;

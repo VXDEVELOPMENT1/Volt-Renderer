@@ -334,6 +334,7 @@ export class IncomingHeader
     public static WIRED_ALL_VARIABLES_HASH = 479;
     public static WIRED_ALL_VARIABLES_DIFF = 2917;
     public static WIRED_CLICK_USER_RESPONSE = 3389;
+    public static WIRED_CLICK_FURNI_RESPONSE = 3571;
     public static WIRED_VARIABLE_HOLDERS_PAGE = 9461;
     public static WIRED_VARIABLE_HOLDERS = 9462;
     public static WIRED_OPEN = 65506;
@@ -676,7 +677,6 @@ export class IncomingHeader
     public static WIRED_LINK_OPERATION_RESULT = 2553;
     public static WIRED_LINK_CONNECTIONS = 89;
     public static WIRED_LINK_NETWORK_INVALIDATED = 2349;
-    public static WIRED_CONTEXT_MENU = UnreleasedHabboHeaders.WIRED_CONTEXT_MENU;
     public static WIRED_UI_OPEN_CONFIGURATION = 2991;
     public static WIRED_UI_CONFIGURATION = 56;
     public static WIRED_UI_UPDATE_RESULT = 3596;

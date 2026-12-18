@@ -1,13 +1,13 @@
 import { IMessageComposer } from '@volt/api';
 
-/** Clicks a wired context menu item of a target. */
+/** The target is the room index on a user menu, and the furni id on a furni menu (negative for a wall item). */
 export class WiredContextMenuClickComposer implements IMessageComposer<ConstructorParameters<typeof WiredContextMenuClickComposer>>
 {
     private _data: ConstructorParameters<typeof WiredContextMenuClickComposer>;
 
-    constructor(targetType: number, targetId: number, buttonId: string)
+    constructor(isUserMenu: boolean, target: number, itemId: number)
     {
-        this._data = [ targetType, targetId, buttonId ];
+        this._data = [ isUserMenu, target, itemId ];
     }
 
     public getMessageArray()
