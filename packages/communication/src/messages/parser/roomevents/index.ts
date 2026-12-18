@@ -73,3 +73,8 @@ export * from './WiredUserPermanentVariablesParser';
 export * from './WiredSetUserPermanentVariableResultParser';
 export * from './WiredMenuErrorParser';
 export * from './WiredContextMenuParser';
+export * from './WiredUIWindowData';
+export * from './WiredUIFurniParser';
+export * from './WiredUIWindowParser';
+export * from './WiredUIUpdateResultParser';
+export * from './WiredUIInputResultParser';

@@ -20072,6 +20072,86 @@
       "symbol": "WIRED_CONTEXT_MENU_CLICK",
       "path": "packages/communication/src/messages/outgoing/roomevents/WiredContextMenuClickComposer.ts",
       "reason": "Plus id from UnreleasedHabboHeaders for a teased Habbo feature that no Habbo client has shipped yet; the PlusEMU companion has no verified field contract yet"
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 2991,
+      "symbol": "WIRED_UI_OPEN_CONFIGURATION",
+      "path": "packages/communication/src/messages/parser/roomevents/WiredUIFurniParser.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 56,
+      "symbol": "WIRED_UI_CONFIGURATION",
+      "path": "packages/communication/src/messages/parser/roomevents/WiredUIWindowParser.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 3596,
+      "symbol": "WIRED_UI_UPDATE_RESULT",
+      "path": "packages/communication/src/messages/parser/roomevents/WiredUIUpdateResultParser.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 1271,
+      "symbol": "WIRED_UI_SHOW",
+      "path": "packages/communication/src/messages/parser/roomevents/WiredUIWindowParser.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 1873,
+      "symbol": "WIRED_UI_CLOSE",
+      "path": "packages/communication/src/messages/parser/roomevents/WiredUIFurniParser.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 3271,
+      "symbol": "WIRED_UI_INPUT_RESULT",
+      "path": "packages/communication/src/messages/parser/roomevents/WiredUIInputResultParser.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 3257,
+      "symbol": "WIRED_UI_GET_CONFIGURATION",
+      "path": "packages/communication/src/messages/outgoing/roomevents/WiredUIGetConfigurationComposer.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 2196,
+      "symbol": "WIRED_UI_UPDATE_CONFIGURATION",
+      "path": "packages/communication/src/messages/outgoing/roomevents/WiredUIUpdateConfigurationComposer.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 1372,
+      "symbol": "WIRED_UI_INPUT",
+      "path": "packages/communication/src/messages/outgoing/roomevents/WiredUIInputComposer.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 727,
+      "symbol": "WIRED_UI_CLOSE",
+      "path": "packages/communication/src/messages/outgoing/roomevents/WiredUICloseComposer.ts",
+      "reason": "AIR 44 Wired UI message read from class_2071 and class_2703; PlusEMU provides the companion implementation."
     }
   ],
   "exemptions": [

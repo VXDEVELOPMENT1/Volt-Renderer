@@ -677,6 +677,12 @@ export class IncomingHeader
     public static WIRED_LINK_CONNECTIONS = 89;
     public static WIRED_LINK_NETWORK_INVALIDATED = 2349;
     public static WIRED_CONTEXT_MENU = UnreleasedHabboHeaders.WIRED_CONTEXT_MENU;
+    public static WIRED_UI_OPEN_CONFIGURATION = 2991;
+    public static WIRED_UI_CONFIGURATION = 56;
+    public static WIRED_UI_UPDATE_RESULT = 3596;
+    public static WIRED_UI_SHOW = 1271;
+    public static WIRED_UI_CLOSE = 1873;
+    public static WIRED_UI_INPUT_RESULT = 3271;
     public static WIRED_USER_HIGHLIGHT = 3806;
     public static WIRED_FURNI_VISUALIZATION_STATE = 524;
     public static WIRED_USER_VISUALIZATION_STATE = 874;
