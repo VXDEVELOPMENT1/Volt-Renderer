@@ -63,6 +63,8 @@ export class BinaryWriter implements IBinaryWriter
 
         if(includeLength)
         {
+            if(array.length > 0xFFFF) throw new RangeError(`A string of ${ array.length } bytes does not fit a 16-bit length.`);
+
             this.writeShort(array.length);
             this.appendArray(array);
         }
