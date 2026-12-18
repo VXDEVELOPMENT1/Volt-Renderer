@@ -1,5 +1,5 @@
 import { IAssetData, IRoomGeometry, MapDataType, MouseEventType, RoomObjectVariable, RoomWidgetEnumItemExtradataParameter } from '@volt/api';
-import { GetAssetManager } from '@volt/assets';
+import { GetAssetManager, loadImageResource } from '@volt/assets';
 import { RoomObjectRoomAdEvent, RoomSpriteMouseEvent } from '@volt/events';
 import { ObjectAdUpdateMessage, ObjectDataUpdateMessage, RoomObjectUpdateMessage } from '../../../messages';
 import { FurnitureLogic } from './FurnitureLogic';
@@ -166,20 +166,15 @@ export class FurnitureRoomBrandingLogic extends FurnitureLogic
 
         if(!texture)
         {
-            // downloadAsset THROWS on failure (it doesn't return false), and this
+            // loadImageResource THROWS on failure, and this
             // method is fire-and-forget — so without this try/catch a failed image
             // download just vanishes and the furni keeps showing its default. Catch
             // it, surface the real reason, and flag the failed state.
             try
             {
-                const status = await asset.downloadAsset(imageUrl);
+                const resource = await loadImageResource({ source: imageUrl });
 
-                if(!status)
-                {
-                    this.processUpdateMessage(new ObjectAdUpdateMessage(ObjectAdUpdateMessage.IMAGE_LOADING_FAILED));
-
-                    return;
-                }
+                asset.setTexture(imageUrl, resource.texture);
             }
             catch (error)
             {
