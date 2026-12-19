@@ -271,7 +271,12 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
 
             const userId = parseInt(sessionStorage.getItem(STORAGE_KEY_USER_ID), 10);
 
-            if(isNaN(userId) || userId <= 0) return false;
+            if(isNaN(userId) || userId <= 0)
+            {
+                this.clearPersistedRoom();
+
+                return false;
+            }
 
             let spawnX = -1;
             let spawnY = -1;
