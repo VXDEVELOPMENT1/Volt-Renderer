@@ -15,8 +15,16 @@ export type GifControllerFactory = (buffer: ArrayBuffer) => GifController;
 const createGifController: GifControllerFactory = buffer =>
 {
     const { lsd, frames } = parseGIF(buffer);
+    const imageFrames = frames.filter(frame => 'image' in frame);
 
-    assertSafeImage({ width: lsd.width, height: lsd.height, frameCount: frames.filter(frame => 'image' in frame).length });
+    assertSafeImage({ width: lsd.width, height: lsd.height, frameCount: imageFrames.length });
+
+    // The decoder allocates by each frame's own size, so a frame must fit inside the checked screen.
+    for(const { image: { descriptor } } of imageFrames)
+    {
+        if(((descriptor.left + descriptor.width) > lsd.width) || ((descriptor.top + descriptor.height) > lsd.height))
+            throw new Error(`GIF frame ${ descriptor.width }x${ descriptor.height } at ${ descriptor.left },${ descriptor.top } is outside the ${ lsd.width }x${ lsd.height } screen`);
+    }
 
     return AnimatedGIF.fromBuffer(buffer);
 };
