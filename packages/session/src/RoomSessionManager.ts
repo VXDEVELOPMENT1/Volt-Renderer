@@ -270,8 +270,14 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
             if(isNaN(roomId) || roomId <= 0) return false;
 
             const userId = parseInt(sessionStorage.getItem(STORAGE_KEY_USER_ID), 10);
+            const currentUserId = GetSessionDataManager().userId;
 
-            if(isNaN(userId) || userId <= 0) return false;
+            if(isNaN(userId) || userId <= 0 || (currentUserId > 0 && currentUserId !== userId))
+            {
+                this.clearPersistedRoom();
+
+                return false;
+            }
 
             let spawnX = -1;
             let spawnY = -1;
@@ -296,7 +302,7 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
             {}
 
             this._isReconnecting = true;
-            this._restoreUserId = userId;
+            this._restoreUserId = (currentUserId > 0) ? 0 : userId;
             this.createSession(roomId, null, spawnX, spawnY);
             this.clearGuardTimer();
             this._reconnectGuardTimer = setTimeout(() =>
