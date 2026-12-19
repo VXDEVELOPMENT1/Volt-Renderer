@@ -1,5 +1,7 @@
 import { AnimatedGIF } from '@pixi/gif';
+import { parseGIF } from 'gifuct-js';
 import { Texture } from 'pixi.js';
+import { assertSafeImage } from './ImageLimits';
 import { LoadedImageResource } from './ImageResource';
 
 export interface GifController
@@ -10,9 +12,18 @@ export interface GifController
 
 export type GifControllerFactory = (buffer: ArrayBuffer) => GifController;
 
+const createGifController: GifControllerFactory = buffer =>
+{
+    const { lsd, frames } = parseGIF(buffer);
+
+    assertSafeImage({ width: lsd.width, height: lsd.height, frameCount: frames.filter(frame => 'image' in frame).length });
+
+    return AnimatedGIF.fromBuffer(buffer);
+};
+
 export const decodeGifImage = (
     bytes: Uint8Array,
-    factory: GifControllerFactory = buffer => AnimatedGIF.fromBuffer(buffer)
+    factory: GifControllerFactory = createGifController
 ): LoadedImageResource =>
 {
     const controller = factory(Uint8Array.from(bytes).buffer);
