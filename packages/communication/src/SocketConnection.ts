@@ -1,4 +1,4 @@
-import { ICodec, IConnection, IConnectionStateSnapshot, IMessageComposer, IMessageConfiguration, IMessageDataWrapper, IMessageEvent, IMessageParser, WebSocketEventEnum } from '@volt/api';
+import { IBinaryWriter, ICodec, IConnection, IConnectionStateSnapshot, IMessageComposer, IMessageConfiguration, IMessageDataWrapper, IMessageEvent, IMessageParser, WebSocketEventEnum } from '@volt/api';
 import { GetConfiguration } from '@volt/configuration';
 import { GetEventDispatcher, VoltEvent, VoltEventType, ReconnectEvent, WiredCatalogParseFailureEvent } from '@volt/events';
 import { VoltLogger } from '@volt/utils';
@@ -739,7 +739,17 @@ export class SocketConnection implements IConnection
                 continue;
             }
 
-            const encoded = this._codec?.encode(header, message);
+            let encoded: IBinaryWriter = null;
+
+            try
+            {
+                encoded = this._codec?.encode(header, message);
+            }
+
+            catch (e)
+            {
+                VoltLogger.error('Error encoding message', e, composer.constructor.name);
+            }
 
             if(!encoded)
             {

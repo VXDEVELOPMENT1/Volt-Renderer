@@ -41,6 +41,7 @@ export class AssetManager implements IAssetManager
     private _nextCollectionOrder: number = 0;
     private _imageResources: Map<string, LoadedImageResource> = new Map();
     private _inFlightDownloads: Map<string, Promise<boolean>> = new Map();
+    private _inFlightImages: Map<string, Promise<boolean>> = new Map();
 
     public whenRoomAssetsReady(): Promise<void>
     {
@@ -164,6 +165,31 @@ export class AssetManager implements IAssetManager
         });
 
         this._inFlightDownloads.set(downloadKey, promise);
+
+        return promise;
+    }
+
+    public downloadImage(url: string): Promise<boolean>
+    {
+        if(!url?.length) return Promise.resolve(false);
+
+        const existing = this._inFlightImages.get(url);
+
+        if(existing) return existing;
+
+        const promise = this._dependencies.loadImageResource({ source: url })
+            .then(resource =>
+            {
+                this.setImageResource(url, resource);
+
+                return true;
+            })
+            .finally(() =>
+            {
+                if(this._inFlightImages.get(url) === promise) this._inFlightImages.delete(url);
+            });
+
+        this._inFlightImages.set(url, promise);
 
         return promise;
     }

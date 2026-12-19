@@ -1,13 +1,16 @@
 import { IRoomHandlerListener, IRoomSession, IRoomSessionManager, IRoomSessionSnapshot } from '@volt/api';
-import { GetCommunication, RoomEnterComposer, RoomUnitWalkComposer } from '@volt/communication';
+import { GetCommunication, RoomEnterComposer, RoomUnitWalkComposer, UserInfoEvent } from '@volt/communication';
 import { GetEventDispatcher, VoltEvent, VoltEventType, RoomSessionEvent, SocketReauthenticatedEvent } from '@volt/events';
 import { VoltLogger } from '@volt/utils';
+import { GetSessionDataManager } from './GetSessionDataManager';
 import { RoomSession } from './RoomSession';
 import { BaseHandler, GenericErrorHandler, PetPackageHandler, PollHandler, RoomChatHandler, RoomDataHandler, RoomDimmerPresetsHandler, RoomPermissionsHandler, RoomPresentHandler, RoomSessionHandler, RoomUsersHandler, WordQuizHandler } from './handler';
 import { shouldAttemptRoomReEntry } from './reconnectRoomPolicy';
 
 const STORAGE_KEY_ROOM_ID = 'nitro.session.lastRoomId';
+// Older clients stored the room password under this key. The client now only removes it.
 const STORAGE_KEY_ROOM_PASSWORD = 'nitro.session.lastRoomPassword';
+const STORAGE_KEY_USER_ID = 'nitro.session.lastRoomUserId';
 const STORAGE_KEY_POS_X = 'nitro.session.lastPosX';
 const STORAGE_KEY_POS_Y = 'nitro.session.lastPosY';
 
@@ -23,6 +26,7 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
     private _lastRoomId: number = -1;
     private _lastRoomPassword: string = null;
     private _isReconnecting: boolean = false;
+    private _restoreUserId: number = 0;
     private _reconnectGuardTimer: ReturnType<typeof setTimeout> = null;
     private _pendingRoomClear: ReturnType<typeof setTimeout> = null;
     private _savedPosX: number = -1;
@@ -68,28 +72,29 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
         this.createHandlers();
         this.processPendingSession();
         this.setupReconnectListener();
-        this.checkPersistedRoom();
+        GetCommunication().registerMessageEvent(new UserInfoEvent(this.onUserInfoEvent.bind(this)));
     }
 
-    private checkPersistedRoom(): void
+    // A restored room is entered only once the login's user info shows the account that stored it.
+    private onUserInfoEvent(event: UserInfoEvent): void
     {
-        try
+        const restoreUserId = this._restoreUserId;
+        const session = this._viewerSession;
+
+        this._restoreUserId = 0;
+
+        if(!restoreUserId || !session) return;
+
+        if(event.getParser().userInfo?.userId === restoreUserId)
         {
-            const storedRoomId = sessionStorage.getItem(STORAGE_KEY_ROOM_ID);
+            this.startSession(session);
 
-            if(!storedRoomId) return;
-
-            const roomId = parseInt(storedRoomId, 10);
-
-            if(isNaN(roomId) || roomId <= 0) return;
-
-            this._lastRoomId = roomId;
-            this._lastRoomPassword = sessionStorage.getItem(STORAGE_KEY_ROOM_PASSWORD) || null;
-
-            this._isReconnecting = true;
+            return;
         }
-        catch (e)
-        {}
+
+        this._isReconnecting = false;
+        this._lastRoomId = -1;
+        this.removeSession(session.roomId);
     }
 
     private createHandlers(): void
@@ -264,7 +269,15 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
 
             if(isNaN(roomId) || roomId <= 0) return false;
 
-            const password = sessionStorage.getItem(STORAGE_KEY_ROOM_PASSWORD) || null;
+            const userId = parseInt(sessionStorage.getItem(STORAGE_KEY_USER_ID), 10);
+            const currentUserId = GetSessionDataManager().userId;
+
+            if(isNaN(userId) || userId <= 0 || (currentUserId > 0 && currentUserId !== userId))
+            {
+                this.clearPersistedRoom();
+
+                return false;
+            }
 
             let spawnX = -1;
             let spawnY = -1;
@@ -289,7 +302,8 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
             {}
 
             this._isReconnecting = true;
-            this.createSession(roomId, password, spawnX, spawnY);
+            this._restoreUserId = (currentUserId > 0) ? 0 : userId;
+            this.createSession(roomId, null, spawnX, spawnY);
             this.clearGuardTimer();
             this._reconnectGuardTimer = setTimeout(() =>
             {
@@ -313,18 +327,12 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
     {
         try
         {
-            if(roomId > 0)
+            // A room with a password is not stored, so a reload does not restore it. A reconnect uses the password in memory.
+            if(roomId > 0 && !password)
             {
                 sessionStorage.setItem(STORAGE_KEY_ROOM_ID, roomId.toString());
-
-                if(password)
-                {
-                    sessionStorage.setItem(STORAGE_KEY_ROOM_PASSWORD, password);
-                }
-                else
-                {
-                    sessionStorage.removeItem(STORAGE_KEY_ROOM_PASSWORD);
-                }
+                sessionStorage.setItem(STORAGE_KEY_USER_ID, GetSessionDataManager().userId.toString());
+                sessionStorage.removeItem(STORAGE_KEY_ROOM_PASSWORD);
             }
             else
             {
@@ -340,6 +348,7 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
         try
         {
             sessionStorage.removeItem(STORAGE_KEY_ROOM_ID);
+            sessionStorage.removeItem(STORAGE_KEY_USER_ID);
             sessionStorage.removeItem(STORAGE_KEY_ROOM_PASSWORD);
         }
         catch (e)
@@ -432,10 +441,12 @@ export class RoomSessionManager implements IRoomSessionManager, IRoomHandlerList
         this._viewerSession = roomSession;
         this._lastRoomId = roomSession.roomId;
         this._lastRoomPassword = roomSession.password;
-        this.persistRoom(roomSession.roomId, roomSession.password);
 
         this.invalidateRoomSessionSnapshot();
 
+        if(this._restoreUserId) return true;
+
+        this.persistRoom(roomSession.roomId, roomSession.password);
         this.startSession(this._viewerSession);
 
         return true;

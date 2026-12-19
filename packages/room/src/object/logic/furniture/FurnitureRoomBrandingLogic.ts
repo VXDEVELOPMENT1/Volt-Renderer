@@ -166,20 +166,13 @@ export class FurnitureRoomBrandingLogic extends FurnitureLogic
 
         if(!texture)
         {
-            // downloadAsset THROWS on failure (it doesn't return false), and this
+            // downloadImage THROWS on failure, and this
             // method is fire-and-forget — so without this try/catch a failed image
             // download just vanishes and the furni keeps showing its default. Catch
             // it, surface the real reason, and flag the failed state.
             try
             {
-                const status = await asset.downloadAsset(imageUrl);
-
-                if(!status)
-                {
-                    this.processUpdateMessage(new ObjectAdUpdateMessage(ObjectAdUpdateMessage.IMAGE_LOADING_FAILED));
-
-                    return;
-                }
+                await asset.downloadImage(imageUrl);
             }
             catch (error)
             {
