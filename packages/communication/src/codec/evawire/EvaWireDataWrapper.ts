@@ -60,7 +60,7 @@ export class EvaWireDataWrapper implements IMessageDataWrapper
 
     public readString(): string
     {
-        const length = this.readShort();
+        const length = this.readShort() & 0xFFFF;
         const buffer = this._buffer.readBytes(length);
 
         return buffer.toString('utf8');

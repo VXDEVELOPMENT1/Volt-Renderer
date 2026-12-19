@@ -13,6 +13,8 @@ export class BinaryReader implements IBinaryReader
 
     public readBytes(length: number): IBinaryReader
     {
+        if(length < 0 || length > this.remaining()) throw new RangeError(`Cannot read ${ length } bytes, ${ this.remaining() } left.`);
+
         const buffer = new BinaryReader(this._dataView.buffer.slice(this._position, this._position + length) as ArrayBuffer);
 
         this._position += length;
