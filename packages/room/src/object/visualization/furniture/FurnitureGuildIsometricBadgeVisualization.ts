@@ -23,10 +23,9 @@ export class FurnitureGuildIsometricBadgeVisualization extends IsometricImageFur
 
     protected updateModel(scale: number): boolean
     {
-        const flag = super.updateModel(scale);
-
         const assetName = this.object.model.getValue<string>(RoomObjectVariable.FURNITURE_GUILD_CUSTOMIZED_ASSET_NAME);
 
+        // Set the badge before the base update builds the thumbnail, so an image made in one update (the infostand picture) shows it.
         if(assetName && assetName.length && assetName !== this._cachedAssetName)
         {
             const texture = this.getBitmapAsset(assetName);
@@ -37,6 +36,8 @@ export class FurnitureGuildIsometricBadgeVisualization extends IsometricImageFur
                 this.setThumbnailImages(texture);
             }
         }
+
+        const flag = super.updateModel(scale);
 
         // class_2058.updateModel: a colour the stuff data did not give (NaN) falls back to the default; any parsed colour, black included, is used.
         this._color1 = FurnitureGuildIsometricBadgeVisualization.getGuildColor(this.object.model.getValue<number>(RoomObjectVariable.FURNITURE_GUILD_CUSTOMIZED_COLOR_1), FurnitureGuildIsometricBadgeVisualization.DEFAULT_COLOR_1);

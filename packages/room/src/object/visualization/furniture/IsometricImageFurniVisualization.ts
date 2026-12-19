@@ -121,7 +121,8 @@ export class IsometricImageFurniVisualization extends FurnitureAnimatedVisualiza
     {
         let layerId = 0;
 
-        while(layerId < this.totalSprites)
+        // The layer count, not the sprites: on the first update the sprites do not exist yet.
+        while(layerId < this._layerCount)
         {
             const layerTag = this.getLayerTag(scale, this.direction, layerId);
 
