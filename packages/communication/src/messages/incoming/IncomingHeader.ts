@@ -532,8 +532,8 @@ export class IncomingHeader
     public static CREATABLE_ROOM_MODELS = 9341;
 
     // Custom features — IDs 9400+ reserved
-    public static EARNINGS_CENTER = 9407;
-    public static EARNINGS_CLAIM_RESULT = 9408;
+    public static INCOME_REWARD_STATUS = 3667;
+    public static INCOME_REWARD_CLAIM_RESPONSE = 33;
     public static INCOME_REWARD_NOTIFICATION = 2534;
     // SnowStorm (AIR Game2 arena messages).
     public static GAME2_GAME_CREATED = 268;

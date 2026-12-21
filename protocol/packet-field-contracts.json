@@ -7874,56 +7874,40 @@
       ]
     },
     {
-      "name": "EARNINGS_REQUEST",
+      "name": "INCOME_REWARD_CLAIM",
       "direction": "client_to_server",
-      "header": 9308,
-      "java": {
-        "symbol": "RequestEarningsCenterEvent",
-        "className": "RequestEarningsCenterEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/earnings/RequestEarningsCenterEvent.java"
+      "header": 1472,
+      "csharp": {
+        "symbol": "IncomeRewardClaimEvent",
+        "className": "IncomeRewardClaimEvent",
+        "path": "Communication/Packets/Incoming/Earnings/IncomeRewardClaimEvent.cs"
       },
       "typescript": {
-        "symbol": "EARNINGS_REQUEST",
-        "className": "RequestEarningsCenterComposer",
-        "path": "packages/communication/src/messages/outgoing/earnings/RequestEarningsCenterComposer.ts"
-      },
-      "fields": []
-    },
-    {
-      "name": "EARNINGS_CLAIM",
-      "direction": "client_to_server",
-      "header": 9309,
-      "java": {
-        "symbol": "ClaimEarningsRewardEvent",
-        "className": "ClaimEarningsRewardEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/earnings/ClaimEarningsRewardEvent.java"
-      },
-      "typescript": {
-        "symbol": "EARNINGS_CLAIM",
-        "className": "ClaimEarningsRewardComposer",
-        "path": "packages/communication/src/messages/outgoing/earnings/ClaimEarningsRewardComposer.ts"
+        "symbol": "INCOME_REWARD_CLAIM",
+        "className": "ClaimIncomeRewardComposer",
+        "path": "packages/communication/src/messages/outgoing/earnings/ClaimIncomeRewardComposer.ts"
       },
       "fields": [
         {
           "kind": "scalar",
-          "type": "string",
-          "name": "categoryKey"
+          "type": "byte",
+          "name": "rewardCategory"
         }
       ]
     },
     {
-      "name": "EARNINGS_CLAIM_ALL",
+      "name": "INCOME_REWARD_STATUS",
       "direction": "client_to_server",
-      "header": 9310,
-      "java": {
-        "symbol": "ClaimAllEarningsRewardsEvent",
-        "className": "ClaimAllEarningsRewardsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/earnings/ClaimAllEarningsRewardsEvent.java"
+      "header": 3726,
+      "csharp": {
+        "symbol": "IncomeRewardStatusEvent",
+        "className": "IncomeRewardStatusEvent",
+        "path": "Communication/Packets/Incoming/Earnings/IncomeRewardStatusEvent.cs"
       },
       "typescript": {
-        "symbol": "EARNINGS_CLAIM_ALL",
-        "className": "ClaimAllEarningsRewardsComposer",
-        "path": "packages/communication/src/messages/outgoing/earnings/ClaimAllEarningsRewardsComposer.ts"
+        "symbol": "INCOME_REWARD_STATUS",
+        "className": "GetIncomeRewardStatusComposer",
+        "path": "packages/communication/src/messages/outgoing/earnings/GetIncomeRewardStatusComposer.ts"
       },
       "fields": []
     },
@@ -11674,13 +11658,40 @@
       ]
     },
     {
+      "name": "INCOME_REWARD_CLAIM_RESPONSE",
+      "direction": "server_to_client",
+      "header": 33,
+      "csharp": {
+        "symbol": "IncomeRewardClaimResponseComposer",
+        "className": "IncomeRewardClaimResponseComposer",
+        "path": "Communication/Packets/Outgoing/Earnings/IncomeRewardClaimResponseComposer.cs"
+      },
+      "typescript": {
+        "symbol": "INCOME_REWARD_CLAIM_RESPONSE",
+        "className": "IncomeRewardClaimResponseParser",
+        "path": "packages/communication/src/messages/parser/earnings/IncomeRewardClaimResponseParser.ts"
+      },
+      "fields": [
+        {
+          "kind": "scalar",
+          "type": "byte",
+          "name": "rewardCategory"
+        },
+        {
+          "kind": "scalar",
+          "type": "boolean",
+          "name": "result"
+        }
+      ]
+    },
+    {
       "name": "INCOME_REWARD_NOTIFICATION",
       "direction": "server_to_client",
       "header": 2534,
-      "java": {
+      "csharp": {
         "symbol": "IncomeRewardNotificationComposer",
         "className": "IncomeRewardNotificationComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/earnings/IncomeRewardNotificationComposer.java"
+        "path": "Communication/Packets/Outgoing/Earnings/IncomeRewardNotificationComposer.cs"
       },
       "typescript": {
         "symbol": "INCOME_REWARD_NOTIFICATION",
@@ -11691,7 +11702,7 @@
         {
           "kind": "scalar",
           "type": "byte",
-          "name": ""
+          "name": "rewardCategory"
         }
       ]
     },
@@ -23065,36 +23076,20 @@
       "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
     },
     {
-      "name": "EARNINGS_CENTER",
+      "name": "INCOME_REWARD_STATUS",
       "direction": "server_to_client",
-      "header": 9407,
-      "java": {
-        "symbol": "EarningsCenterComposer",
-        "className": "EarningsCenterComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/earnings/EarningsCenterComposer.java"
+      "header": 3667,
+      "csharp": {
+        "symbol": "IncomeRewardStatusComposer",
+        "className": "IncomeRewardStatusComposer",
+        "path": "Communication/Packets/Outgoing/Earnings/IncomeRewardStatusComposer.cs"
       },
       "typescript": {
-        "symbol": "EARNINGS_CENTER",
-        "className": "EarningsCenterParser",
-        "path": "packages/communication/src/messages/parser/earnings/EarningsCenterParser.ts"
+        "symbol": "INCOME_REWARD_STATUS",
+        "className": "IncomeRewardStatusParser",
+        "path": "packages/communication/src/messages/parser/earnings/IncomeRewardStatusParser.ts"
       },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside serializeEntry"
-    },
-    {
-      "name": "EARNINGS_CLAIM_RESULT",
-      "direction": "server_to_client",
-      "header": 9408,
-      "java": {
-        "symbol": "EarningsClaimResultComposer",
-        "className": "EarningsClaimResultComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/earnings/EarningsClaimResultComposer.java"
-      },
-      "typescript": {
-        "symbol": "EARNINGS_CLAIM_RESULT",
-        "className": "EarningsClaimResultParser",
-        "path": "packages/communication/src/messages/parser/earnings/EarningsClaimResultParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
+      "reason": "C# analyzer: Data-dependent packet operations in foreach inside Compose; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
     },
     {
       "name": "DAILY_TASK_UPDATED",
@@ -23518,7 +23513,7 @@
       {"direction":"server_to_client","header":23,"sourceClass":"class_3166","sourcePath":"decompiled/scripts/package_112/class_3166.as","sourceSha256":"658877348fcc2fdb9a9f2422ea5baa70aca48e02b28334ffb6f62aa764034444","mapLine":1494,"reportedName":"UpgradeChestResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredChestUpgradeComposer"],"typescript":["CHEST_UPGRADE_RESULT"]}},
       {"direction":"server_to_client","header":26,"sourceClass":"class_3030","sourcePath":"decompiled/scripts/package_194/class_3030.as","sourceSha256":"91ed1750f401e4c3401676d3b05b23e8510cd2bd3185276e3f7232dd7758fd86","mapLine":1554,"reportedName":"WiredTradeItemsUpdate","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredChestTradeItemsComposer"],"typescript":["WIRED_TRADE_ITEMS"]}},
       {"direction":"server_to_client","header":30,"sourceClass":"class_2605","sourcePath":"decompiled/scripts/package_102/class_2605.as","sourceSha256":"cba4d3bd6e1da2169299c869b5332bf276b8dee6909e835f752448c500d8f993","mapLine":1639,"reportedName":"FurniRentOrBuyoutOffer","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["RENTABLE_FURNI_RENT_OR_BUYOUT_OFFER"]}},
-      {"direction":"server_to_client","header":33,"sourceClass":"class_3710","sourcePath":"decompiled/scripts/package_221/class_3710.as","sourceSha256":"e700748ebec3f380d949f6682b5b02dc170f14379772f9fcd5a65820f6c25603","mapLine":1680,"reportedName":"IncomeRewardClaimResponse","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"server_to_client","header":33,"sourceClass":"class_3710","sourcePath":"decompiled/scripts/package_221/class_3710.as","sourceSha256":"e700748ebec3f380d949f6682b5b02dc170f14379772f9fcd5a65820f6c25603","mapLine":1680,"reportedName":"IncomeRewardClaimResponse","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardClaimResponseComposer"],"typescript":["INCOME_REWARD_CLAIM_RESPONSE"]}},
       {"direction":"server_to_client","header":49,"sourceClass":"UserGameAchievementsMessageEvent","sourcePath":"decompiled/scripts/package_204/UserGameAchievementsMessageEvent.as","sourceSha256":"2a42169b13f695e151c154e1baf0c4c8eda5f30c11e154ea651c4108bee135d3","mapLine":1811,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GameAchievementListComposer"],"typescript":["GAME_CENTER_ACHIEVEMENTS"]}},
       {"direction":"server_to_client","header":50,"sourceClass":"class_3906","sourcePath":"decompiled/scripts/package_42/class_3906.as","sourceSha256":"16445d7692206c2818fe5ad035d85d74f6fe2ef26054c0ae2f8f51f19e4d662e","mapLine":1814,"reportedName":"HabbiconInfo","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["HabbiconInfoComposer"],"typescript":["HABBICON_INFO"]}},
       {"direction":"server_to_client","header":53,"sourceClass":"class_2695","sourcePath":"decompiled/scripts/package_118/class_2695.as","sourceSha256":"41cc061137d16a0aef1da78ff03da48f75699f15fbf043bf1dee9b71e7ddc496","mapLine":1821,"reportedName":"BotForceOpenContextMenu","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["BOT_FORCE_OPEN_CONTEXT_MENU"]}},
@@ -23910,7 +23905,7 @@
       {"direction":"server_to_client","header":2522,"sourceClass":"class_2864","sourcePath":"decompiled/scripts/package_171/class_2864.as","sourceSha256":"cd330afa6e46578b2abcfeafc3e7f1786139425d68b9ae5223a17e0e77e3addb","mapLine":1535,"reportedName":"IsBadgeRequestFulfilled","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["BADGE_REQUEST_FULFILLED"]}},
       {"direction":"server_to_client","header":2526,"sourceClass":"class_3814","sourcePath":"decompiled/scripts/package_171/class_3814.as","sourceSha256":"d11a90f520a6736ca50ccf9ec69f2d0e6d62cf73a7b80881d0aa6198c583a68b","mapLine":1536,"reportedName":"BadgeInfo","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["BADGE_INFO"]}},
       {"direction":"server_to_client","header":2527,"sourceClass":"class_3361","sourcePath":"decompiled/scripts/package_215/class_3361.as","sourceSha256":"ee9f79f95f97b90a99b583c329cddba736467d05cd2fc38493f02019c035420a","mapLine":1537,"reportedName":"UserNftWardrobeSelection","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SelectedNftWardrobeOutfitComposer"],"typescript":["USER_NFT_WARDROBE_SELECTION"]}},
-      {"direction":"server_to_client","header":2534,"sourceClass":"class_3849","sourcePath":"decompiled/scripts/package_221/class_3849.as","sourceSha256":"b0e0a3525d9d414cb8dc7a2cd9dd3f18352e6fcd0f2e8898863778a8fbafd0ce","mapLine":1539,"reportedName":"IncomeRewardNotification","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["INCOME_REWARD_NOTIFICATION"]}},
+      {"direction":"server_to_client","header":2534,"sourceClass":"class_3849","sourcePath":"decompiled/scripts/package_221/class_3849.as","sourceSha256":"b0e0a3525d9d414cb8dc7a2cd9dd3f18352e6fcd0f2e8898863778a8fbafd0ce","mapLine":1539,"reportedName":"IncomeRewardNotification","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardNotificationComposer"],"typescript":["INCOME_REWARD_NOTIFICATION"]}},
       {"direction":"server_to_client","header":2535,"sourceClass":"class_2423","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/incoming/userdefinedroomevents/class_2423.as","sourceSha256":"36d72fe62f5b8f5406d69bf57f665e678aa245ab8cc4eef4321cc584631af042","mapLine":1540,"reportedName":"Open","namingSource":"Sulek","canonicalName":"WiredOpen","canonicalStatus":"semantic-verified","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":2536,"sourceClass":"class_1968","sourcePath":"decompiled/scripts/package_1/class_1968.as","sourceSha256":"8f1af55bbc0b2b6e691178abfa921f12aa9a63ec4abf3d166f6571d93c2f5552","mapLine":1541,"reportedName":"UserObject","namingSource":"Sulek","canonicalName":"UserObject","canonicalStatus":"semantic-verified","localBindings":{"csharp":["UserObjectComposer"],"typescript":["USER_INFO"]}},
       {"direction":"server_to_client","header":2537,"sourceClass":"class_3847","sourcePath":"decompiled/scripts/package_194/class_3847.as","sourceSha256":"0149094f27cc4f74cb371576050bade40bddf444aacbc1546d73bcbfdeb2b06e","mapLine":1542,"reportedName":"WiredTradeCancelled","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredChestTradeCancelledComposer"],"typescript":["WIRED_TRADE_CANCELLED"]}},
@@ -24099,7 +24094,7 @@
       {"direction":"server_to_client","header":3651,"sourceClass":"class_3042","sourcePath":"decompiled/scripts/package_185/class_3042.as","sourceSha256":"063c6ec1ee1f4eeec3d5e1301969c16f943bf78f1cdf952fc50acf583264616b","mapLine":1752,"reportedName":"RaidProtectionCapability","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RaidProtectionCapabilityComposer"],"typescript":[]}},
       {"direction":"server_to_client","header":3656,"sourceClass":"class_2950","sourcePath":"decompiled/scripts/package_157/class_2950.as","sourceSha256":"d392312d088e8dea35d3a7a4da14a570400d294d6ce772690d2e2a5866a67f79","mapLine":1753,"reportedName":"PollError","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["POLL_ERROR"]}},
       {"direction":"server_to_client","header":3660,"sourceClass":"class_3218","sourcePath":"decompiled/scripts/package_206/class_3218.as","sourceSha256":"89553b4dcc5cc426b4dc9a8a384e4b3f18cf724f59e399c291164846050ceeb2","mapLine":1754,"reportedName":"FigureSetIds","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["FigureSetIdsComposer"],"typescript":["USER_CLOTHING"]}},
-      {"direction":"server_to_client","header":3667,"sourceClass":"class_3595","sourcePath":"decompiled/scripts/package_221/class_3595.as","sourceSha256":"bf81dbbffb2b2ed7eb7c38333c8e3ca31af7935f854267a2c00a84212c993295","mapLine":1755,"reportedName":"IncomeRewardStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"server_to_client","header":3667,"sourceClass":"class_3595","sourcePath":"decompiled/scripts/package_221/class_3595.as","sourceSha256":"bf81dbbffb2b2ed7eb7c38333c8e3ca31af7935f854267a2c00a84212c993295","mapLine":1755,"reportedName":"IncomeRewardStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardStatusComposer"],"typescript":["INCOME_REWARD_STATUS"]}},
       {"direction":"server_to_client","header":3682,"sourceClass":"class_3715","sourcePath":"decompiled/scripts/package_150/class_3715.as","sourceSha256":"4edd6e5a0d6d029f0a02654d7aa3bba98739876440c96e847212aa222c54f884","mapLine":1756,"reportedName":"CampaignCalendarData","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CampaignCalendarDataComposer"],"typescript":["CAMPAIGN_CALENDAR_DATA"]}},
       {"direction":"server_to_client","header":3687,"sourceClass":"class_2827","sourcePath":"decompiled/scripts/package_122/class_2827.as","sourceSha256":"f16e13a3fde26c41b9b8594eb3dc298b773d2f8c27e36f92a18ba25ec3078f2f","mapLine":1757,"reportedName":"WiredErrorLogs","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredErrorLogsComposer"],"typescript":["WIRED_ERROR_LOGS"]}},
       {"direction":"server_to_client","header":3689,"sourceClass":"class_3779","sourcePath":"decompiled/scripts/package_104/class_3779.as","sourceSha256":"e7f0eea166d9407b1af594a0eb7e4a3929c26ad44a309e4a26089fbfd9d35bf8","mapLine":1758,"reportedName":"TradeNftAssetInventory","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
@@ -24365,7 +24360,7 @@
       {"direction":"client_to_server","header":1465,"sourceClass":"class_3158","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/inventory/trading/class_3158.as","sourceSha256":"0e8a27b60bb6c1497211f01d68ff337efadc4c9f93de94998d4eb6574956c2dd","mapLine":718,"reportedName":"AddItemToTrade","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["TradingOfferItemEvent"],"typescript":["TRADE_ITEM"]}},
       {"direction":"client_to_server","header":1470,"sourceClass":"class_3388","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/userdefinedroomevents/wiredmenu/class_3388.as","sourceSha256":"261046e2b2641576288e3e90f3567afa5c3f73fde7a11ecf13000e9357dffb64","mapLine":719,"reportedName":"WiredUpdateRoom","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredRoomUpdateEvent"],"typescript":["WIRED_ROOM_UPDATE"]}},
       {"direction":"client_to_server","header":1471,"sourceClass":"class_2391","sourcePath":"decompiled/scripts/package_97/class_2391.as","sourceSha256":"60e55a6185769030ce63103c8afb7c201dfd1567add9d82292be31d60cf26e47","mapLine":720,"reportedName":"DropCarryItem","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["DropHandItemEvent"],"typescript":["UNIT_DROP_HAND_ITEM"]}},
-      {"direction":"client_to_server","header":1472,"sourceClass":"class_2304","sourcePath":"decompiled/scripts/package_31/class_2304.as","sourceSha256":"41b56583c297d1db856a3c7d7145344c6eaa3e0b4b9b496ae45dea117d8b6dab","mapLine":721,"reportedName":"IncomeRewardClaim","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"client_to_server","header":1472,"sourceClass":"class_2304","sourcePath":"decompiled/scripts/package_31/class_2304.as","sourceSha256":"41b56583c297d1db856a3c7d7145344c6eaa3e0b4b9b496ae45dea117d8b6dab","mapLine":721,"reportedName":"IncomeRewardClaim","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardClaimEvent"],"typescript":["INCOME_REWARD_CLAIM"]}},
       {"direction":"client_to_server","header":1486,"sourceClass":"class_2881","sourcePath":"decompiled/scripts/package_100/class_2881.as","sourceSha256":"a4f0544d20f7b4f36bb6065a0cfe6232446c84c339ee54e2ef106d11210c2873","mapLine":722,"reportedName":"SetMannequinName","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SetMannequinNameEvent"],"typescript":["MANNEQUIN_SAVE_NAME"]}},
       {"direction":"client_to_server","header":1490,"sourceClass":"class_2654","sourcePath":"decompiled/scripts/package_16/class_2654.as","sourceSha256":"e360492b1733ced21e40cf5ab6d5b6719ab3b7c55a75ab7fb3c64b8b14f79b11","mapLine":723,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":1491,"sourceClass":"class_1922","sourcePath":"decompiled/scripts/package_31/class_1922.as","sourceSha256":"b82de6d90e325088d292e95a8b5c94ed4e6639439d9732a74e9b0aaf199972c8","mapLine":724,"reportedName":"CreditVaultStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
@@ -24710,7 +24705,7 @@
       {"direction":"client_to_server","header":3706,"sourceClass":"class_2734","sourcePath":"decompiled/scripts/package_66/class_2734.as","sourceSha256":"bd4cf1e629f15d484834a4fe6d78375d6ec22a3b2927e4a9616728981d63d313","mapLine":1105,"reportedName":"MoveEntityInFlat","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["MoveEntityInFlatEvent"],"typescript":["MOVE_ENTITY_IN_FLAT"]}},
       {"direction":"client_to_server","header":3709,"sourceClass":"class_3859","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/inventory/trading/class_3859.as","sourceSha256":"70e7c6d23e204bd1f34db6525867d9a82dc93e7d102c36b7e553e512ee85fdce","mapLine":1106,"reportedName":"ConfirmDeclineTrading","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["TradingCancelConfirmEvent"],"typescript":["TRADE_CANCEL"]}},
       {"direction":"client_to_server","header":3721,"sourceClass":"class_3446","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/quest/class_3446.as","sourceSha256":"d9fcdf70ea3730e2a6b4ee8d9cb6b68f3aa94631350abfbe5012aae89c8cd2f5","mapLine":1107,"reportedName":"GetDailyQuest","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GET_DAILY_QUEST"]}},
-      {"direction":"client_to_server","header":3726,"sourceClass":"class_1895","sourcePath":"decompiled/scripts/package_31/class_1895.as","sourceSha256":"f6b045ee083fe68cfb81f8161e781e5c4e193f13f754cae368752289e4157ba3","mapLine":1108,"reportedName":"IncomeRewardStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"client_to_server","header":3726,"sourceClass":"class_1895","sourcePath":"decompiled/scripts/package_31/class_1895.as","sourceSha256":"f6b045ee083fe68cfb81f8161e781e5c4e193f13f754cae368752289e4157ba3","mapLine":1108,"reportedName":"IncomeRewardStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardStatusEvent"],"typescript":["INCOME_REWARD_STATUS"]}},
       {"direction":"client_to_server","header":3727,"sourceClass":"class_3219","sourcePath":"decompiled/scripts/package_37/class_3219.as","sourceSha256":"5e3c25e0d6d54d6d0bed2171bae60214af21e8bd45c090cbb4910f550c2c2f24","mapLine":1109,"reportedName":"GuideSessionInviteRequester","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GUIDE_SESSION_INVITE_REQUESTER"]}},
       {"direction":"client_to_server","header":3732,"sourceClass":"class_2636","sourcePath":"decompiled/scripts/package_66/class_2636.as","sourceSha256":"2d7b8694dbda0f0fbf081b9bb94d39e2d6646bf0c715d8b4bc07bc8f92c2d43e","mapLine":1110,"reportedName":"GiveSupplementToPet","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":3739,"sourceClass":"class_1956","sourcePath":"decompiled/scripts/package_40/class_1956.as","sourceSha256":"164f1a39047a512835e8c9484827ada73cd2ba665d1234f30d8b59a8114a9bd5","mapLine":1111,"reportedName":"RespectPet","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RespectPetEvent"],"typescript":["PET_RESPECT"]}},

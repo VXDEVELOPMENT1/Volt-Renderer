@@ -1,5 +1,6 @@
 import { PluginMessageComposer, PluginMessageEvent } from './messages';
 import { RoomWalkPreviewComposer, RoomWalkPreviewEvent } from './messages';
+import { IncomeRewardStatusEvent, IncomeRewardNotificationEvent, IncomeRewardClaimResponseEvent, GetIncomeRewardStatusComposer, ClaimIncomeRewardComposer } from './messages';
 import { WiredClearErrorLogsComposer, WiredErrorLogsEvent, WiredGetErrorLogsComposer } from './messages';
 import { WiredContractOpenEvent, WiredContractContentsEvent, WiredContractUpdateResultEvent, GetWiredContractContentsComposer, UpdateWiredContractComposer } from './messages';
 import { BuildersClubFurniCountMessageEvent, BuildersClubPlacementWarningMessageEvent, BuildersClubPlaceRoomItemMessageComposer, BuildersClubPlaceWallItemMessageComposer, BuildersClubSubscriptionStatusMessageEvent } from './messages';
@@ -36,7 +37,6 @@ import { GetHotLooksComposer, HotLooksEvent } from './messages';
 import { ClaimNftCollectionBonusMessageComposer, ClaimNftCollectionRewardMessageComposer, ClaimNftRewardsMessageComposer, CollectibleMintableItemTypesMessageEvent, CollectibleMintingEnabledMessageEvent, CollectibleWalletAddressesMessageEvent, CollectorScoreMessageEvent, EmeraldBalanceMessageEvent, GetCollectibleMintableItemTypesMessageComposer, GetCollectibleMintingEnabledMessageComposer, GetCollectibleWalletAddressesMessageComposer, GetCollectorScoreMessageComposer, GetNftClaimsMessageComposer, GetNftCollectionsMessageComposer, GetNftStoreOffersMessageComposer, MintCollectibleMessageComposer, MintCollectibleResultMessageEvent, NftClaimResultMessageEvent, NftClaimsMessageEvent, NftCollectionBonusClaimResultMessageEvent, NftCollectionRewardClaimResultMessageEvent, NftCollectionsMessageEvent, NftRewardBoxResultMessageEvent, NftRewardBoxStateMessageEvent, NftStoreOffersMessageEvent, NftStorePurchaseResultMessageEvent, OpenNftRewardBoxMessageComposer, PurchaseNftStoreOfferMessageComposer } from './messages';
 import { GetSelectedNftWardrobeOutfitMessageComposer, GetUserNftWardrobeMessageComposer, SaveUserNftWardrobeMessageComposer, SelectedNftWardrobeOutfitMessageEvent, UserNftWardrobeMessageEvent } from './messages';
 import { ChestCoinsEvent, ChestFurniChunkEvent, ChestFurniUpdateEvent, ChestOpenComposer, ChestOpenEvent, ChestSettingsUpdatedEvent, ChestStartDepositComposer, ChestWithdrawAllComposer, ChestWithdrawCoinsComposer, ChestWithdrawFurniComposer, ChestCloseComposer, ChestSaveOptionsComposer, ChestSaveSettingsComposer, ChestSaveNotificationsComposer, ChestUpgradeCapacityComposer, ChestUpgradeResultEvent, WiredTransactionGetRoomLogsComposer, WiredTransactionGetChestLogsComposer, WiredChestLockComposer, WiredTransactionLogListEvent, WiredTradeErrorEvent, WiredTradeOpenEvent, WiredTradeItemsEvent, WiredTradeCancelledEvent, WiredTradeCompletedEvent, WiredTradeOfferItemsComposer, WiredTradeAcceptComposer, WiredTradeCancelComposer, WiredTransactionFailEvent, WiredTransactionSuccessEvent } from './messages';
-import { EarningsCenterEvent, EarningsClaimResultEvent, IncomeRewardNotificationEvent, RequestEarningsCenterComposer, ClaimEarningsRewardComposer, ClaimAllEarningsRewardsComposer } from './messages';
 import { ActiveDailyTasksMessageEvent, ClaimDailyTaskMessageComposer, ClaimRewardTrackPrizeMessageComposer, DailyTaskUpdatedMessageEvent, DailyTasksAddedMessageEvent, GetDailyTasksMessageComposer, GetRewardTracksMessageComposer, PurchaseRewardTrackPremiumMessageComposer, RewardTrackClaimResultMessageEvent, RewardTrackPremiumPurchaseResultMessageEvent, RewardTrackProgressMessageEvent, RewardTracksMessageEvent } from './messages';
 import { TreasureHuntFirstWinnerMessageEvent, TreasureHuntFailMessageEvent, TreasureHuntUpdateMessageEvent } from './messages';
 import { SelfDonationResultMessageEvent, SelfDonationMessageComposer } from './messages';
@@ -651,8 +651,8 @@ export class VoltMessages implements IMessageConfiguration
 
         // Custom features
         this._events.set(IncomingHeader.HOT_LOOKS, HotLooksEvent);
-        this._events.set(IncomingHeader.EARNINGS_CENTER, EarningsCenterEvent);
-        this._events.set(IncomingHeader.EARNINGS_CLAIM_RESULT, EarningsClaimResultEvent);
+        this._events.set(IncomingHeader.INCOME_REWARD_STATUS, IncomeRewardStatusEvent);
+        this._events.set(IncomingHeader.INCOME_REWARD_CLAIM_RESPONSE, IncomeRewardClaimResponseEvent);
         this._events.set(IncomingHeader.INCOME_REWARD_NOTIFICATION, IncomeRewardNotificationEvent);
         this._events.set(IncomingHeader.WIRED_REWARD, WiredRewardResultMessageEvent);
         this._events.set(IncomingHeader.WIRED_SAVE, WiredSaveSuccessEvent);
@@ -1539,9 +1539,8 @@ export class VoltMessages implements IMessageConfiguration
 
         // Custom features
         this._composers.set(OutgoingHeader.GET_HOT_LOOKS, GetHotLooksComposer);
-        this._composers.set(OutgoingHeader.EARNINGS_REQUEST, RequestEarningsCenterComposer);
-        this._composers.set(OutgoingHeader.EARNINGS_CLAIM, ClaimEarningsRewardComposer);
-        this._composers.set(OutgoingHeader.EARNINGS_CLAIM_ALL, ClaimAllEarningsRewardsComposer);
+        this._composers.set(OutgoingHeader.INCOME_REWARD_STATUS, GetIncomeRewardStatusComposer);
+        this._composers.set(OutgoingHeader.INCOME_REWARD_CLAIM, ClaimIncomeRewardComposer);
     }
 
     public get events(): Map<number, Function>

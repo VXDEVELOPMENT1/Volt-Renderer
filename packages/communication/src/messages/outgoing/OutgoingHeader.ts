@@ -541,9 +541,8 @@ export class OutgoingHeader
 
 
     // Custom features — IDs 9300+ reserved
-    public static EARNINGS_REQUEST = 9308;
-    public static EARNINGS_CLAIM = 9309;
-    public static EARNINGS_CLAIM_ALL = 9310;
+    public static INCOME_REWARD_STATUS = 3726;
+    public static INCOME_REWARD_CLAIM = 1472;
     // SnowStorm (AIR Game2 messages).
     public static GAME2LOADSTAGEREADYMESSAGE = 3294;
     public static GAME2SETUSERMOVETARGETMESSAGE = 58;
