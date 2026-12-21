@@ -1,16 +1,12 @@
 import { IMessageComposer } from '@volt/api';
 
-/**
- * Official `class_3741`, sent by `SelfDonationTool.onDonate`:
- * `(isWallItem, typeId, legacyPosterId, amount)`.
- */
 export class SelfDonationMessageComposer implements IMessageComposer<ConstructorParameters<typeof SelfDonationMessageComposer>>
 {
     private _data: ConstructorParameters<typeof SelfDonationMessageComposer>;
 
-    constructor(isWallItem: boolean, typeId: number, legacyPosterId: string = '', amount: number = 1)
+    constructor(isWallItem: boolean, typeId: number, legacyPosterId: string = '', amount: number = 1, extraParam: string = '')
     {
-        this._data = [isWallItem, typeId, legacyPosterId, amount];
+        this._data = [isWallItem, typeId, legacyPosterId, amount, extraParam];
     }
 
     public getMessageArray()

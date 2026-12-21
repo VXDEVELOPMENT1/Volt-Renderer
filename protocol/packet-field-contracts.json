@@ -4638,7 +4638,7 @@
     {
       "name": "SELF_DONATION",
       "direction": "client_to_server",
-      "header": 65452,
+      "header": 3403,
       "java": {
         "symbol": "SelfDonationEvent",
         "className": "SelfDonationEvent",
@@ -4669,6 +4669,11 @@
           "kind": "scalar",
           "type": "int",
           "name": "amount"
+        },
+        {
+          "kind": "scalar",
+          "type": "string",
+          "name": "extraParam"
         }
       ]
     },
@@ -4911,7 +4916,7 @@
     {
       "name": "ITEM_STACK_HELPER_ADJACENT",
       "direction": "client_to_server",
-      "header": 65449,
+      "header": 321,
       "java": {
         "symbol": "SetStackHelperAdjacentHeightEvent",
         "className": "SetStackHelperAdjacentHeightEvent",
@@ -5072,7 +5077,7 @@
     {
       "name": "GET_CFH_STATUS",
       "direction": "client_to_server",
-      "header": 65447,
+      "header": 3464,
       "java": {
         "symbol": "MySanctionStatusEvent",
         "className": "MySanctionStatusEvent",
@@ -5083,13 +5088,7 @@
         "className": "GetCfhStatusMessageComposer",
         "path": "packages/communication/src/messages/outgoing/help/GetCfhStatusMessageComposer.ts"
       },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
-        }
-      ]
+      "fields": []
     },
     {
       "name": "OPEN_QUEST_TRACKER",
@@ -5222,7 +5221,7 @@
     {
       "name": "UNIT_GIVE_HANDITEM_PET",
       "direction": "client_to_server",
-      "header": 65446,
+      "header": 3825,
       "java": {
         "symbol": "RoomUserGiveHandItemPetEvent",
         "className": "RoomUserGiveHandItemPetEvent",
@@ -6790,7 +6789,7 @@
     {
       "name": "UNSEEN_RESET_CATEGORY",
       "direction": "client_to_server",
-      "header": 65428,
+      "header": 2733,
       "java": {
         "symbol": "UnseenResetCategoryEvent",
         "className": "UnseenResetCategoryEvent",
@@ -10133,7 +10132,7 @@
     {
       "name": "LOVELOCK_FURNI_FINISHED",
       "direction": "server_to_client",
-      "header": 65420,
+      "header": 865,
       "java": {
         "symbol": "LoveLockFurniFinishedComposer",
         "className": "LoveLockFurniFinishedComposer",
@@ -10541,7 +10540,7 @@
     {
       "name": "HOTEL_WILL_CLOSE_MINUTES",
       "direction": "server_to_client",
-      "header": 65516,
+      "header": 1581,
       "java": {
         "symbol": "HotelWillCloseInMinutesComposer",
         "className": "HotelWillCloseInMinutesComposer",
@@ -13623,7 +13622,7 @@
     {
       "name": "HOTEL_CLOSES_AND_OPENS_AT",
       "direction": "server_to_client",
-      "header": 65488,
+      "header": 1717,
       "java": {
         "symbol": "HotelClosesAndWillOpenAtComposer",
         "className": "HotelClosesAndWillOpenAtComposer",
@@ -15135,7 +15134,7 @@
     {
       "name": "HOTEL_CLOSED_AND_OPENS",
       "direction": "server_to_client",
-      "header": 65474,
+      "header": 1906,
       "java": {
         "symbol": "HotelClosedAndOpensComposer",
         "className": "HotelClosedAndOpensComposer",
@@ -19201,7 +19200,7 @@
     {
       "name": "UNSEEN_RESET_ITEMS",
       "direction": "client_to_server",
-      "header": 65459,
+      "header": 1721,
       "java": {
         "symbol": "UnseenResetItemsEvent",
         "className": "UnseenResetItemsEvent",

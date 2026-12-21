@@ -335,7 +335,7 @@ export class IncomingHeader
     public static MODERATOR_TOOL_PREFERENCES = 1736;
     public static LOVELOCK_FURNI_START = 1967;
     public static LOVELOCK_FURNI_FRIEND_COMFIRMED = 2495;
-    public static LOVELOCK_FURNI_FINISHED = 65420;
+    public static LOVELOCK_FURNI_FINISHED = 865;
     public static GIFT_RECEIVER_NOT_FOUND = 634;
     public static GIFT_OPENED = 2683;
     public static FLOOD_CONTROL = 2635;
@@ -411,9 +411,9 @@ export class IncomingHeader
     public static CLUB_GIFT_NOTIFICATION = 3606;
     public static INTERSTITIAL_MESSAGE = 2488;
     public static ROOM_AD_ERROR = 2173;
-    public static HOTEL_CLOSED_AND_OPENS = 65474;
-    public static HOTEL_CLOSES_AND_OPENS_AT = 65488;
-    public static HOTEL_WILL_CLOSE_MINUTES = 65516;
+    public static HOTEL_CLOSED_AND_OPENS = 1906;
+    public static HOTEL_CLOSES_AND_OPENS_AT = 1717;
+    public static HOTEL_WILL_CLOSE_MINUTES = 1581;
     public static HOTEL_MAINTENANCE = 3376;
     public static JUKEBOX_PLAYLIST_FULL = 960;
     public static JUKEBOX_SONG_DISKS = 832;

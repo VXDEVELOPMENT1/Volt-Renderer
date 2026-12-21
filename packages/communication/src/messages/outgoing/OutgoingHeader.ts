@@ -135,7 +135,7 @@ export class OutgoingHeader
     public static SET_AREA_HIDE = 2837;
     public static SET_OBJECT_DATA = 3875;
     public static ITEM_STACK_HELPER = 1533;
-    public static ITEM_STACK_HELPER_ADJACENT = 65449;
+    public static ITEM_STACK_HELPER_ADJACENT = 321;
     public static ITEM_WALL_CLICK = OutgoingHeader.FURNITURE_WALL_MULTISTATE;
     public static ITEM_WALL_UPDATE = OutgoingHeader.FURNITURE_WALL_UPDATE;
     public static MARKETPLACE_CONFIG = 1836;
@@ -389,7 +389,7 @@ export class OutgoingHeader
     // AIR 13 help: 2935 ask for my reports, 3063 appeal one of them.
     public static CATALOG_REQUESET_PET_BREEDS = 1137;
     public static APPROVE_NAME = 1723;
-    public static UNIT_GIVE_HANDITEM_PET = 65446;
+    public static UNIT_GIVE_HANDITEM_PET = 3825;
     public static PET_MOUNT = 2336;
     public static GET_BADGE_INFO = 1785;
     public static FURNITURE_GROUP_INFO = 1787;
@@ -398,8 +398,8 @@ export class OutgoingHeader
     public static REMOVE_PET_SADDLE = 1960;
     public static TOGGLE_PET_RIDING = 1830;
     public static TOGGLE_PET_BREEDING = 944;
-    public static UNSEEN_RESET_CATEGORY = 65428;
-    public static UNSEEN_RESET_ITEMS = 65459;
+    public static UNSEEN_RESET_CATEGORY = 2733;
+    public static UNSEEN_RESET_ITEMS = 1721;
     public static COMMUNITY_GOAL_VOTE_COMPOSER = 3129;
     public static GET_PROMO_ARTICLES = 2420;
     public static ACCEPT_QUEST = 702;
@@ -494,7 +494,7 @@ export class OutgoingHeader
     public static CHAT_REVIEW_GUIDE_VOTE = 2793;
     public static CHAT_REVIEW_SESSION_CREATE = 3783;
     public static DELETE_PENDING_CALLS_FOR_HELP = 1665;
-    public static GET_CFH_STATUS = 65447;
+    public static GET_CFH_STATUS = 3464;
     public static GET_GUIDE_REPORTING_STATUS = 3228;
     public static GET_PENDING_CALLS_FOR_HELP = 1005;
     public static GET_QUIZ_QUESTIONS = 2488;
@@ -590,7 +590,7 @@ export class OutgoingHeader
     // AIR 13 Discord preferences (client -> server), official ids.
     public static DISCORD_PREFERENCES = 630;
     // AIR 13 self donation tool (client -> server), official id.
-    public static SELF_DONATION = 65452;
+    public static SELF_DONATION = 3403;
     // October AIR RecolorFurniture (package_100.class_2402), official id.
     public static RECOLOR_FURNITURE = 3284;
     // October AIR new wired editors and widgets, official ids.
