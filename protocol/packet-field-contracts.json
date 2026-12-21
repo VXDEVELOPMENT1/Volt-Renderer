@@ -172,16 +172,6 @@
           "MESSENGER_REQUEST_ERROR"
         ],
         "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "server_to_client",
-        "header": 65502,
-        "canonical": "NAVIGATOR_OPEN_ROOM_CREATOR",
-        "aliases": [
-          "COMPETITION_NO_OWNED_ROOMS"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
       }
     ],
     "unsupported": [
@@ -1451,18 +1441,18 @@
       ]
     },
     {
-      "name": "NAVIGATOR_SEARCH_OPEN",
+      "name": "NAVIGATOR_REMOVE_COLLAPSED_CATEGORY",
       "direction": "client_to_server",
-      "header": 65398,
+      "header": 462,
       "java": {
         "symbol": "NavigatorUncollapseCategoryEvent",
         "className": "NavigatorUncollapseCategoryEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/NavigatorUncollapseCategoryEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_SEARCH_OPEN",
-        "className": "NavigatorSearchOpenComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSearchOpenComposer.ts"
+        "symbol": "NAVIGATOR_REMOVE_COLLAPSED_CATEGORY",
+        "className": "NavigatorRemoveCollapsedCategoryComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorRemoveCollapsedCategoryComposer.ts"
       },
       "fields": [
         {
@@ -2374,18 +2364,18 @@
       ]
     },
     {
-      "name": "NAVIGATOR_CATEGORY_LIST_MODE",
+      "name": "NAVIGATOR_SEARCH_CODE_VIEW_MODE",
       "direction": "client_to_server",
-      "header": 65478,
+      "header": 2238,
       "java": {
         "symbol": "NavigatorCategoryListModeEvent",
         "className": "NavigatorCategoryListModeEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/NavigatorCategoryListModeEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_CATEGORY_LIST_MODE",
-        "className": "NavigatorCategoryListModeComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorCategoryListModeComposer.ts"
+        "symbol": "NAVIGATOR_SEARCH_CODE_VIEW_MODE",
+        "className": "NavigatorSearchCodeViewModeComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSearchCodeViewModeComposer.ts"
       },
       "fields": [
         {
@@ -3433,18 +3423,18 @@
       "fields": []
     },
     {
-      "name": "NAVIGATOR_SEARCH_CLOSE",
+      "name": "NAVIGATOR_ADD_COLLAPSED_CATEGORY",
       "direction": "client_to_server",
-      "header": 65467,
+      "header": 1694,
       "java": {
         "symbol": "NavigatorCollapseCategoryEvent",
         "className": "NavigatorCollapseCategoryEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/NavigatorCollapseCategoryEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_SEARCH_CLOSE",
-        "className": "NavigatorSearchCloseComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSearchCloseComposer.ts"
+        "symbol": "NAVIGATOR_ADD_COLLAPSED_CATEGORY",
+        "className": "NavigatorAddCollapsedCategoryComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorAddCollapsedCategoryComposer.ts"
       },
       "fields": [
         {
@@ -4070,18 +4060,18 @@
       ]
     },
     {
-      "name": "NAVIGATOR_SEARCH_SAVE",
+      "name": "NAVIGATOR_ADD_SAVED_SEARCH",
       "direction": "client_to_server",
-      "header": 65461,
+      "header": 399,
       "java": {
         "symbol": "AddSavedSearchEvent",
         "className": "AddSavedSearchEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/AddSavedSearchEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_SEARCH_SAVE",
-        "className": "NavigatorSearchSaveComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSearchSaveComposer.ts"
+        "symbol": "NAVIGATOR_ADD_SAVED_SEARCH",
+        "className": "NavigatorAddSavedSearchComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorAddSavedSearchComposer.ts"
       },
       "fields": [
         {
@@ -6148,18 +6138,18 @@
       ]
     },
     {
-      "name": "NAVIGATOR_SETTINGS_SAVE",
+      "name": "NAVIGATOR_WINDOW_PREFERENCES",
       "direction": "client_to_server",
-      "header": 65438,
+      "header": 2581,
       "java": {
         "symbol": "SaveWindowSettingsEvent",
         "className": "SaveWindowSettingsEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/SaveWindowSettingsEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_SETTINGS_SAVE",
-        "className": "NavigatorSettingsSaveComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSettingsSaveComposer.ts"
+        "symbol": "NAVIGATOR_WINDOW_PREFERENCES",
+        "className": "NavigatorWindowPreferencesComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorWindowPreferencesComposer.ts"
       },
       "fields": [
         {
@@ -7270,7 +7260,7 @@
     {
       "name": "GET_CATEGORIES_WITH_USER_COUNT",
       "direction": "client_to_server",
-      "header": 65424,
+      "header": 2675,
       "java": {
         "symbol": "GetCategoriesWithUserCountEvent",
         "className": "GetCategoriesWithUserCountEvent",
@@ -12473,22 +12463,6 @@
           "name": ""
         }
       ]
-    },
-    {
-      "name": "NAVIGATOR_OPEN_ROOM_CREATOR",
-      "direction": "server_to_client",
-      "header": 65502,
-      "java": {
-        "symbol": "OpenRoomCreationWindowComposer",
-        "className": "OpenRoomCreationWindowComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/navigator/OpenRoomCreationWindowComposer.java"
-      },
-      "typescript": {
-        "symbol": "NAVIGATOR_OPEN_ROOM_CREATOR",
-        "className": "NavigatorOpenRoomCreatorParser",
-        "path": "packages/communication/src/messages/parser/navigator/NavigatorOpenRoomCreatorParser.ts"
-      },
-      "fields": []
     },
     {
       "name": "CRAFTING_RECIPES_AVAILABLE",
@@ -23056,7 +23030,7 @@
     {
       "name": "NAVIGATOR_SEARCHES",
       "direction": "server_to_client",
-      "header": 65471,
+      "header": 1230,
       "java": {
         "symbol": "NewNavigatorSavedSearchesComposer",
         "className": "NewNavigatorSavedSearchesComposer",

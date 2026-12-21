@@ -14,7 +14,6 @@ export * from './NavigatorCollapsedEvent';
 export * from './NavigatorHomeRoomEvent';
 export * from './NavigatorLiftedEvent';
 export * from './NavigatorMetadataEvent';
-export * from './NavigatorOpenRoomCreatorEvent';
 export * from './NavigatorSearchesEvent';
 export * from './NavigatorSearchEvent';
 export * from './NavigatorSettingsEvent';

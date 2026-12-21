@@ -154,9 +154,8 @@ export class IncomingHeader
     public static NAVIGATOR_EVENT_CATEGORIES = 380;
     public static NAVIGATOR_LIFTED = 3923;
     public static NAVIGATOR_METADATA = 2794;
-    public static NAVIGATOR_OPEN_ROOM_CREATOR = 65502;
     public static NAVIGATOR_SEARCH = 10;
-    public static NAVIGATOR_SEARCHES = 65471;
+    public static NAVIGATOR_SEARCHES = 1230;
     public static NAVIGATOR_SETTINGS = 101;
     public static CAN_CREATE_ROOM = 1374;
     public static CATEGORIES_WITH_VISITOR_COUNT = 3286;
@@ -442,7 +441,6 @@ export class IncomingHeader
     public static COMPETITION_VOTING_INFO = 3138;
     public static COMPETITION_TIMING_CODE = 2972;
     public static COMPETITION_USER_PART_OF = 3495;
-    public static COMPETITION_NO_OWNED_ROOMS = IncomingHeader.NAVIGATOR_OPEN_ROOM_CREATOR;
     public static COMPETITION_SECONDS_UNTIL = 2964;
     public static BADGE_POINT_LIMITS = 1413;
     public static BADGE_REQUEST_FULFILLED = 2522;

@@ -143,7 +143,6 @@ export class OutgoingHeader
     public static MESSENGER_CHAT = 2883;
     public static DECLINE_FRIEND = 1938;
     public static FOLLOW_FRIEND = 2215;
-    public static MESSENGER_FRIENDS = 462;
     public static MESSENGER_INIT = 1399;
     public static MESSENGER_RELATIONSHIPS = 1727;
     public static SET_RELATIONSHIP_STATUS = 1136;
@@ -164,12 +163,12 @@ export class OutgoingHeader
     public static GET_USER_FLAT_CATS = 2414;
     public static NAVIGATOR_INIT = 3326;
     public static NAVIGATOR_SEARCH = 3982;
-    public static NAVIGATOR_SEARCH_CLOSE = 65467;
-    public static NAVIGATOR_SEARCH_OPEN = 65398;
-    public static NAVIGATOR_SEARCH_SAVE = 65461;
+    public static NAVIGATOR_ADD_COLLAPSED_CATEGORY = 1694;
+    public static NAVIGATOR_REMOVE_COLLAPSED_CATEGORY = 462;
+    public static NAVIGATOR_ADD_SAVED_SEARCH = 399;
     public static GET_USER_EVENT_CATS = 818;
-    public static NAVIGATOR_SETTINGS_SAVE = 65438;
-    public static NAVIGATOR_CATEGORY_LIST_MODE = 65478;
+    public static NAVIGATOR_WINDOW_PREFERENCES = 2581;
+    public static NAVIGATOR_SEARCH_CODE_VIEW_MODE = 2238;
     public static NAVIGATOR_DELETE_SAVED_SEARCH = 1145;
     public static PET_INFO = 559;
     public static PET_PICKUP = 1893;
@@ -203,7 +202,7 @@ export class OutgoingHeader
     public static COMPETITION_ROOM_SEARCH = 2653;
     public static FORWARD_TO_RANDOM_PROMOTED_ROOM = 1114;
     public static FORWARD_TO_SOME_ROOM = 3059;
-    public static GET_CATEGORIES_WITH_USER_COUNT = 65424;
+    public static GET_CATEGORIES_WITH_USER_COUNT = 2675;
     public static GET_GUEST_ROOM = 3474;
     public static GET_OFFICIAL_ROOMS = 387;
     public static GET_POPULAR_ROOM_TAGS = 3602;

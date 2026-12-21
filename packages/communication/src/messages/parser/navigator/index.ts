@@ -17,7 +17,6 @@ export * from './NavigatorHomeRoomParser';
 export * from './NavigatorLiftedDataParser';
 export * from './NavigatorLiftedParser';
 export * from './NavigatorMetadataParser';
-export * from './NavigatorOpenRoomCreatorParser';
 export * from './NavigatorSearchesParser';
 export * from './NavigatorSearchParser';
 export * from './NavigatorSettingsParser';
