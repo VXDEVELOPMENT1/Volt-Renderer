@@ -85,7 +85,8 @@ export class AnimatedAuraAddition implements IAvatarAddition
 
         const object = (this._visualization ? this._visualization.object : null);
         const phase = ((object ? Math.abs(object.id) : 0) * AnimatedAuraAddition.PHASE_STEP);
-        const frame = ((Math.floor(GetTickerTime() / AnimatedAuraFrames.FRAME_TIME) + phase) % AnimatedAuraFrames.FRAME_COUNT);
+        const count = this._frames.textures.length;
+        const frame = ((Math.floor(GetTickerTime() / (this._frames.frameTime || AnimatedAuraFrames.FRAME_TIME)) + phase) % count);
 
         sprite.visible = true;
 

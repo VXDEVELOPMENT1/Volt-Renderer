@@ -10,8 +10,9 @@ import { HalfSizeTextureCache } from '../HalfSizeTexture';
 import { VariableFxPileSprite } from '../VariableFxPileSprite';
 import { AvatarAuraFilter } from './AvatarAuraFilter';
 import { AvatarCompositeBudget } from './AvatarCompositeBudget';
+import { AvatarGlitchFilter } from './AvatarGlitchFilter';
 import { AvatarVisualizationData } from './AvatarVisualizationData';
-import { AnimatedAuraAddition, AnimatedAuraFrames, ExpressionAdditionFactory, FloatingIdleZAddition, GameClickTargetAddition, GuideStatusBubbleAddition, HabbiconBubbleAddition, IAvatarAddition, MutedBubbleAddition, NumberBubbleAddition, TypingBubbleAddition } from './additions';
+import { AnimatedAuraAddition, AnimatedAuraFrames, AuraFilterAddition, ExpressionAdditionFactory, FloatingIdleZAddition, GameClickTargetAddition, GuideStatusBubbleAddition, HabbiconBubbleAddition, IAvatarAddition, MutedBubbleAddition, NumberBubbleAddition, TypingBubbleAddition } from './additions';
 
 export class AvatarVisualization extends RoomObjectSpriteVisualization implements IAvatarImageListener, IAvatarEffectListener, IRoomObjectVariableFxPileHolder
 {
@@ -29,6 +30,8 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     private static AURA_FLOOR_ID: number = 9;
     private static AURA_BACK_ID: number = 10;
     private static AURA_FRONT_ID: number = 11;
+    private static AURA_FILTER_ID: number = 12;
+    private static AURA_FILTER_RELEASE_DELAY: number = 2000;
     private static OWN_USER_ID: number = 4;
     private static UPDATE_TIME_INCREASER: number = 41;
     private static AVATAR_LAYER_ID: number = 0;
@@ -94,6 +97,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     private _auraFilters: Filter[];
     private _auraBaseFilters: Filter[];
     private _auraMergedFilters: Filter[];
+    private _auraEffectFilter: AvatarGlitchFilter;
 
     private _isLaying: boolean;
     private _layInside: boolean;
@@ -168,6 +172,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         this._auraFilters = null;
         this._auraBaseFilters = null;
         this._auraMergedFilters = null;
+        this._auraEffectFilter = null;
 
         this._isLaying = false;
         this._layInside = false;
@@ -223,6 +228,8 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
 
             this._additions.clear();
         }
+
+        this.releaseAuraEffectFilter(false);
 
         this._wiredHighlightSilhouette.dispose();
         this._variableFxPile.dispose();
@@ -1124,7 +1131,11 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         if(aura !== this._aura)
         {
             this._aura = aura;
-            this._auraFilters = AvatarAuraFilter.getFilters(aura);
+            this.releaseAuraEffectFilter(true);
+
+            if(AnimatedAuraFrames.usesFilter(aura)) this._auraEffectFilter = new AvatarGlitchFilter(Math.abs(this.object ? this.object.id : 0));
+
+            this._auraFilters = (this._auraEffectFilter ? [ this._auraEffectFilter ] : AvatarAuraFilter.getFilters(aura));
             this._auraBaseFilters = null;
             this._auraMergedFilters = null;
 
@@ -1375,12 +1386,40 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         this.removeAddition(AvatarVisualization.AURA_FLOOR_ID);
         this.removeAddition(AvatarVisualization.AURA_BACK_ID);
         this.removeAddition(AvatarVisualization.AURA_FRONT_ID);
+        this.removeAddition(AvatarVisualization.AURA_FILTER_ID);
 
         if(!AnimatedAuraFrames.isAnimatedAura(aura)) return;
 
-        this.addAddition(new AnimatedAuraAddition(AvatarVisualization.AURA_FLOOR_ID, this, aura, AnimatedAuraFrames.LAYER_FLOOR));
-        this.addAddition(new AnimatedAuraAddition(AvatarVisualization.AURA_BACK_ID, this, aura, AnimatedAuraFrames.LAYER_BACK));
-        this.addAddition(new AnimatedAuraAddition(AvatarVisualization.AURA_FRONT_ID, this, aura, AnimatedAuraFrames.LAYER_FRONT));
+        const layers = AnimatedAuraFrames.layersOf(aura);
+
+        if(layers.indexOf(AnimatedAuraFrames.LAYER_FLOOR) >= 0) this.addAddition(new AnimatedAuraAddition(AvatarVisualization.AURA_FLOOR_ID, this, aura, AnimatedAuraFrames.LAYER_FLOOR));
+        if(layers.indexOf(AnimatedAuraFrames.LAYER_BACK) >= 0) this.addAddition(new AnimatedAuraAddition(AvatarVisualization.AURA_BACK_ID, this, aura, AnimatedAuraFrames.LAYER_BACK));
+        if(layers.indexOf(AnimatedAuraFrames.LAYER_FRONT) >= 0) this.addAddition(new AnimatedAuraAddition(AvatarVisualization.AURA_FRONT_ID, this, aura, AnimatedAuraFrames.LAYER_FRONT));
+        if(this._auraEffectFilter) this.addAddition(new AuraFilterAddition(AvatarVisualization.AURA_FILTER_ID, this._auraEffectFilter));
+    }
+
+    private releaseAuraEffectFilter(clearSprites: boolean): void
+    {
+        if(!this._auraEffectFilter) return;
+
+        const filter = this._auraEffectFilter;
+
+        this._auraEffectFilter = null;
+        this._auraFilters = null;
+        this._auraBaseFilters = null;
+        this._auraMergedFilters = null;
+
+        if(clearSprites)
+        {
+            for(let index = 0; index < this._extraSpritesStartIndex; index++)
+            {
+                const sprite = this.getSprite(index);
+
+                if(sprite && sprite.filters && (sprite.filters.indexOf(filter) >= 0)) sprite.filters = null;
+            }
+        }
+
+        setTimeout(() => filter.destroy(), AvatarVisualization.AURA_FILTER_RELEASE_DELAY);
     }
 
     private withAuraFilters(filters: Filter[]): Filter[]

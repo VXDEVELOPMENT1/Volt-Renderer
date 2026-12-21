@@ -1,6 +1,6 @@
 import { Rectangle, Texture } from 'pixi.js';
-
-type AuraColor = [ number, number, number, number ];
+import { AnimatedAuraPainter, paintBubbles, paintButterflies, paintCoins, paintConfetti, paintFire, paintGlitch, paintHearts, paintLightning, paintMatrix, paintStars } from './AnimatedAuraPainters';
+import { AnimatedAuraRaster, AuraColor } from './AnimatedAuraRaster';
 
 interface IAuraRibbon
 {
@@ -18,111 +18,38 @@ interface IAuraFlake
     size: number;
 }
 
+interface IAnimatedAuraKind
+{
+    frames: number;
+    frameTime: number;
+    layers: number[];
+    tall: boolean;
+    filter: boolean;
+    painter: AnimatedAuraPainter;
+}
+
 export interface IAnimatedAuraFrameSet
 {
     textures: Texture[];
     offsetX: number;
     offsetY: number;
-}
-
-class AnimatedAuraRaster
-{
-    public readonly width: number;
-    public readonly height: number;
-    public readonly originX: number;
-    public readonly originY: number;
-    public readonly data: Uint8ClampedArray;
-
-    constructor(width: number, height: number, originX: number, originY: number)
-    {
-        this.width = width;
-        this.height = height;
-        this.originX = originX;
-        this.originY = originY;
-        this.data = new Uint8ClampedArray(width * height * 4);
-    }
-
-    public set(x: number, y: number, color: AuraColor, alpha: number = 1): void
-    {
-        const px = (Math.round(x) + this.originX);
-        const py = (Math.round(y) + this.originY);
-
-        if((px < 0) || (py < 0) || (px >= this.width) || (py >= this.height)) return;
-
-        const index = (((py * this.width) + px) * 4);
-
-        this.data[index] = color[0];
-        this.data[index + 1] = color[1];
-        this.data[index + 2] = color[2];
-        this.data[index + 3] = Math.round(color[3] * alpha);
-    }
-
-    public fillEllipse(radiusX: number, radiusY: number, fill: AuraColor, rim: AuraColor): void
-    {
-        const inside = (x: number, y: number) => ((((x * x) / (radiusX * radiusX)) + ((y * y) / (radiusY * radiusY))) <= 1);
-
-        for(let y = -Math.ceil(radiusY); y <= Math.ceil(radiusY); y++)
-        {
-            for(let x = -Math.ceil(radiusX); x <= Math.ceil(radiusX); x++)
-            {
-                if(!inside(x, y)) continue;
-
-                const edge = (!inside((x - 1), y) || !inside((x + 1), y) || !inside(x, (y - 1)) || !inside(x, (y + 1)));
-
-                this.set(x, y, (edge ? rim : fill));
-            }
-        }
-    }
-
-    public line(fromX: number, fromY: number, toX: number, toY: number, color: AuraColor, alpha: number = 1): void
-    {
-        const steps = Math.max(1, Math.ceil(Math.max(Math.abs(toX - fromX), Math.abs(toY - fromY)) * 2));
-
-        for(let i = 0; i <= steps; i++)
-        {
-            const s = (i / steps);
-
-            this.set((fromX + ((toX - fromX) * s)), (fromY + ((toY - fromY) * s)), color, alpha);
-        }
-    }
-
-    public pattern(x: number, y: number, rows: string[], color: AuraColor, outline: AuraColor, alpha: number): void
-    {
-        const centerX = Math.round(x);
-        const centerY = Math.round(y);
-        const halfX = Math.floor(rows[0].length / 2);
-        const halfY = Math.floor(rows.length / 2);
-        const points: number[][] = [];
-
-        for(let row = 0; row < rows.length; row++)
-        {
-            for(let column = 0; column < rows[row].length; column++)
-            {
-                if(rows[row].charAt(column) === '#') points.push([ (centerX + column - halfX), (centerY + row - halfY) ]);
-            }
-        }
-
-        const filled = new Set(points.map(point => (point[0] + ':' + point[1])));
-
-        for(const point of points)
-        {
-            for(const offset of [ [ -1, 0 ], [ 1, 0 ], [ 0, -1 ], [ 0, 1 ] ])
-            {
-                const nx = (point[0] + offset[0]);
-                const ny = (point[1] + offset[1]);
-
-                if(!filled.has(nx + ':' + ny)) this.set(nx, ny, outline, alpha);
-            }
-        }
-
-        for(const point of points) this.set(point[0], point[1], color, alpha);
-    }
+    frameTime: number;
 }
 
 export class AnimatedAuraFrames
 {
     public static WAVE: string = 'wave';
     public static SNOW: string = 'snow';
+    public static FIRE: string = 'fire';
+    public static CONFETTI: string = 'confetti';
+    public static LIGHTNING: string = 'lightning';
+    public static GLITCH: string = 'glitch';
+    public static HEARTS: string = 'hearts';
+    public static STARS: string = 'stars';
+    public static MATRIX: string = 'matrix';
+    public static BUBBLES: string = 'bubbles';
+    public static COINS: string = 'coins';
+    public static BUTTERFLIES: string = 'butterflies';
     public static LAYER_FLOOR: number = 0;
     public static LAYER_BACK: number = 1;
     public static LAYER_FRONT: number = 2;
@@ -131,6 +58,22 @@ export class AnimatedAuraFrames
 
     private static COLUMNS: number = 8;
     private static CACHE: Map<string, IAnimatedAuraFrameSet> = new Map();
+    private static ALL_LAYERS: number[] = [ 0, 1, 2 ];
+    private static BODY_LAYERS: number[] = [ 1, 2 ];
+    private static KINDS: Map<string, IAnimatedAuraKind> = new Map([
+        [ 'wave', { frames: 32, frameTime: 90, layers: AnimatedAuraFrames.ALL_LAYERS, tall: false, filter: false, painter: null } ],
+        [ 'snow', { frames: 32, frameTime: 90, layers: AnimatedAuraFrames.ALL_LAYERS, tall: false, filter: false, painter: null } ],
+        [ 'fire', { frames: 32, frameTime: 70, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: false, painter: paintFire } ],
+        [ 'confetti', { frames: 40, frameTime: 80, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: false, painter: paintConfetti } ],
+        [ 'lightning', { frames: 48, frameTime: 70, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: false, painter: paintLightning } ],
+        [ 'glitch', { frames: 32, frameTime: 80, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: true, painter: paintGlitch } ],
+        [ 'hearts', { frames: 32, frameTime: 90, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: false, painter: paintHearts } ],
+        [ 'stars', { frames: 40, frameTime: 80, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: false, painter: paintStars } ],
+        [ 'matrix', { frames: 32, frameTime: 80, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: false, painter: paintMatrix } ],
+        [ 'bubbles', { frames: 32, frameTime: 90, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: false, painter: paintBubbles } ],
+        [ 'coins', { frames: 32, frameTime: 80, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: false, painter: paintCoins } ],
+        [ 'butterflies', { frames: 32, frameTime: 80, layers: AnimatedAuraFrames.BODY_LAYERS, tall: true, filter: false, painter: paintButterflies } ]
+    ]);
 
     private static WAVE_FILL: AuraColor = [ 45, 127, 211, 200 ];
     private static WAVE_RIM: AuraColor = [ 24, 92, 170, 235 ];
@@ -151,12 +94,28 @@ export class AnimatedAuraFrames
 
     public static isAnimatedAura(value: string): boolean
     {
-        return ((value === AnimatedAuraFrames.WAVE) || (value === AnimatedAuraFrames.SNOW));
+        return AnimatedAuraFrames.KINDS.has(value);
+    }
+
+    public static layersOf(value: string): number[]
+    {
+        const kind = AnimatedAuraFrames.KINDS.get(value);
+
+        return (kind ? kind.layers : []);
+    }
+
+    public static usesFilter(value: string): boolean
+    {
+        const kind = AnimatedAuraFrames.KINDS.get(value);
+
+        return (!!kind && kind.filter);
     }
 
     public static getFrames(type: string, layer: number, small: boolean): IAnimatedAuraFrameSet
     {
-        if(!AnimatedAuraFrames.isAnimatedAura(type)) return null;
+        const kind = AnimatedAuraFrames.KINDS.get(type);
+
+        if(!kind || (kind.layers.indexOf(layer) === -1)) return null;
 
         const key = (type + '_' + layer + '_' + (small ? 's' : 'l'));
 
@@ -164,7 +123,7 @@ export class AnimatedAuraFrames
 
         if(!frames)
         {
-            frames = AnimatedAuraFrames.createFrames(type, layer, (small ? 0.5 : 1));
+            frames = AnimatedAuraFrames.createFrames(type, kind, layer, (small ? 0.5 : 1));
 
             if(frames) AnimatedAuraFrames.CACHE.set(key, frames);
         }
@@ -172,17 +131,19 @@ export class AnimatedAuraFrames
         return frames;
     }
 
-    private static createRaster(layer: number, scale: number): AnimatedAuraRaster
+    private static createRaster(kind: IAnimatedAuraKind, layer: number, scale: number): AnimatedAuraRaster
     {
         if(layer === AnimatedAuraFrames.LAYER_FLOOR) return new AnimatedAuraRaster((64 * scale), (36 * scale), (32 * scale), (18 * scale));
+
+        if(kind.tall) return new AnimatedAuraRaster((80 * scale), (140 * scale), (40 * scale), (124 * scale));
 
         return new AnimatedAuraRaster((64 * scale), (100 * scale), (32 * scale), (90 * scale));
     }
 
-    private static createFrames(type: string, layer: number, scale: number): IAnimatedAuraFrameSet
+    private static createFrames(type: string, kind: IAnimatedAuraKind, layer: number, scale: number): IAnimatedAuraFrameSet
     {
-        const sample = AnimatedAuraFrames.createRaster(layer, scale);
-        const rows = Math.ceil(AnimatedAuraFrames.FRAME_COUNT / AnimatedAuraFrames.COLUMNS);
+        const sample = AnimatedAuraFrames.createRaster(kind, layer, scale);
+        const rows = Math.ceil(kind.frames / AnimatedAuraFrames.COLUMNS);
         const canvas = document.createElement('canvas');
 
         canvas.width = (sample.width * AnimatedAuraFrames.COLUMNS);
@@ -192,12 +153,13 @@ export class AnimatedAuraFrames
 
         if(!context) return null;
 
-        for(let frame = 0; frame < AnimatedAuraFrames.FRAME_COUNT; frame++)
+        for(let frame = 0; frame < kind.frames; frame++)
         {
-            const raster = AnimatedAuraFrames.createRaster(layer, scale);
-            const time = (frame / AnimatedAuraFrames.FRAME_COUNT);
+            const raster = AnimatedAuraFrames.createRaster(kind, layer, scale);
+            const time = (frame / kind.frames);
 
-            if(type === AnimatedAuraFrames.WAVE) AnimatedAuraFrames.drawWave(raster, layer, scale, time);
+            if(kind.painter) kind.painter(raster, (layer === AnimatedAuraFrames.LAYER_FRONT), scale, time, frame);
+            else if(type === AnimatedAuraFrames.WAVE) AnimatedAuraFrames.drawWave(raster, layer, scale, time);
             else AnimatedAuraFrames.drawSnow(raster, layer, scale, time);
 
             const image = context.createImageData(raster.width, raster.height);
@@ -212,14 +174,13 @@ export class AnimatedAuraFrames
 
         source.scaleMode = 'nearest';
 
-        for(let frame = 0; frame < AnimatedAuraFrames.FRAME_COUNT; frame++)
+        for(let frame = 0; frame < kind.frames; frame++)
         {
             textures.push(new Texture({ source, frame: new Rectangle(((frame % AnimatedAuraFrames.COLUMNS) * sample.width), (Math.floor(frame / AnimatedAuraFrames.COLUMNS) * sample.height), sample.width, sample.height) }));
         }
 
-        return { textures, offsetX: -sample.originX, offsetY: -sample.originY };
+        return { textures, offsetX: -sample.originX, offsetY: -sample.originY, frameTime: kind.frameTime };
     }
-
     private static drawWave(raster: AnimatedAuraRaster, layer: number, scale: number, time: number): void
     {
         if(layer === AnimatedAuraFrames.LAYER_FLOOR)
