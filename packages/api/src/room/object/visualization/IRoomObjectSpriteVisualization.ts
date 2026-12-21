@@ -13,4 +13,5 @@ export interface IRoomObjectSpriteVisualization extends IRoomObjectGraphicVisual
     updateModelCounter: number;
     // The canvas calls `update` on every frame, not only on animation frames; the visualization keeps its own animation clock.
     updatesEveryFrame?: boolean;
+    setScreenVisibility?(visible: boolean): void;
 }

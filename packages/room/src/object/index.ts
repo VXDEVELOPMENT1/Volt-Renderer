@@ -1,3 +1,4 @@
+export * from './companion';
 export * from './RoomFloorHole';
 export * from './RoomMapData';
 export * from './RoomMapMaskData';

@@ -39,6 +39,7 @@ export class RoomObjectVisualizationType
     public static PET_ANIMATED = 'pet_animated';
     public static BOT = 'bot';
     public static RENTABLE_BOT = 'rentable_bot';
+    public static COMPANION = 'companion';
     public static TILE_CURSOR = 'tile_cursor';
     public static GAME_SNOWBALL = 'game_snowball';
     public static GAME_SNOWSPLASH = 'game_snowsplash';

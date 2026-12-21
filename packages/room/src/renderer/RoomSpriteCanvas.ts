@@ -661,6 +661,8 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
 
         sortableCache.setSpriteCount(spriteCount);
 
+        if(visualization.setScreenVisibility) visualization.setScreenVisibility(spriteCount > 0);
+
         this._canvasUpdated = true;
 
         return spriteCount;

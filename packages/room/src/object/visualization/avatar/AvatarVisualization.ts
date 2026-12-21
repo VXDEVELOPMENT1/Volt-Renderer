@@ -2,15 +2,16 @@ import { AlphaTolerance, AvatarAction, AvatarGuideStatus, AvatarScaleType, Avata
 import { GetAssetManager } from '@volt/assets';
 import { GetAvatarRenderManager, IsAvatarBadgeEffect } from '@volt/avatar';
 import { AdvancedMap } from '@volt/utils';
-import { Sprite, Texture } from 'pixi.js';
+import { Filter, Sprite, Texture } from 'pixi.js';
 import { RoomObjectSpriteVisualization } from '../RoomObjectSpriteVisualization';
 import { usesWiredHighlightCompositeSilhouette, WiredHighlightFilterCache } from '../WiredHighlightFilters';
 import { WiredHighlightSilhouette } from '../WiredHighlightSilhouette';
 import { HalfSizeTextureCache } from '../HalfSizeTexture';
 import { VariableFxPileSprite } from '../VariableFxPileSprite';
+import { AvatarAuraFilter } from './AvatarAuraFilter';
 import { AvatarCompositeBudget } from './AvatarCompositeBudget';
 import { AvatarVisualizationData } from './AvatarVisualizationData';
-import { ExpressionAdditionFactory, FloatingIdleZAddition, GameClickTargetAddition, GuideStatusBubbleAddition, HabbiconBubbleAddition, IAvatarAddition, MutedBubbleAddition, NumberBubbleAddition, TypingBubbleAddition } from './additions';
+import { AnimatedAuraAddition, AnimatedAuraFrames, ExpressionAdditionFactory, FloatingIdleZAddition, GameClickTargetAddition, GuideStatusBubbleAddition, HabbiconBubbleAddition, IAvatarAddition, MutedBubbleAddition, NumberBubbleAddition, TypingBubbleAddition } from './additions';
 
 export class AvatarVisualization extends RoomObjectSpriteVisualization implements IAvatarImageListener, IAvatarEffectListener, IRoomObjectVariableFxPileHolder
 {
@@ -25,6 +26,9 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     private static MUTED_BUBBLE_ID: number = 6;
     private static GUIDE_BUBBLE_ID: number = 7;
     private static HABBICON_BUBBLE_ID: number = 8;
+    private static AURA_FLOOR_ID: number = 9;
+    private static AURA_BACK_ID: number = 10;
+    private static AURA_FRONT_ID: number = 11;
     private static OWN_USER_ID: number = 4;
     private static UPDATE_TIME_INCREASER: number = 41;
     private static AVATAR_LAYER_ID: number = 0;
@@ -86,6 +90,10 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     private _ownUser: boolean;
     private _habbiconTriggerSequence: number;
     private _habbiconSpinOffset: number;
+    private _aura: string;
+    private _auraFilters: Filter[];
+    private _auraBaseFilters: Filter[];
+    private _auraMergedFilters: Filter[];
 
     private _isLaying: boolean;
     private _layInside: boolean;
@@ -156,6 +164,10 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         this._ownUser = false;
         this._habbiconTriggerSequence = 0;
         this._habbiconSpinOffset = 0;
+        this._aura = '';
+        this._auraFilters = null;
+        this._auraBaseFilters = null;
+        this._auraMergedFilters = null;
 
         this._isLaying = false;
         this._layInside = false;
@@ -1107,6 +1119,20 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
             needsUpdate = true;
         }
 
+        const aura = (model.getValue<string>(RoomObjectVariable.FIGURE_AURA) || '');
+
+        if(aura !== this._aura)
+        {
+            this._aura = aura;
+            this._auraFilters = AvatarAuraFilter.getFilters(aura);
+            this._auraBaseFilters = null;
+            this._auraMergedFilters = null;
+
+            this.updateAuraAdditions(aura);
+
+            needsUpdate = true;
+        }
+
         this.updateModelCounter = model.updateCounter;
         this._cosmeticModelUpdate = (cosmeticUpdate && !needsUpdate);
 
@@ -1139,7 +1165,8 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
 
             if(!sprite) continue;
 
-            const spriteFilters = ((composite || (sprite.blendMode === 'add')) ? null : filters);
+            const highlightFilters = ((composite || (sprite.blendMode === 'add')) ? null : filters);
+            const spriteFilters = (index === AvatarVisualization.SPRITE_INDEX_AVATAR) ? this.withAuraFilters(highlightFilters) : highlightFilters;
 
             if((sprite.filters || null) !== spriteFilters) sprite.filters = spriteFilters;
 
@@ -1343,6 +1370,34 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         addition.dispose();
     }
 
+    private updateAuraAdditions(aura: string): void
+    {
+        this.removeAddition(AvatarVisualization.AURA_FLOOR_ID);
+        this.removeAddition(AvatarVisualization.AURA_BACK_ID);
+        this.removeAddition(AvatarVisualization.AURA_FRONT_ID);
+
+        if(!AnimatedAuraFrames.isAnimatedAura(aura)) return;
+
+        this.addAddition(new AnimatedAuraAddition(AvatarVisualization.AURA_FLOOR_ID, this, aura, AnimatedAuraFrames.LAYER_FLOOR));
+        this.addAddition(new AnimatedAuraAddition(AvatarVisualization.AURA_BACK_ID, this, aura, AnimatedAuraFrames.LAYER_BACK));
+        this.addAddition(new AnimatedAuraAddition(AvatarVisualization.AURA_FRONT_ID, this, aura, AnimatedAuraFrames.LAYER_FRONT));
+    }
+
+    private withAuraFilters(filters: Filter[]): Filter[]
+    {
+        if(!this._auraFilters) return filters;
+
+        if(!filters) return this._auraFilters;
+
+        if((this._auraBaseFilters !== filters) || !this._auraMergedFilters)
+        {
+            this._auraBaseFilters = filters;
+            this._auraMergedFilters = [ ...this._auraFilters, ...filters ];
+        }
+
+        return this._auraMergedFilters;
+    }
+
     private updateShadow(scale: number): void
     {
         this._shadow = null;
@@ -1444,6 +1499,11 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     public get posture(): string
     {
         return this._posture;
+    }
+
+    public get canStandUp(): boolean
+    {
+        return this._canStandUp;
     }
 
     public get habbiconFacingDirection(): number

@@ -43,6 +43,11 @@ export interface IRoomEngine
     removeRoomObjectFloor(roomId: number, objectId: number, userId?: number, dispatchToWiredHandler?: boolean): void;
     removeRoomObjectWall(roomId: number, objectId: number, userId?: number): void;
     removeRoomObjectUser(roomId: number, objectId: number): void;
+    addRoomObjectCompanion(roomId: number, ownerIndex: number, assetKey: string, isOwn: boolean, animate: boolean): boolean;
+    removeRoomObjectCompanion(roomId: number, ownerIndex: number, animate: boolean): void;
+    showRoomObjectCompanionReward(roomId: number, ownerIndex: number, amount: number): boolean;
+    getRoomObjectCompanion(roomId: number, ownerIndex: number): IRoomObjectController;
+    updateRoomObjectUserAura(roomId: number, objectId: number, aura: string): boolean;
     getRoomObjects(roomId: number, category: number): IRoomObject[];
     getRoomObjectCount(roomId: number, categoryId: number): number;
     getRoomObjectBoundingRectangle(roomId: number, objectId: number, category: number, canvasId: number, cropTop?: boolean): Rectangle;

@@ -1,3 +1,5 @@
+export * from './AnimatedAuraAddition';
+export * from './AnimatedAuraFrames';
 export * from './ExpressionAddition';
 export * from './ExpressionAdditionFactory';
 export * from './FloatingHeartAddition';

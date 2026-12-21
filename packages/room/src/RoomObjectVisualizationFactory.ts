@@ -1,5 +1,6 @@
 import { IAssetData, IObjectVisualizationData, IRoomObjectGraphicVisualization, IRoomObjectVisualizationFactory, RoomObjectVisualizationType } from '@volt/api';
 import { VoltLogger } from '@volt/utils';
+import { CompanionVisualization, CompanionVisualizationData } from './object/companion';
 import { AvatarVisualization, AvatarVisualizationData, FurnitureAnimatedVisualization, FurnitureAnimatedVisualizationData, FurnitureBBVisualization, FurnitureBadgeDisplayVisualization, FurnitureBottleVisualization, FurnitureBrandedImageVisualization, FurnitureChestVisualization, FurnitureCounterClockVisualization, FurnitureCuboidVisualization, FurnitureExternalImageVisualization, FurnitureFireworksVisualization, FurnitureGiftWrappedFireworksVisualization, FurnitureGiftWrappedVisualization, FurnitureGuildCustomizedVisualization, FurnitureGuildIsometricBadgeVisualization, FurnitureHabboWheelVisualization, FurnitureIsometricBBVisualization, FurnitureMannequinVisualization, FurnitureMannequinVisualizationData, FurniturePartyBeamerVisualization, FurniturePlanetSystemVisualization, FurniturePosterVisualization, FurnitureQueueTileVisualization, FurnitureRecolorableVisualization, FurnitureResettingAnimatedVisualization, FurnitureRoomBackgroundVisualization, FurnitureScoreBoardVisualization, FurnitureSoundBlockVisualization, FurnitureStickieVisualization, FurnitureValRandomizerVisualization, FurnitureVisualization, FurnitureVisualizationData, FurnitureVoteCounterVisualization, FurnitureVoteMajorityVisualization, FurnitureWaterAreaVisualization, FurnitureYoutubeVisualization, PetVisualization, PetVisualizationData, RoomObjectSpriteVisualization, RoomVisualization, RoomVisualizationData, SnowSplashVisualization, SnowWarVisualizationData, SnowballVisualization, TileCursorVisualization } from './object';
 
 export class RoomObjectVisualizationFactory implements IRoomObjectVisualizationFactory
@@ -49,6 +50,9 @@ export class RoomObjectVisualizationFactory implements IRoomObjectVisualizationF
                 break;
             case RoomObjectVisualizationType.PET_ANIMATED:
                 visualization = PetVisualization;
+                break;
+            case RoomObjectVisualizationType.COMPANION:
+                visualization = CompanionVisualization;
                 break;
             // AIR WIN63-202610131318-860371703 RoomObjectVisualizationFactory.as:180-186: furniture_label (class_1845) and
             // furniture_region (class_1848) are plain FurnitureVisualization subclasses with no code of their own.
@@ -231,6 +235,9 @@ export class RoomObjectVisualizationFactory implements IRoomObjectVisualizationF
                 break;
             case RoomObjectVisualizationType.PET_ANIMATED:
                 visualizationData = new PetVisualizationData();
+                break;
+            case RoomObjectVisualizationType.COMPANION:
+                visualizationData = new CompanionVisualizationData();
                 break;
             case RoomObjectVisualizationType.GAME_SNOWBALL:
             case RoomObjectVisualizationType.GAME_SNOWSPLASH:

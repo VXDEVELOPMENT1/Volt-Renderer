@@ -18,7 +18,7 @@ import { RoomObjectEventHandler } from './RoomObjectEventHandler';
 import { buildRoomObjectImageKey, DisposableTexture, RoomObjectImageCache, SharedImageResult } from './RoomObjectImageCache';
 import { RoomVariableEnum } from './RoomVariableEnum';
 import { ObjectAvatarCarryObjectUpdateMessage, ObjectAvatarChatUpdateMessage, ObjectAvatarDanceUpdateMessage, ObjectAvatarEffectUpdateMessage, ObjectAvatarExperienceUpdateMessage, ObjectAvatarExpressionUpdateMessage, ObjectAvatarFigureUpdateMessage, ObjectAvatarFlatControlUpdateMessage, ObjectAvatarGestureUpdateMessage, ObjectAvatarGuideStatusUpdateMessage, ObjectAvatarHabbiconUpdateMessage, ObjectAvatarMutedUpdateMessage, ObjectAvatarOwnMessage, ObjectAvatarPetGestureUpdateMessage, ObjectAvatarPlayerValueUpdateMessage, ObjectAvatarPlayingGameUpdateMessage, ObjectAvatarPostureUpdateMessage, ObjectAvatarSignUpdateMessage, ObjectAvatarSleepUpdateMessage, ObjectAvatarTypingUpdateMessage, ObjectAvatarUpdateMessage, ObjectAvatarUseObjectUpdateMessage, ObjectDataUpdateMessage, ObjectGroupBadgeUpdateMessage, ObjectHeightUpdateMessage, ObjectItemDataUpdateMessage, ObjectModelDataUpdateMessage, ObjectMoveUpdateMessage, ObjectRoomColorUpdateMessage, ObjectRoomFloorHoleUpdateMessage, ObjectRoomMaskUpdateMessage, ObjectRoomPlanePropertyUpdateMessage, ObjectRoomPlaneVisibilityUpdateMessage, ObjectRoomUpdateMessage, ObjectStateUpdateMessage, RoomObjectUpdateMessage } from './messages';
-import { RoomLogic, RoomMapData, RoomPlane, RoomVisualization } from './object';
+import { CompanionAssetLibrary, CompanionEffects, CompanionLogic, RoomLogic, RoomMapData, RoomPlane, RoomVisualization } from './object';
 import { RoomRenderer } from './renderer';
 import { RoomAreaSelectionManager, RoomCamera, RoomData, RoomEnterEffect, RoomFurnitureData, RoomGeometry, RoomInstanceData, RoomObjectBadgeImageAssetListener } from './utils';
 
@@ -111,6 +111,7 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         this._roomManager.addUpdateCategory(RoomObjectCategory.UNIT);
         this._roomManager.addUpdateCategory(RoomObjectCategory.CURSOR);
         this._roomManager.addUpdateCategory(RoomObjectCategory.ROOM);
+        this._roomManager.addUpdateCategory(RoomObjectCategory.COMPANION);
     }
 
     private onRoomSessionEvent(event: RoomSessionEvent): void
@@ -234,6 +235,9 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         {
             if(key.startsWith(roomId + ':')) this._areaHideHoleCounts.delete(key);
         }
+
+        CompanionEffects.focus = null;
+        CompanionAssetLibrary.releaseUnused();
 
         GetEventDispatcher().dispatchEvent(new RoomEngineEvent(RoomEngineEvent.DISPOSED, roomId));
     }
@@ -1976,7 +1980,151 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
     public removeRoomObjectUser(roomId: number, objectId: number): void
     {
+        const instance = this.getRoomInstance(roomId);
+
+        if(instance && instance.getRoomObject(objectId, RoomObjectCategory.COMPANION)) instance.removeRoomObject(objectId, RoomObjectCategory.COMPANION);
+
         return this.removeRoomObject(roomId, objectId, RoomObjectCategory.UNIT);
+    }
+
+    public addRoomObjectCompanion(roomId: number, ownerIndex: number, assetKey: string, isOwn: boolean, animate: boolean): boolean
+    {
+        if(!CompanionAssetLibrary.isValidKey(assetKey)) return false;
+
+        const instance = this.getRoomInstance(roomId);
+
+        if(!instance) return false;
+
+        const owner = instance.getRoomObject(ownerIndex, RoomObjectCategory.UNIT) as IRoomObjectController;
+
+        if(!owner) return false;
+
+        let object = instance.getRoomObject(ownerIndex, RoomObjectCategory.COMPANION) as IRoomObjectController;
+        let created = false;
+
+        if(object)
+        {
+            const current = object.logic;
+
+            if(!(current instanceof CompanionLogic) || (current.state.assetKey !== assetKey) || (current.state.despawnStart >= 0) || (current.owner !== owner))
+            {
+                instance.removeRoomObject(ownerIndex, RoomObjectCategory.COMPANION);
+
+                object = null;
+            }
+        }
+
+        if(!object)
+        {
+            object = this.createRoomObjectAndInitialize(roomId, ownerIndex, RoomObjectVisualizationType.COMPANION, RoomObjectCategory.COMPANION);
+            created = true;
+        }
+
+        if(!object) return false;
+
+        const logic = object.logic;
+
+        if(!(logic instanceof CompanionLogic))
+        {
+            instance.removeRoomObject(ownerIndex, RoomObjectCategory.COMPANION);
+
+            return false;
+        }
+
+        logic.configure(assetKey, ownerIndex, isOwn);
+        logic.setOwner(owner);
+
+        if(created) logic.spawn(GetTickerTime(), animate);
+
+        return true;
+    }
+
+    public removeRoomObjectCompanion(roomId: number, ownerIndex: number, animate: boolean): void
+    {
+        const instance = this.getRoomInstance(roomId);
+
+        if(!instance) return;
+
+        const object = instance.getRoomObject(ownerIndex, RoomObjectCategory.COMPANION) as IRoomObjectController;
+
+        if(!object) return;
+
+        const logic = object.logic;
+
+        if(!animate || !(logic instanceof CompanionLogic))
+        {
+            instance.removeRoomObject(ownerIndex, RoomObjectCategory.COMPANION);
+
+            return;
+        }
+
+        if(logic.state.despawnStart >= 0) return;
+
+        const assets = CompanionAssetLibrary.get(logic.state.assetKey);
+
+        if(!assets || !assets.ready)
+        {
+            instance.removeRoomObject(ownerIndex, RoomObjectCategory.COMPANION);
+
+            return;
+        }
+
+        const despawn = assets.getAnimation('despawn');
+        const duration = ((despawn && despawn.duration) || 700) + 80;
+
+        logic.despawn(GetTickerTime(), true);
+
+        setTimeout(() =>
+        {
+            const current = this.getRoomInstance(roomId);
+
+            if(!current || (current.getRoomObject(ownerIndex, RoomObjectCategory.COMPANION) !== object)) return;
+
+            current.removeRoomObject(ownerIndex, RoomObjectCategory.COMPANION);
+        }, duration);
+    }
+
+    public showRoomObjectCompanionReward(roomId: number, ownerIndex: number, amount: number): boolean
+    {
+        const instance = this.getRoomInstance(roomId);
+
+        if(!instance) return false;
+
+        const object = instance.getRoomObject(ownerIndex, RoomObjectCategory.COMPANION) as IRoomObjectController;
+
+        if(!object) return false;
+
+        const logic = object.logic;
+
+        if(!(logic instanceof CompanionLogic) || (logic.state.despawnStart >= 0)) return false;
+
+        logic.reward(GetTickerTime(), Math.max(0, Math.floor(amount) || 0));
+
+        return true;
+    }
+
+    public getRoomObjectCompanion(roomId: number, ownerIndex: number): IRoomObjectController
+    {
+        const instance = this.getRoomInstance(roomId);
+
+        if(!instance) return null;
+
+        const object = instance.getRoomObject(ownerIndex, RoomObjectCategory.COMPANION) as IRoomObjectController;
+
+        if(!object || !(object.logic instanceof CompanionLogic) || (object.logic.state.despawnStart >= 0)) return null;
+
+        return object;
+    }
+
+    public updateRoomObjectUserAura(roomId: number, objectId: number, aura: string): boolean
+    {
+        const object = this.getRoomObject(roomId, objectId, RoomObjectCategory.UNIT);
+
+        if(!object || !object.model) return false;
+
+        object.model.setValue(RoomObjectVariable.FIGURE_AURA, (aura || ''));
+
+        return true;
     }
 
     public createRoomObjectUser(roomId: number, objectId: number, type: string): IRoomObjectController

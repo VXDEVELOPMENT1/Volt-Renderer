@@ -458,6 +458,17 @@ export class RoomPreviewer
         if(this.isRoomEngineReady) this._roomEngine.updateRoomObjectUserEffect(this._previewRoomId, RoomPreviewer.PREVIEW_OBJECT_ID, effectId);
     }
 
+    public updateUserAura(color: string): void
+    {
+        if(!this.isRoomEngineReady) return;
+
+        const roomObject = this._roomEngine.getRoomObject(this._previewRoomId, RoomPreviewer.PREVIEW_OBJECT_ID, RoomObjectCategory.UNIT);
+
+        if(!roomObject || !roomObject.model) return;
+
+        roomObject.model.setValue(RoomObjectVariable.FIGURE_AURA, (color || ''));
+    }
+
     public updateObjectUserFigure(figure: string, gender: string = null, subType: string = null, isRiding: boolean = false): boolean
     {
         if(this.isRoomEngineReady) return this._roomEngine.updateRoomObjectUserFigure(this._previewRoomId, RoomPreviewer.PREVIEW_OBJECT_ID, figure, gender, subType, isRiding);
