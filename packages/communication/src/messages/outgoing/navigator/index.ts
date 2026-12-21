@@ -45,4 +45,3 @@ export * from './SetRoomSessionTagsMessageComposer';
 export * from './ToggleStaffPickMessageComposer';
 export * from './UpdateHomeRoomMessageComposer';
 export * from './UpdateRoomFilterMessageComposer';
-export * from './UpdateRoomThumbnailMessageComposer';

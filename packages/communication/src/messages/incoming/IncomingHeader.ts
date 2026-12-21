@@ -14,7 +14,6 @@ export class IncomingHeader
     // Original packets
     public static ACHIEVEMENT_LIST = 286;
     public static AUTHENTICATED = 21;
-    public static AVAILABLE_COMMANDS = 4050;
     public static AVAILABILITY_STATUS = 1696;
     public static CLUB_OFFERS = 1451;
     public static CATALOG_PAGE = 3595;
@@ -33,8 +32,6 @@ export class IncomingHeader
     public static CFH_RESULT_MESSAGE = 1384;
     public static CLIENT_LATENCY = 3784;
     public static CLIENT_PING = 3176;
-    public static DESKTOP_CAMPAIGN = 2972;
-    public static DESKTOP_NEWS = 1916;
     public static DESKTOP_VIEW = 2065;
     public static BUNDLE_DISCOUNT_RULESET = 2147;
     public static FIRST_LOGIN_OF_DAY = 3936;
@@ -64,15 +61,8 @@ export class IncomingHeader
     public static GAME_CENTER_GAME_CANCELLED = 2723;
     public static GAME_CENTER_USER_BLOCKED = 2160;
     public static SNOWWAR_GAME_TOKENS = 457;
-    public static GAMESTATUSMESSAGE = 65473;
-    public static GAMEACHIEVEMENTS = 65508;
-    public static GAMEINVITE = 65415;
-    public static JOININGQUEUEFAILED = 65483;
     public static JOINEDQUEUEMESSAGE = 65499;
-    public static LEFTQUEUE = 65512;
-    public static LOAD_GAME_URL = 65493;
     public static LOADGAME = 65477;
-    public static UNLOADGAME = 65507;
     public static ACHIEVEMENTRESOLUTIONCOMPLETED = 81;
     public static ACHIEVEMENTRESOLUTIONPROGRESS = 2359;
     public static ACHIEVEMENTRESOLUTIONS = 1669;
@@ -112,12 +102,8 @@ export class IncomingHeader
     public static GROUP_INVITATION_SETTINGS = 3946;
     public static GROUP_INVITATION_SENT = 2326;
     public static ITEM_DIMMER_SETTINGS = 1771;
-    public static BUILD_HEIGHT_AVAILABLE = 9350;
     // CHEST_LOG, WIRED_CHEST_TRANSACTION_DETAILS and CHEST_NOTIFICATION are Volt-only ids.
     public static WIRED_TRANSACTION_LOG_LIST = 244;
-    public static CHEST_LOG = 9319;
-    public static WIRED_CHEST_TRANSACTION_DETAILS = 9330;
-    public static CHEST_NOTIFICATION = 9336;
     // Wired chests and wired transactions.
     public static CHEST_OPEN = 1270; // package_112/class_3078
     public static CHEST_SETTINGS_UPDATED = 1542; // package_112/class_2434
@@ -160,7 +146,6 @@ export class IncomingHeader
     public static CONSOLE_READ_RECEIPT = 4086;
     public static FRIEND_TYPING = 4088;
     public static PLUGIN_MESSAGE = 4090;
-    public static MODERATION_REPORT_DISABLED = 1041;
     public static MODERATION_TOOL = 718;
     public static MODERATION_USER_INFO = 2648;
     public static MOTD_MESSAGES = 784;
@@ -173,7 +158,6 @@ export class IncomingHeader
     public static NAVIGATOR_SEARCH = 10;
     public static NAVIGATOR_SEARCHES = 65471;
     public static NAVIGATOR_SETTINGS = 101;
-    public static THUMBNAIL_UPDATE_RESULT = 65504;
     public static CAN_CREATE_ROOM = 1374;
     public static CATEGORIES_WITH_VISITOR_COUNT = 3286;
     public static COMPETITION_ROOMS_DATA = 3840;
@@ -181,7 +165,6 @@ export class IncomingHeader
     public static GUEST_ROOM_SEARCH_RESULT = 3304;
     public static NOTIFICATION_LIST = 3;
     public static NOTIFICATION_OFFER_REWARD_DELIVERED = 2376;
-    public static NOTIFICATION_SIMPLE_ALERT = 5100;
     public static NOTIFICATION_ELEMENT_POINTER = 3333;
     public static PET_FIGURE_UPDATE = 184;
     public static PET_INFO = 549;
@@ -218,7 +201,6 @@ export class IncomingHeader
     public static ROOM_MODEL_DOOR = 3811;
     public static ROOM_MODEL_NAME = 3023;
     public static ROOM_MUTED = 631;
-    public static ROOM_MUTE_USER = 3048;
     public static ROOM_PAINT = 2829;
     public static ROOM_QUEUE_STATUS = 3069;
     public static ROOM_RIGHTS = 3698;
@@ -258,7 +240,6 @@ export class IncomingHeader
     public static TRADE_OPEN_FAILED = 2174;
     public static TRADE_OTHER_NOT_ALLOWED = 1683;
     public static TRADE_YOU_NOT_ALLOWED = 2212;
-    public static TRADE_NO_SUCH_ITEM = 65485;
     public static UNIT = 392;
     public static UNIT_CHANGE_NAME = 105;
     public static UNIT_CHAT = 2615;
@@ -279,20 +260,17 @@ export class IncomingHeader
     public static USER_BADGES = 3249;
     public static USER_BADGES_ADD = 2080;
     public static USER_BADGES_CURRENT = 2586;
-    public static USER_BOT_REMOVE = 1467;
     public static USER_BOTS = 1835;
     public static USER_CHANGE_NAME = 2031;
     public static USER_CLOTHING = 3660;
     public static USER_CREDITS = 3643;
     public static USER_CURRENCY = 3091;
     public static ACTIVITY_POINT_NOTIFICATION = 3531;
-    public static USER_EFFECTS = 1980;
     public static USER_FAVORITE_ROOM = 3262;
     public static USER_FAVORITE_ROOM_COUNT = 527;
     public static USER_FIGURE = 708;
     public static USER_FURNITURE = 3396;
     public static USER_FURNITURE_ADD = 3095;
-    public static USER_FURNITURE_POSTIT_PLACED = 65510;
     public static USER_FURNITURE_REFRESH = 304;
     public static USER_FURNITURE_REMOVE = 2309;
     public static USER_HOME_ROOM = 2855;
@@ -301,7 +279,6 @@ export class IncomingHeader
     public static USER_IGNORED = 3124;
     public static USER_IGNORED_RESULT = 1568;
     public static USER_INFO = 2536;
-    public static USER_OUTFITS = 517;
     public static USER_PERKS = 2715;
     public static USER_PERMISSIONS = 1191;
     public static USER_PET_ADD = 836;
@@ -311,7 +288,7 @@ export class IncomingHeader
     public static USER_RESPECT = 1017;
     public static USER_SETTINGS = 1089;
     public static USER_SUBSCRIPTION = 3707;
-    public static USER_WARDROBE_PAGE = IncomingHeader.USER_OUTFITS;
+    public static USER_WARDROBE_PAGE = 517;
     public static USER_NFT_WARDROBE = 3449; // package_210/class_3861
     public static USER_NFT_WARDROBE_SELECTION = 2527; // package_210/class_3361
     public static USER_CLASSIFICATION = 1356;
@@ -325,8 +302,6 @@ export class IncomingHeader
     public static WIRED_MONITOR_DATA = 5101;
     public static WIRED_ROOM_SETTINGS_DATA = 5102;
     public static WIRED_USER_VARIABLES_DATA = 5103;
-    public static WIRED_FURNI_RUNTIME_STATE = 5108;
-    public static WIRED_FURNI_OPACITY = 5109;
     public static WIRED_ARRAY_INSPECTION_DATA = 5111;
     // AIR 13 wired leftovers. WiredClickUserResponse takes a custom id.
     public static WIRED_ENVIRONMENT = 3941;
@@ -340,13 +315,12 @@ export class IncomingHeader
     public static WIRED_CLICK_FURNI_RESPONSE = 3571;
     public static WIRED_VARIABLE_HOLDERS_PAGE = 9461;
     public static WIRED_VARIABLE_HOLDERS = 9462;
-    public static WIRED_OPEN = 65506;
     public static WIRED_REWARD = 170;
     public static WIRED_SAVE = 769;
     public static WIRED_TRIGGER = 3339;
     public static PLAYING_GAME = 902;
     public static FURNITURE_STATE_2 = 716;
-    public static REMOVE_BOT_FROM_INVENTORY = IncomingHeader.USER_BOT_REMOVE;
+    public static REMOVE_BOT_FROM_INVENTORY = 1467;
     public static ADD_BOT_TO_INVENTORY = 2028;
     public static ACHIEVEMENT_PROGRESSED = 2382;
     public static MODTOOL_ROOM_INFO = 1460;
@@ -365,8 +339,8 @@ export class IncomingHeader
     public static GIFT_RECEIVER_NOT_FOUND = 634;
     public static GIFT_OPENED = 2683;
     public static FLOOD_CONTROL = 2635;
-    public static REMAINING_MUTE = IncomingHeader.ROOM_MUTE_USER;
-    public static USER_EFFECT_LIST = IncomingHeader.USER_EFFECTS;
+    public static REMAINING_MUTE = 3048;
+    public static USER_EFFECT_LIST = 1980;
     public static USER_EFFECT_LIST_ADD = 3016;
     public static USER_EFFECT_LIST_REMOVE = 3746;
     public static USER_EFFECT_ACTIVATE = 1697;
@@ -398,14 +372,11 @@ export class IncomingHeader
     public static PURCHASABLE_CHAT_STYLES = 399;
     public static CHAT_STYLE_NOTIFICATION = 129;
     // AIR 13 help: 2981 the reports this player filed (MyReportStatus window).
-    public static MY_REPORTS_STATUS = 65484;
     public static CATALOG_RECEIVE_PET_BREEDS = 3219;
     public static CATALOG_APPROVE_NAME_RESULT = 511;
     public static OBJECTS_DATA_UPDATE = 1187;
     public static PET_EXPERIENCE = 1481;
-    public static COMMUNITY_GOAL_VOTE_EVENT = 65513;
-    public static PROMO_ARTICLES = IncomingHeader.DESKTOP_NEWS;
-    public static COMMUNITY_GOAL_EARNED_PRIZES = 65480;
+    public static PROMO_ARTICLES = 1916;
     public static COMMUNITY_GOAL_PROGRESS = 3802;
     public static CONCURRENT_USERS_GOAL_PROGRESS = 1079;
     public static QUEST_DAILY = 3335;
@@ -425,10 +396,6 @@ export class IncomingHeader
     public static REWARD_TRACK_PROGRESS = 3353;
     public static REWARD_TRACK_PREMIUM_PURCHASE_RESULT = 1186;
     // Reward track staff editor (custom, 10100-10199).
-    public static REWARD_TRACK_ADMIN_DATA = 10100;
-    public static REWARD_TRACK_ADMIN_RESULT = 10105;
-    public static REWARD_TRACK_FURNI_SEARCH_RESULT = 10107;
-    public static REWARD_TRACK_TEXTS = 10109;
     public static BONUS_RARE_INFO = 2480;
     public static CRAFTABLE_PRODUCTS = 2002;
     public static CRAFTING_RECIPE = 2676;
@@ -437,7 +404,6 @@ export class IncomingHeader
     public static CAMERA_PUBLISH_STATUS = 2838;
     public static CAMERA_PURCHASE_OK = 2381;
     public static CAMERA_STORAGE_URL = 2511;
-    public static CAMERA_SNAPSHOT = 65466;
     public static COMPETITION_STATUS = 1775;
     public static INIT_CAMERA = 7;
     public static THUMBNAIL_STATUS = 1476;
@@ -445,7 +411,6 @@ export class IncomingHeader
     public static CLUB_GIFT_NOTIFICATION = 3606;
     public static INTERSTITIAL_MESSAGE = 2488;
     public static ROOM_AD_ERROR = 2173;
-    public static AVAILABILITY_TIME = 65422;
     public static HOTEL_CLOSED_AND_OPENS = 65474;
     public static HOTEL_CLOSES_AND_OPENS_AT = 65488;
     public static HOTEL_WILL_CLOSE_MINUTES = 65516;
@@ -464,21 +429,18 @@ export class IncomingHeader
     public static CFH_SANCTION_STATUS = 1526;
     public static CAMPAIGN_CALENDAR_DATA = 3682;
     public static CAMPAIGN_CALENDAR_DOOR_OPENED = 1448;
-    public static CATALOG_PAGE_EXPIRATION = 65490;
     public static CATALOG_EARLIEST_EXPIRY = 2652;
     public static CLUB_GIFT_SELECTED = 2893;
     public static TARGET_OFFER_NOT_FOUND = 2422;
     public static TARGET_OFFER = 1753;
-    public static DIRECT_SMS_CLUB_BUY = 65503;
     public static ROOM_AD_PURCHASE = 280;
     public static NOT_ENOUGH_BALANCE = 1890;
     public static LIMITED_OFFER_APPEARING_NEXT = 3873;
-    public static IS_OFFER_GIFTABLE = 65421;
     public static CLUB_EXTENDED_OFFER = 3443;
     public static SEASONAL_CALENDAR_OFFER = 288;
     public static COMPETITION_ENTRY_SUBMIT = 1268;
     public static COMPETITION_VOTING_INFO = 3138;
-    public static COMPETITION_TIMING_CODE = IncomingHeader.DESKTOP_CAMPAIGN;
+    public static COMPETITION_TIMING_CODE = 2972;
     public static COMPETITION_USER_PART_OF = 3495;
     public static COMPETITION_NO_OWNED_ROOMS = IncomingHeader.NAVIGATOR_OPEN_ROOM_CREATOR;
     public static COMPETITION_SECONDS_UNTIL = 2964;
@@ -489,14 +451,13 @@ export class IncomingHeader
     public static TALENT_TRACK_LEVEL = 3422;
     public static TALENT_TRACK_LEVEL_UP = 2774;
     public static USER_BANNED = 3919;
-    public static BOT_RECEIVED = 65475;
     public static PET_LEVEL_NOTIFICATION = 3527;
     public static PET_RECEIVED = 272;
     public static MODERATION_CAUTION = 2600;
     public static YOUTUBE_CONTROL_VIDEO = 1103;
     public static YOUTUBE_DISPLAY_PLAYLISTS = 298;
     public static YOUTUBE_DISPLAY_VIDEO = 741;
-    public static CFH_DISABLED_NOTIFY = IncomingHeader.MODERATION_REPORT_DISABLED;
+    public static CFH_DISABLED_NOTIFY = 1041;
     public static QUESTION = 194;
     public static POLL_CONTENTS = 358;
     public static POLL_ERROR = 3656;
@@ -519,7 +480,6 @@ export class IncomingHeader
     public static GUIDE_TICKET_CREATION_RESULT = 1171;
     public static GUIDE_TICKET_RESOLUTION = 2472;
     public static GUIDE_REPORTING_STATUS = 2572;
-    public static HOTEL_MERGE_NAME_CHANGE = 65509;
     public static ISSUE_CLOSE_NOTIFICATION = 2140;
     public static QUIZ_DATA = 3217;
     public static QUIZ_RESULTS = 3766;
@@ -545,7 +505,6 @@ export class IncomingHeader
     public static CUSTOM_USER_NOTIFICATION = 2441;
     public static NEW_USER_EXPERIENCE_GIFT_OFFER = 3730;
     public static RESTORE_CLIENT = 69;
-    public static FIREWORK_CHARGE_DATA = 5210;
     public static NEW_USER_EXPERIENCE_NOT_COMPLETE = 71;
     public static CONNECTION_ERROR = 2708;
     public static ACCOUNT_SAFETY_LOCK_STATUS_CHANGE = 2576;
@@ -553,8 +512,6 @@ export class IncomingHeader
     public static PHONE_TRY_NUMBER_RESULT = 1720;
     public static PHONE_TRY_VERIFICATION_CODE_RESULT = 2878;
     public static EXTENDED_PROFILE_CHANGED = 1304;
-    public static WELCOME_GIFT_CHANGE_EMAIL_RESULT = 65498;
-    public static WELCOME_GIFT_STATUS = 65489;
     public static HANDSHAKE_INIT_DIFFIE = 3382;
     public static HANDSHAKE_COMPLETE_DIFFIE = 1375;
     public static RENTABLE_SPACE_RENT_OK = 3453;
@@ -562,10 +519,7 @@ export class IncomingHeader
     public static RENTABLE_SPACE_RENT_FAILED = 1008;
     public static EMAIL_STATUS = 2260;
     public static CHANGE_EMAIL_RESULT = 2491;
-    public static WEEKLY_GAME_REWARD = 65492;
-    public static WEEKLY_GAME_REWARD_WINNERS = 65481;
     public static WEEKLY_COMPETITIVE_LEADERBOARD = 1764;
-    public static WEEKLY_COMPETITIVE_FRIENDS_LEADERBOARD = 65478;
     public static WEEKLY_GAME2_FRIENDS_LEADERBOARD = 695;
     public static WEEKLY_GAME2_LEADERBOARD = 66;
     public static GAME2_FRIENDS_LEADERBOARD = 446;
@@ -575,9 +529,6 @@ export class IncomingHeader
     public static RENTABLE_FURNI_RENT_OR_BUYOUT_OFFER = 30;
     public static HANDSHAKE_IDENTITY_ACCOUNT = 933;
 
-    public static CATALOG_PRODUCT_METADATA = 10081;
-    public static CATALOG_RUNTIME_CONFIGURATION = 10082;
-
 
     public static ALLOWED_CHAT_STYLES = 9340;
     public static CREATABLE_ROOM_MODELS = 9341;
@@ -586,8 +537,6 @@ export class IncomingHeader
     public static EARNINGS_CENTER = 9407;
     public static EARNINGS_CLAIM_RESULT = 9408;
     public static INCOME_REWARD_NOTIFICATION = 2534;
-    public static TRAX_EDITOR_SONGS = 9430;
-    public static TRAX_EDITOR_ERROR = 9431;
     public static MESSENGER_CONVERSATIONS = 4900;
     public static MESSENGER_HISTORY = 4901;
     public static MESSENGER_MESSAGE_ACK = 4902;
@@ -642,7 +591,6 @@ export class IncomingHeader
     // AIR 13 room flags and room-wide events.
     public static CONFIGURATION_ITEM_STATES = 3650;
     public static SPECIAL_SYSTEM_CHAT = 252;
-    public static SPECIAL_ROOM_EVENT = 65501;
     public static YOU_ARE_NOT_SPECTATOR = 1966;
     // AIR 13 session block list (server -> client), official ids 2649 / 366.
     public static USER_BLOCK_LIST = 65491;

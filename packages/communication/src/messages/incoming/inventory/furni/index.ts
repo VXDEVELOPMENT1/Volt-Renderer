@@ -3,5 +3,4 @@ export * from './FurnitureListEvent';
 export * from './FurnitureListInvalidateEvent';
 export * from './FurnitureListRemoveMultipleEvent';
 export * from './FurnitureListRemovedEvent';
-export * from './FurniturePostItPlacedEvent';
 export * from './gifts';

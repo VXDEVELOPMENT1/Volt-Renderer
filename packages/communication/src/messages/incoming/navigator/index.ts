@@ -23,7 +23,6 @@ export * from './RoomEventCancelEvent';
 export * from './RoomEventEvent';
 export * from './RoomFilterSettingsMessageEvent';
 export * from './RoomSettingsUpdatedEvent';
-export * from './RoomThumbnailUpdateResultEvent';
 export * from './UserEventCatsEvent';
 export * from './UserFlatCatsEvent';
 export * from './OfficialRoomsEvent';

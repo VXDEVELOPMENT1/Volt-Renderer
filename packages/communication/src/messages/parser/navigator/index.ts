@@ -28,7 +28,6 @@ export * from './RoomEventCancelMessageParser';
 export * from './RoomEventMessageParser';
 export * from './RoomFilterSettingsMessageParser';
 export * from './RoomSettingsUpdatedParser';
-export * from './RoomThumbnailUpdateResultMessageParser';
 export * from './UserEventCatsMessageParser';
 export * from './UserFlatCatsMessageParser';
 export * from './utils';
