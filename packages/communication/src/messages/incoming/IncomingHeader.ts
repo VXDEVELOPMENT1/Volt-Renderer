@@ -126,6 +126,7 @@ export class IncomingHeader
     public static MARKETPLACE_CONFIG = 2336;
     public static MESSENGER_ACCEPT_FRIENDS = 733;
     public static MESSENGER_CHAT = 2057;
+    public static MESSENGER_HISTORY = 285;
     public static MESSENGER_FIND_FRIENDS = 1236;
     public static MESSENGER_FOLLOW_FAILED = 3400;
     public static MESSENGER_FRIEND_NOTIFICATION = 1310;
@@ -143,7 +144,6 @@ export class IncomingHeader
     public static MESSENGER_REQUESTS = 1169;
     public static MESSENGER_SEARCH = 3059;
     public static MESSENGER_UPDATE = 253;
-    public static CONSOLE_READ_RECEIPT = 4086;
     public static FRIEND_TYPING = 4088;
     public static PLUGIN_MESSAGE = 4090;
     public static MODERATION_TOOL = 718;
@@ -535,12 +535,6 @@ export class IncomingHeader
     public static EARNINGS_CENTER = 9407;
     public static EARNINGS_CLAIM_RESULT = 9408;
     public static INCOME_REWARD_NOTIFICATION = 2534;
-    public static MESSENGER_CONVERSATIONS = 4900;
-    public static MESSENGER_HISTORY = 4901;
-    public static MESSENGER_MESSAGE_ACK = 4902;
-    public static MESSENGER_MESSAGE_FAILED = 4903;
-    public static MESSENGER_MESSAGE = 4904;
-    public static MESSENGER_READ_CURSOR = 4905;
     // SnowStorm (AIR Game2 arena messages).
     public static GAME2_GAME_CREATED = 268;
     public static GAME2_GAME_LONG_DATA = 2165;

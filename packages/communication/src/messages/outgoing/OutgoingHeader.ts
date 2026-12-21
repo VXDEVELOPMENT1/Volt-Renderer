@@ -141,6 +141,8 @@ export class OutgoingHeader
     public static MARKETPLACE_CONFIG = 1836;
     public static ACCEPT_FRIEND = 875;
     public static MESSENGER_CHAT = 2883;
+    public static MESSENGER_HABBICON = 3668;
+    public static MESSENGER_HISTORY = 1163;
     public static DECLINE_FRIEND = 1938;
     public static FOLLOW_FRIEND = 2215;
     public static MESSENGER_INIT = 1399;
@@ -156,7 +158,6 @@ export class OutgoingHeader
     public static RENAME_FRIEND_CATEGORY = 4082;
     public static REMOVE_FRIEND_CATEGORY = 4083;
     public static MOVE_FRIEND_TO_CATEGORY = 4084;
-    public static MARK_CONSOLE_READ = 4085;
     public static CONSOLE_TYPING = 4087;
     public static PLUGIN_MESSAGE = 4090;
     public static MOD_TOOL_USER_INFO = 3793;
@@ -543,10 +544,6 @@ export class OutgoingHeader
     public static EARNINGS_REQUEST = 9308;
     public static EARNINGS_CLAIM = 9309;
     public static EARNINGS_CLAIM_ALL = 9310;
-    public static REQUEST_MESSENGER_CONVERSATIONS = 4900;
-    public static REQUEST_MESSENGER_HISTORY = 4901;
-    public static SEND_MESSENGER_MESSAGE = 4902;
-    public static MARK_MESSENGER_READ = 4903;
     // SnowStorm (AIR Game2 messages).
     public static GAME2LOADSTAGEREADYMESSAGE = 3294;
     public static GAME2SETUSERMOVETARGETMESSAGE = 58;
@@ -563,7 +560,6 @@ export class OutgoingHeader
     public static GAME2GETFRIENDSLEADERBOARD = 3278;
     public static GAME2GETWEEKLYLEADERBOARD = 1937;
     public static GAME2GETWEEKLYFRIENDSLEADERBOARD = 423;
-    public static REQUEST_OFFLINE_MESSAGES = 9416;
     // Trigger habbicon (client -> server). 9417 to match emulator TriggerHabbiconEvent.
     public static TRIGGER_HABBICON = 2296;
     // AIR 13 avatar editor hot looks tab (client -> server). 9360 to match emulator GetHotLooksEvent.

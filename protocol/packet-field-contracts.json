@@ -70,15 +70,6 @@
         "stability": "stable"
       },
       {
-        "name": "messenger_client",
-        "direction": "client_to_server",
-        "start": 4900,
-        "end": 4999,
-        "origin": "custom",
-        "feature": "messenger",
-        "stability": "stable"
-      },
-      {
         "name": "custom_features_client",
         "direction": "client_to_server",
         "start": 9300,
@@ -112,15 +103,6 @@
         "end": 10099,
         "origin": "custom",
         "feature": "catalog_tools",
-        "stability": "stable"
-      },
-      {
-        "name": "messenger_server",
-        "direction": "server_to_client",
-        "start": 4900,
-        "end": 4999,
-        "origin": "custom",
-        "feature": "messenger",
         "stability": "stable"
       },
       {
@@ -6919,6 +6901,11 @@
           "kind": "scalar",
           "type": "string",
           "name": "message"
+        },
+        {
+          "kind": "scalar",
+          "type": "int",
+          "name": "confirmationId"
         }
       ]
     },
@@ -7795,28 +7782,6 @@
       ]
     },
     {
-      "name": "MARK_CONSOLE_READ",
-      "direction": "client_to_server",
-      "header": 4085,
-      "java": {
-        "symbol": "MarkConsoleReadEvent",
-        "className": "MarkConsoleReadEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/MarkConsoleReadEvent.java"
-      },
-      "typescript": {
-        "symbol": "MARK_CONSOLE_READ",
-        "className": "MarkConsoleReadComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/MarkConsoleReadComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "peerId"
-        }
-      ]
-    },
-    {
       "name": "CONSOLE_TYPING",
       "direction": "client_to_server",
       "header": 4087,
@@ -7878,128 +7843,6 @@
           "kind": "scalar",
           "type": "int",
           "name": "taskId"
-        }
-      ]
-    },
-    {
-      "name": "REQUEST_MESSENGER_CONVERSATIONS",
-      "direction": "client_to_server",
-      "header": 4900,
-      "java": {
-        "symbol": "RequestMessengerConversationsEvent",
-        "className": "RequestMessengerConversationsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/RequestMessengerConversationsEvent.java"
-      },
-      "typescript": {
-        "symbol": "REQUEST_MESSENGER_CONVERSATIONS",
-        "className": "RequestMessengerConversationsComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/RequestMessengerConversationsComposer.ts"
-      },
-      "fields": []
-    },
-    {
-      "name": "REQUEST_MESSENGER_HISTORY",
-      "direction": "client_to_server",
-      "header": 4901,
-      "java": {
-        "symbol": "RequestMessengerHistoryEvent",
-        "className": "RequestMessengerHistoryEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/RequestMessengerHistoryEvent.java"
-      },
-      "typescript": {
-        "symbol": "REQUEST_MESSENGER_HISTORY",
-        "className": "RequestMessengerHistoryComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/RequestMessengerHistoryComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "conversationId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "beforeMessageId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "limit"
-        }
-      ]
-    },
-    {
-      "name": "SEND_MESSENGER_MESSAGE",
-      "direction": "client_to_server",
-      "header": 4902,
-      "java": {
-        "symbol": "SendMessengerMessageEvent",
-        "className": "SendMessengerMessageEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/SendMessengerMessageEvent.java"
-      },
-      "typescript": {
-        "symbol": "SEND_MESSENGER_MESSAGE",
-        "className": "SendMessengerMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/SendMessengerMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "conversationId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "recipientId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "confirmationId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "type"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "message"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "metadata"
-        }
-      ]
-    },
-    {
-      "name": "MARK_MESSENGER_READ",
-      "direction": "client_to_server",
-      "header": 4903,
-      "java": {
-        "symbol": "MarkMessengerReadEvent",
-        "className": "MarkMessengerReadEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/MarkMessengerReadEvent.java"
-      },
-      "typescript": {
-        "symbol": "MARK_MESSENGER_READ",
-        "className": "MarkMessengerReadComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/MarkMessengerReadComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "conversationId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "messageId"
         }
       ]
     },
@@ -8505,22 +8348,6 @@
           "name": "count"
         }
       ]
-    },
-    {
-      "name": "REQUEST_OFFLINE_MESSAGES",
-      "direction": "client_to_server",
-      "header": 9416,
-      "java": {
-        "symbol": "RequestOfflineMessagesEvent",
-        "className": "RequestOfflineMessagesEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/RequestOfflineMessagesEvent.java"
-      },
-      "typescript": {
-        "symbol": "REQUEST_OFFLINE_MESSAGES",
-        "className": "RequestOfflineMessagesComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/RequestOfflineMessagesComposer.ts"
-      },
-      "fields": []
     },
     {
       "name": "TRIGGER_HABBICON",
@@ -15475,28 +15302,6 @@
       ]
     },
     {
-      "name": "CONSOLE_READ_RECEIPT",
-      "direction": "server_to_client",
-      "header": 4086,
-      "java": {
-        "symbol": "ConsoleReadReceiptComposer",
-        "className": "ConsoleReadReceiptComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/ConsoleReadReceiptComposer.java"
-      },
-      "typescript": {
-        "symbol": "CONSOLE_READ_RECEIPT",
-        "className": "ConsoleReadReceiptParser",
-        "path": "packages/communication/src/messages/parser/friendlist/ConsoleReadReceiptParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
       "name": "FRIEND_TYPING",
       "direction": "server_to_client",
       "header": 4088,
@@ -18304,6 +18109,30 @@
       "symbol": "INVITE_ROOM_USER_TO_GROUP",
       "path": "packages/communication/src/messages/outgoing/group/InviteRoomUserToGroupComposer.ts",
       "reason": "AIR 44 group invitation message read from class_3877; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 285,
+      "symbol": "MESSENGER_HISTORY",
+      "path": "packages/communication/src/messages/parser/friendlist/ConsoleMessageHistoryParser.ts",
+      "reason": "AIR 44 ConsoleMessageHistory. PlusEMU ConsoleMessageHistoryComposer writes the chat id, then per message the sender id, name and figure, the content, the seconds since sent and the message id. This message has no Java counterpart."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 3668,
+      "symbol": "MESSENGER_HABBICON",
+      "path": "packages/communication/src/messages/outgoing/friendlist/SendHabbiconComposer.ts",
+      "reason": "AIR 44 SendHabbicon. PlusEMU SendHabbiconEvent reads the friend id, the Habbicon id and the confirmation id as ints. This message has no Java counterpart."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 1163,
+      "symbol": "MESSENGER_HISTORY",
+      "path": "packages/communication/src/messages/outgoing/friendlist/GetMessengerHistoryComposer.ts",
+      "reason": "AIR 44 GetMessengerHistory. PlusEMU GetMessengerHistoryEvent reads the chat id as an int and the oldest known message id as a string. This message has no Java counterpart."
     }
   ],
   "exemptions": [
@@ -23090,102 +22919,6 @@
         "path": "packages/communication/src/messages/parser/handshake/DisconnectReasonParser.ts"
       },
       "reason": "TypeScript analyzer: Data-dependent packet operations in IfStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_CONVERSATIONS",
-      "direction": "server_to_client",
-      "header": 4900,
-      "java": {
-        "symbol": "MessengerConversationsComposer",
-        "className": "MessengerConversationsComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerConversationsComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_CONVERSATIONS",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_HISTORY",
-      "direction": "server_to_client",
-      "header": 4901,
-      "java": {
-        "symbol": "MessengerHistoryComposer",
-        "className": "MessengerHistoryComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerHistoryComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_HISTORY",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_MESSAGE_ACK",
-      "direction": "server_to_client",
-      "header": 4902,
-      "java": {
-        "symbol": "MessengerMessageAckComposer",
-        "className": "MessengerMessageAckComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerMessageAckComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_MESSAGE_ACK",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_MESSAGE_FAILED",
-      "direction": "server_to_client",
-      "header": 4903,
-      "java": {
-        "symbol": "MessengerMessageFailedComposer",
-        "className": "MessengerMessageFailedComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerMessageFailedComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_MESSAGE_FAILED",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_MESSAGE",
-      "direction": "server_to_client",
-      "header": 4904,
-      "java": {
-        "symbol": "MessengerMessageComposer",
-        "className": "MessengerMessageComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerMessageComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_MESSAGE",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "Java analyzer: Packet fields delegated to external serializer appendMessage inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_READ_CURSOR",
-      "direction": "server_to_client",
-      "header": 4905,
-      "java": {
-        "symbol": "MessengerReadCursorComposer",
-        "className": "MessengerReadCursorComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerReadCursorComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_READ_CURSOR",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
     },
     {
       "name": "WIRED_MONITOR_DATA",

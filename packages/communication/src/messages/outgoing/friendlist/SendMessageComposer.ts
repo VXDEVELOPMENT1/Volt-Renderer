@@ -4,9 +4,9 @@ export class SendMessageComposer implements IMessageComposer<ConstructorParamete
 {
     private _data: ConstructorParameters<typeof SendMessageComposer>;
 
-    constructor(userId: number, message: string)
+    constructor(userId: number, message: string, confirmationId: number)
     {
-        this._data = [userId, message];
+        this._data = [userId, message, confirmationId];
     }
 
     public getMessageArray()

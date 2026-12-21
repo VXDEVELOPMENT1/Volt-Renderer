@@ -1,5 +1,4 @@
 export * from './AcceptFriendFailureData';
-export * from './ConsoleReadReceiptParser';
 export * from './FriendIsTypingParser';
 export * from './AcceptFriendResultParser';
 export * from './FindFriendsProcessResultParser';
@@ -22,10 +21,4 @@ export * from './NewConsoleMessageParser';
 export * from './NewFriendRequestMessageParser';
 export * from './RoomInviteErrorParser';
 export * from './RoomInviteMessageParser';
-export * from './MessengerData';
-export * from './MessengerConversationsParser';
-export * from './MessengerHistoryParser';
-export * from './MessengerMessageAckParser';
-export * from './MessengerMessageFailedParser';
-export * from './MessengerMessageParser';
-export * from './MessengerReadCursorParser';
+export * from './ConsoleMessageHistoryParser';
