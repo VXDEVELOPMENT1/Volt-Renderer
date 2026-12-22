@@ -1,5 +1,4 @@
 export * from './AcceptFriendResultEvent';
-export * from './ConsoleReadReceiptEvent';
 export * from './FriendIsTypingEvent';
 export * from './FindFriendsProcessResultEvent';
 export * from './FollowFriendFailedEvent';
@@ -17,4 +16,4 @@ export * from './NewConsoleMessageEvent';
 export * from './NewFriendRequestEvent';
 export * from './RoomInviteErrorEvent';
 export * from './RoomInviteEvent';
-export * from './MessengerEvents';
+export * from './ConsoleMessageHistoryEvent';

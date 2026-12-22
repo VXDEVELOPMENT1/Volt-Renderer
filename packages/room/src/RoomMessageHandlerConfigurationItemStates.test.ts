@@ -13,7 +13,7 @@ const ROOM_ID = 9;
 
 const createHandler = () =>
 {
-    const roomEngine = { setHanditemControlBlocked: vi.fn(), setChooserDisabled: vi.fn(), setFreeFurniMovementsMode: vi.fn(), setInvisibleFurni: vi.fn() };
+    const roomEngine = { setHanditemControlBlocked: vi.fn(), setChooserDisabled: vi.fn(), setFreeFurniMovementsMode: vi.fn(), setInvisibleFurni: vi.fn(), setCameraDisabled: vi.fn() };
     const handler = Object.create(RoomMessageHandler.prototype) as RoomMessageHandler;
 
     Object.assign(handler, { _roomEngine: roomEngine, _currentRoomId: ROOM_ID });

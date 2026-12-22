@@ -4,9 +4,9 @@ export class GetCfhStatusMessageComposer implements IMessageComposer<Constructor
 {
     private _data: ConstructorParameters<typeof GetCfhStatusMessageComposer>;
 
-    constructor(pendingOnly: boolean)
+    constructor()
     {
-        this._data = [pendingOnly];
+        this._data = [];
     }
 
     public getMessageArray()

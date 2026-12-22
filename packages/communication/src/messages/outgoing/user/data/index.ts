@@ -4,7 +4,6 @@ export * from './GetExtendedProfileByNameMessageComposer';
 export * from './GetIgnoredUsersComposer';
 export * from './GetUserTagsComposer';
 export * from './IgnoreUserComposer';
-export * from './IgnoreUserIdComposer';
 export * from './ReplenishRespectComposer';
 export * from './UnblockUserComposer';
 export * from './UnignoreUserComposer';

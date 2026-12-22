@@ -9,7 +9,7 @@
 | `yarn eslint` / `yarn eslint-fix` | Lint |
 | `yarn test` / `yarn test:watch` | Vitest |
 | `yarn test:coverage` | Tests with coverage |
-| `yarn test:e2e:inventory`, `yarn test:e2e:login-reconnect`, `yarn test:e2e:messenger` | End-to-end tests |
+| `yarn test:e2e:inventory`, `yarn test:e2e:login-reconnect` | End-to-end tests |
 | `yarn test:planes` | Plane check |
 
 Follow [AGENTS.md](AGENTS.md) for commits and pull requests. Packet details are in `docs/protocol/`.

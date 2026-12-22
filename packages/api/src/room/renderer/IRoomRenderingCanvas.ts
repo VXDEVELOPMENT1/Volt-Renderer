@@ -22,6 +22,8 @@ export interface IRoomRenderingCanvas
     handleMouseEvent(x: number, y: number, type: string, altKey: boolean, ctrlKey: boolean, shiftKey: boolean, buttonDown: boolean): boolean;
     getSortableSpriteList(): RoomObjectSpriteData[];
     getDisplayAsTexture(): Texture;
+    /** A display shift that leaves the camera offset alone, for camera shake. */
+    setEffectOffset(x: number, y: number): void;
     moveLeft(): void;
     moveRight(): void;
     moveUp(): void;

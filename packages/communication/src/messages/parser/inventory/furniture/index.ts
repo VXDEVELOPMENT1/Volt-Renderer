@@ -4,6 +4,5 @@ export * from './FurnitureListItemParser';
 export * from './FurnitureListParser';
 export * from './FurnitureListRemoveMultipleParser';
 export * from './FurnitureListRemovedParser';
-export * from './FurniturePostItPlacedParser';
 export * from './IFurnitureItemData';
 export * from './PresentOpenedMessageParser';

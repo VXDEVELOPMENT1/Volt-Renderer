@@ -5,4 +5,3 @@ export * from './ObjectsDataUpdateParser';
 export * from './ObjectsRollingParser';
 export * from './WiredMovementsParser';
 export * from './ConfigurationItemStatesParser';
-export * from './SpecialRoomEventParser';
