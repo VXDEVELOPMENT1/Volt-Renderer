@@ -22,6 +22,8 @@ const createEngine = (canvasScale: number, geometryScale: number = RoomGeometry.
     const roomObjectEventHandler = { getGameInputHandler: (): unknown => null };
 
     Object.assign(engine, {
+        _cinematicCameras: new Map(),
+        _cinematicControl: new Map(),
         _activeRoomId: ROOM_ID,
         _activeRoomActiveCanvasMouseX: 0,
         _activeRoomActiveCanvasMouseY: 0,

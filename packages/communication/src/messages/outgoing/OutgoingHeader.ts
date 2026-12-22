@@ -604,6 +604,8 @@ export class OutgoingHeader
     public static WIRED_UI_UPDATE_CONFIGURATION = 2196;
     public static WIRED_UI_INPUT = 1372;
     public static WIRED_UI_CLOSE = 727;
+    public static COMPLETE_CINEMATIC_SPEECH = 1992;
+    public static CINEMATIC_CAMERA_SKIP = 628;
     public static WIRED_CONTRACT_GET_CONTENTS = 2361; // package_193/class_3912
     public static WIRED_CONTRACT_UPDATE = 1639; // package_193/class_3038
     public static GET_COLLECTIBLE_WALLET_ADDRESSES = 3908; // package_13/class_3120

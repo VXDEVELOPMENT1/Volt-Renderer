@@ -60,3 +60,5 @@ export * from './WiredUIGetConfigurationComposer';
 export * from './WiredUIInputComposer';
 export * from './WiredUICloseComposer';
 export * from './WiredUIUpdateConfigurationComposer';
+export * from './CinematicCameraSkipComposer';
+export * from './CompleteCinematicSpeechComposer';

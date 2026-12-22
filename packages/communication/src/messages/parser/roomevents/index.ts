@@ -75,3 +75,5 @@ export * from './WiredUIFurniParser';
 export * from './WiredUIWindowParser';
 export * from './WiredUIUpdateResultParser';
 export * from './WiredUIInputResultParser';
+export * from './CinematicWiredParser';
+export * from './WiredPlayTraxSoundParser';

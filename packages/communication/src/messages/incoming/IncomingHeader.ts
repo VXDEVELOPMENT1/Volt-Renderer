@@ -626,6 +626,8 @@ export class IncomingHeader
     public static WIRED_UI_SHOW = 1271;
     public static WIRED_UI_CLOSE = 1873;
     public static WIRED_UI_INPUT_RESULT = 3271;
+    public static CINEMATIC_WIRED = 848;
+    public static WIRED_PLAY_TRAX_SOUND = 2303;
     public static WIRED_USER_HIGHLIGHT = 3806;
     public static WIRED_FURNI_VISUALIZATION_STATE = 524;
     public static WIRED_USER_VISUALIZATION_STATE = 874;

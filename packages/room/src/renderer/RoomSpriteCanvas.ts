@@ -39,6 +39,8 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
     private _renderedHeight: number = 0;
     private _screenOffsetX: number = 0;
     private _screenOffsetY: number = 0;
+    private _effectOffsetX: number = 0;
+    private _effectOffsetY: number = 0;
     private _mouseLocation: Point = new Point();
     private _mouseScreenLocation: Point = null;
     private _mouseOldX: number = 0;
@@ -443,10 +445,13 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
 
         if((this._width !== this._renderedWidth) || (this._height !== this._renderedHeight)) update = true;
 
-        if((this._display.x !== this._screenOffsetX) || (this._display.y !== this._screenOffsetY))
+        const displayX = Math.round(this._screenOffsetX);
+        const displayY = Math.round(this._screenOffsetY);
+
+        if((this._display.x !== displayX) || (this._display.y !== displayY))
         {
-            this._display.x = Math.floor(this._screenOffsetX);
-            this._display.y = Math.floor(this._screenOffsetY);
+            this._display.x = displayX;
+            this._display.y = displayY;
 
             update = true;
         }
@@ -650,8 +655,8 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
                 if(!sprite.libraryAssetName.startsWith('avatar_')) sprite.libraryAssetName = 'avatar_' + object.id;
             }
 
-            sortableSprite.x = (spriteX - this._screenOffsetX);
-            sortableSprite.y = (spriteY - this._screenOffsetY);
+            sortableSprite.x = this.snapToScreenPixel(x + sprite.offsetX);
+            sortableSprite.y = this.snapToScreenPixel(y + sprite.offsetY);
 
             sortableSprite.z = ((z + sprite.relativeDepth) + (3.7E-11 * count));
 
@@ -664,6 +669,14 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
         this._canvasUpdated = true;
 
         return spriteCount;
+    }
+
+    /** A zoomed room places a sprite on a whole screen pixel, which can be a part of a room pixel. */
+    private snapToScreenPixel(coordinate: number): number
+    {
+        const scale = (this._scale < 1) ? 1 : this.displayScale;
+
+        return Math.round(coordinate * scale) / scale;
     }
 
     private getExtendedSprite(index: number): ExtendedSprite
@@ -749,8 +762,8 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
         extendedSprite.setPlaneDrawData(objectSprite.planeDrawData);
         extendedSprite.validateHighlight();
 
-        extendedSprite.x = Math.round(sprite.x);
-        extendedSprite.y = Math.round(sprite.y);
+        extendedSprite.x = sprite.x;
+        extendedSprite.y = sprite.y;
 
         extendedSprite.offsetX = objectSprite.offsetX;
         extendedSprite.offsetY = objectSprite.offsetY;
@@ -1362,6 +1375,14 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
         return this._display;
     }
 
+    public setEffectOffset(x: number, y: number): void
+    {
+        this.screenOffsetX += x - this._effectOffsetX;
+        this.screenOffsetY += y - this._effectOffsetY;
+        this._effectOffsetX = x;
+        this._effectOffsetY = y;
+    }
+
     public get screenOffsetX(): number
     {
         return this._screenOffsetX;
@@ -1369,8 +1390,6 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
 
     public set screenOffsetX(x: number)
     {
-        x = Math.trunc(x);
-
         this._mouseLocation.x = (this._mouseLocation.x - (x - this._screenOffsetX));
         this._screenOffsetX = x;
     }
@@ -1382,8 +1401,6 @@ export class RoomSpriteCanvas implements IRoomRenderingCanvas
 
     public set screenOffsetY(y: number)
     {
-        y = Math.trunc(y);
-
         this._mouseLocation.y = (this._mouseLocation.y - (y - this._screenOffsetY));
         this._screenOffsetY = y;
     }

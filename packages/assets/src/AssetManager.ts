@@ -398,7 +398,7 @@ export class AssetManager implements IAssetManager
             const imageUrl = ((mod as { default?: string }).default ?? mod) as string;
             const rawName = imageNameFromPath(path);
             const resource = await this._dependencies.loadImageResource({ source: imageUrl, allowAnimation: false });
-            const texture = resource.texture;
+            const texture = pinPixelArtSampling(resource.texture);
 
             if(!texture)
             {
@@ -493,7 +493,7 @@ export class AssetManager implements IAssetManager
             const imageUrl = ((mod as { default?: string }).default ?? mod) as string;
             const rawName = imageNameFromPath(path);
             const resource = await this._dependencies.loadImageResource({ source: imageUrl, allowAnimation: false });
-            const texture = resource.texture;
+            const texture = pinPixelArtSampling(resource.texture);
 
             if(!texture)
             {

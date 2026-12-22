@@ -44,6 +44,7 @@ import { WiredAllVariableHoldersEvent, WiredDeleteAllVariableHoldersComposer, Wi
 import { CancelGroupInvitationComposer, GetGroupInvitationSettingsComposer, GetGroupListComposer, GroupInvitationActionResultEvent, GroupInvitationChangedEvent, GroupInvitationCountEvent, GroupInvitationSentEvent, GroupInvitationSettingsEvent, GroupListResultEvent, InviteRoomUserToGroupComposer, InviteUserToGroupComposer, RejectAllGroupInvitationsComposer, RespondToGroupInvitationComposer, SetGroupInvitationSettingsComposer } from './messages';
 import { WiredClickFurniResponseEvent, WiredContextMenuClickComposer } from './messages';
 import { WiredUICloseComposer, WiredUICloseEvent, WiredUIConfigurationEvent, WiredUIGetConfigurationComposer, WiredUIInputComposer, WiredUIInputResultEvent, WiredUIOpenConfigurationEvent, WiredUIShowEvent, WiredUIUpdateConfigurationComposer, WiredUIUpdateResultEvent } from './messages';
+import { CinematicCameraSkipComposer, CinematicWiredEvent, CompleteCinematicSpeechComposer, WiredPlayTraxSoundEvent } from './messages';
 export class VoltMessages implements IMessageConfiguration
 {
     private _events: Map<number, Function>;
@@ -643,6 +644,8 @@ export class VoltMessages implements IMessageConfiguration
         this._events.set(IncomingHeader.WIRED_UI_SHOW, WiredUIShowEvent);
         this._events.set(IncomingHeader.WIRED_UI_CLOSE, WiredUICloseEvent);
         this._events.set(IncomingHeader.WIRED_UI_INPUT_RESULT, WiredUIInputResultEvent);
+        this._events.set(IncomingHeader.CINEMATIC_WIRED, CinematicWiredEvent);
+        this._events.set(IncomingHeader.WIRED_PLAY_TRAX_SOUND, WiredPlayTraxSoundEvent);
         this._events.set(IncomingHeader.WIRED_USER_HIGHLIGHT, WiredUserHighlightEvent);
         this._events.set(IncomingHeader.WIRED_FURNI_VISUALIZATION_STATE, WiredFurniVisualizationStateEvent);
         this._events.set(IncomingHeader.WIRED_USER_VISUALIZATION_STATE, WiredUserVisualizationStateEvent);
@@ -1360,6 +1363,8 @@ export class VoltMessages implements IMessageConfiguration
         this._composers.set(OutgoingHeader.WIRED_UI_UPDATE_CONFIGURATION, WiredUIUpdateConfigurationComposer);
         this._composers.set(OutgoingHeader.WIRED_UI_INPUT, WiredUIInputComposer);
         this._composers.set(OutgoingHeader.WIRED_UI_CLOSE, WiredUICloseComposer);
+        this._composers.set(OutgoingHeader.COMPLETE_CINEMATIC_SPEECH, CompleteCinematicSpeechComposer);
+        this._composers.set(OutgoingHeader.CINEMATIC_CAMERA_SKIP, CinematicCameraSkipComposer);
         this._composers.set(OutgoingHeader.WIRED_OPEN, OpenMessageComposer);
         this._composers.set(OutgoingHeader.WIRED_ACTION_SAVE, UpdateActionMessageComposer);
         this._composers.set(OutgoingHeader.WIRED_SELECTOR_SAVE, UpdateSelectorMessageComposer);

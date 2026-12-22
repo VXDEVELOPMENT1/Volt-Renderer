@@ -56,7 +56,9 @@ export interface IRoomCreator
     refreshTileObjectMap(roomId: number, source: string): void;
     setRoomEngineGameMode(roomId: number, isPlaying: boolean): void;
     setFreeFurniMovementsMode(roomId: number, enabled: boolean): void;
+    applyCinematicOperations(roomId: number, operations: readonly { code: number; params: readonly number[]; text: string }[]): void;
     setChooserDisabled(roomId: number, disabled: boolean): void;
+    setCameraDisabled(roomId: number, disabled: boolean): void;
     setHanditemControlBlocked(roomId: number, blocked: boolean): void;
     setInvisibleFurni(roomId: number, enabled: boolean): void;
 }

@@ -18012,6 +18012,38 @@
     {
       "direction": "server_to_client",
       "side": "typescript",
+      "header": 848,
+      "symbol": "CINEMATIC_WIRED",
+      "path": "packages/communication/src/messages/parser/roomevents/CinematicWiredParser.ts",
+      "reason": "AIR 44 cinematic Wired message; the PlusEMU companion has no verified field contract yet."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 2303,
+      "symbol": "WIRED_PLAY_TRAX_SOUND",
+      "path": "packages/communication/src/messages/parser/roomevents/WiredPlayTraxSoundParser.ts",
+      "reason": "AIR 44 cinematic Wired message; the PlusEMU companion has no verified field contract yet."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 1992,
+      "symbol": "COMPLETE_CINEMATIC_SPEECH",
+      "path": "packages/communication/src/messages/outgoing/roomevents/CompleteCinematicSpeechComposer.ts",
+      "reason": "AIR 44 cinematic Wired message; the PlusEMU companion has no verified field contract yet."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 628,
+      "symbol": "CINEMATIC_CAMERA_SKIP",
+      "path": "packages/communication/src/messages/outgoing/roomevents/CinematicCameraSkipComposer.ts",
+      "reason": "AIR 44 cinematic Wired message; the PlusEMU companion has no verified field contract yet."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
       "header": 3388,
       "symbol": "GROUP_LIST_RESULT",
       "path": "packages/communication/src/messages/parser/group/GroupListResultParser.ts",
