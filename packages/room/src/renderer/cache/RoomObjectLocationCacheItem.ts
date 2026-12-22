@@ -90,9 +90,6 @@ export class RoomObjectLocationCacheItem
             {
                 this._screenLocation.assign(screenLocation);
             }
-
-            this._screenLocation.x = Math.round(this._screenLocation.x);
-            this._screenLocation.y = Math.round(this._screenLocation.y);
         }
 
         return this._screenLocation;

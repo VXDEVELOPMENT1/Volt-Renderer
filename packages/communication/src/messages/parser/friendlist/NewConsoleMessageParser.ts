@@ -1,6 +1,6 @@
 import { IMessageDataWrapper, IMessageParser } from '@volt/api';
 
-// AIR WIN63-202610151745-318700621 package_18/class_1918.as:37 (content: package_20/class_3161.as:27).
+// AIR WIN63-202612171457-167960893 package_18/class_1939.as (content: package_20/class_3162.as).
 export class NewConsoleMessageParser implements IMessageParser
 {
     public static readonly CONTENT_TEXT: number = 0;

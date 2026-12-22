@@ -1,3 +1,2 @@
-export * from './RequestEarningsCenterComposer';
-export * from './ClaimEarningsRewardComposer';
-export * from './ClaimAllEarningsRewardsComposer';
+export * from './ClaimIncomeRewardComposer';
+export * from './GetIncomeRewardStatusComposer';

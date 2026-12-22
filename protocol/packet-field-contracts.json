@@ -70,42 +70,6 @@
         "stability": "stable"
       },
       {
-        "name": "messenger_client",
-        "direction": "client_to_server",
-        "start": 4900,
-        "end": 4999,
-        "origin": "custom",
-        "feature": "messenger",
-        "stability": "stable"
-      },
-      {
-        "name": "social_client",
-        "direction": "client_to_server",
-        "start": 7000,
-        "end": 7099,
-        "origin": "custom",
-        "feature": "social_extensions",
-        "stability": "stable"
-      },
-      {
-        "name": "youtube_client",
-        "direction": "client_to_server",
-        "start": 8000,
-        "end": 8099,
-        "origin": "custom",
-        "feature": "youtube_room",
-        "stability": "stable"
-      },
-      {
-        "name": "housekeeping_client",
-        "direction": "client_to_server",
-        "start": 9100,
-        "end": 9199,
-        "origin": "custom",
-        "feature": "housekeeping",
-        "stability": "stable"
-      },
-      {
         "name": "custom_features_client",
         "direction": "client_to_server",
         "start": 9300,
@@ -142,42 +106,6 @@
         "stability": "stable"
       },
       {
-        "name": "messenger_server",
-        "direction": "server_to_client",
-        "start": 4900,
-        "end": 4999,
-        "origin": "custom",
-        "feature": "messenger",
-        "stability": "stable"
-      },
-      {
-        "name": "social_server",
-        "direction": "server_to_client",
-        "start": 7000,
-        "end": 7099,
-        "origin": "custom",
-        "feature": "social_extensions",
-        "stability": "stable"
-      },
-      {
-        "name": "youtube_server",
-        "direction": "server_to_client",
-        "start": 8000,
-        "end": 8099,
-        "origin": "custom",
-        "feature": "youtube_room",
-        "stability": "stable"
-      },
-      {
-        "name": "housekeeping_server",
-        "direction": "server_to_client",
-        "start": 9200,
-        "end": 9299,
-        "origin": "custom",
-        "feature": "housekeeping",
-        "stability": "stable"
-      },
-      {
         "name": "custom_features_server",
         "direction": "server_to_client",
         "start": 9300,
@@ -193,24 +121,6 @@
         "end": 9499,
         "origin": "custom",
         "feature": "custom_features",
-        "stability": "stable"
-      },
-      {
-        "name": "reward_track_tools_server",
-        "direction": "server_to_client",
-        "start": 10100,
-        "end": 10199,
-        "origin": "custom",
-        "feature": "reward_track_tools",
-        "stability": "stable"
-      },
-      {
-        "name": "catalog_tools_server",
-        "direction": "server_to_client",
-        "start": 10000,
-        "end": 10099,
-        "origin": "custom",
-        "feature": "catalog_tools",
         "stability": "stable"
       }
     ],
@@ -237,121 +147,11 @@
       },
       {
         "side": "typescript",
-        "direction": "client_to_server",
-        "header": 2336,
-        "canonical": "PET_RIDE",
-        "aliases": [
-          "PET_MOUNT"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "client_to_server",
-        "header": 2420,
-        "canonical": "DESKTOP_NEWS",
-        "aliases": [
-          "GET_PROMO_ARTICLES"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "client_to_server",
-        "header": 1365,
-        "canonical": "CLIENT_TOOLBAR_TOGGLE",
-        "aliases": [
-          "UPDATE_UI_FLAGS"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "server_to_client",
-        "header": 1467,
-        "canonical": "USER_BOT_REMOVE",
-        "aliases": [
-          "REMOVE_BOT_FROM_INVENTORY"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "server_to_client",
-        "header": 1916,
-        "canonical": "DESKTOP_NEWS",
-        "aliases": [
-          "PROMO_ARTICLES"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "server_to_client",
-        "header": 1980,
-        "canonical": "USER_EFFECTS",
-        "aliases": [
-          "USER_EFFECT_LIST"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "server_to_client",
-        "header": 3048,
-        "canonical": "ROOM_MUTE_USER",
-        "aliases": [
-          "REMAINING_MUTE"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
         "direction": "server_to_client",
         "header": 1100,
         "canonical": "MESSENGER_MESSAGE_ERROR",
         "aliases": [
           "MESSENGER_REQUEST_ERROR"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "server_to_client",
-        "header": 1041,
-        "canonical": "MODERATION_REPORT_DISABLED",
-        "aliases": [
-          "CFH_DISABLED_NOTIFY"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "server_to_client",
-        "header": 2972,
-        "canonical": "DESKTOP_CAMPAIGN",
-        "aliases": [
-          "COMPETITION_TIMING_CODE"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "server_to_client",
-        "header": 65502,
-        "canonical": "NAVIGATOR_OPEN_ROOM_CREATOR",
-        "aliases": [
-          "COMPETITION_NO_OWNED_ROOMS"
-        ],
-        "reason": "Legacy semantic name retained for renderer source compatibility"
-      },
-      {
-        "side": "typescript",
-        "direction": "server_to_client",
-        "header": 517,
-        "canonical": "USER_OUTFITS",
-        "aliases": [
-          "USER_WARDROBE_PAGE"
         ],
         "reason": "Legacy semantic name retained for renderer source compatibility"
       }
@@ -1213,22 +1013,6 @@
       ]
     },
     {
-      "name": "HABBO_CLUB_EXTEND_CONFIRM",
-      "direction": "client_to_server",
-      "header": 65427,
-      "java": {
-        "symbol": "RequestClubExtendConfirmEvent",
-        "className": "RequestClubExtendConfirmEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/catalog/RequestClubExtendConfirmEvent.java"
-      },
-      "typescript": {
-        "symbol": "HABBO_CLUB_EXTEND_CONFIRM",
-        "className": "HabboClubExtendConfirmMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/catalog/HabboClubExtendConfirmMessageComposer.ts"
-      },
-      "fields": []
-    },
-    {
       "name": "USER_INFO",
       "direction": "client_to_server",
       "header": 3134,
@@ -1639,18 +1423,18 @@
       ]
     },
     {
-      "name": "NAVIGATOR_SEARCH_OPEN",
+      "name": "NAVIGATOR_REMOVE_COLLAPSED_CATEGORY",
       "direction": "client_to_server",
-      "header": 65398,
+      "header": 462,
       "java": {
         "symbol": "NavigatorUncollapseCategoryEvent",
         "className": "NavigatorUncollapseCategoryEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/NavigatorUncollapseCategoryEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_SEARCH_OPEN",
-        "className": "NavigatorSearchOpenComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSearchOpenComposer.ts"
+        "symbol": "NAVIGATOR_REMOVE_COLLAPSED_CATEGORY",
+        "className": "NavigatorRemoveCollapsedCategoryComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorRemoveCollapsedCategoryComposer.ts"
       },
       "fields": [
         {
@@ -1706,49 +1490,6 @@
           "kind": "scalar",
           "type": "int",
           "name": "userId"
-        }
-      ]
-    },
-    {
-      "name": "GAMES_LIST",
-      "direction": "client_to_server",
-      "header": 65390,
-      "java": {
-        "symbol": "GameCenterRequestGamesEvent",
-        "className": "GameCenterRequestGamesEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/gamecenter/GameCenterRequestGamesEvent.java"
-      },
-      "typescript": {
-        "symbol": "GAMES_LIST",
-        "className": "GetGameListMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/game/lobby/GetGameListMessageComposer.ts"
-      },
-      "fields": []
-    },
-    {
-      "name": "PET_SUPPLEMENT",
-      "direction": "client_to_server",
-      "header": 65388,
-      "java": {
-        "symbol": "PetSupplementEvent",
-        "className": "PetSupplementEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/pets/PetSupplementEvent.java"
-      },
-      "typescript": {
-        "symbol": "PET_SUPPLEMENT",
-        "className": "PetSupplementComposer",
-        "path": "packages/communication/src/messages/outgoing/pet/PetSupplementComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "petId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "supplementType"
         }
       ]
     },
@@ -2394,28 +2135,6 @@
       "fields": []
     },
     {
-      "name": "GETWEEKLYGAMEREWARDWINNERS",
-      "direction": "client_to_server",
-      "header": 65479,
-      "java": {
-        "symbol": "GameCenterLoadGameEvent",
-        "className": "GameCenterLoadGameEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/gamecenter/GameCenterLoadGameEvent.java"
-      },
-      "typescript": {
-        "symbol": "GETWEEKLYGAMEREWARDWINNERS",
-        "className": "GetWeeklyGameRewardWinnersComposer",
-        "path": "packages/communication/src/messages/outgoing/game/score/GetWeeklyGameRewardWinnersComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "gameId"
-        }
-      ]
-    },
-    {
       "name": "DISCORD_PREFERENCES",
       "direction": "client_to_server",
       "header": 630,
@@ -2627,18 +2346,18 @@
       ]
     },
     {
-      "name": "NAVIGATOR_CATEGORY_LIST_MODE",
+      "name": "NAVIGATOR_SEARCH_CODE_VIEW_MODE",
       "direction": "client_to_server",
-      "header": 65478,
+      "header": 2238,
       "java": {
         "symbol": "NavigatorCategoryListModeEvent",
         "className": "NavigatorCategoryListModeEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/NavigatorCategoryListModeEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_CATEGORY_LIST_MODE",
-        "className": "NavigatorCategoryListModeComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorCategoryListModeComposer.ts"
+        "symbol": "NAVIGATOR_SEARCH_CODE_VIEW_MODE",
+        "className": "NavigatorSearchCodeViewModeComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSearchCodeViewModeComposer.ts"
       },
       "fields": [
         {
@@ -3686,18 +3405,18 @@
       "fields": []
     },
     {
-      "name": "NAVIGATOR_SEARCH_CLOSE",
+      "name": "NAVIGATOR_ADD_COLLAPSED_CATEGORY",
       "direction": "client_to_server",
-      "header": 65467,
+      "header": 1694,
       "java": {
         "symbol": "NavigatorCollapseCategoryEvent",
         "className": "NavigatorCollapseCategoryEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/NavigatorCollapseCategoryEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_SEARCH_CLOSE",
-        "className": "NavigatorSearchCloseComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSearchCloseComposer.ts"
+        "symbol": "NAVIGATOR_ADD_COLLAPSED_CATEGORY",
+        "className": "NavigatorAddCollapsedCategoryComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorAddCollapsedCategoryComposer.ts"
       },
       "fields": [
         {
@@ -3940,28 +3659,6 @@
           "type": "int",
           "name": "id"
         },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "state"
-        }
-      ]
-    },
-    {
-      "name": "MARKETPLACE_CLEAR_OWN_HISTORY",
-      "direction": "client_to_server",
-      "header": 65462,
-      "java": {
-        "symbol": "ClearOwnHistoryEvent",
-        "className": "ClearOwnHistoryEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/catalog/marketplace/ClearOwnHistoryEvent.java"
-      },
-      "typescript": {
-        "symbol": "MARKETPLACE_CLEAR_OWN_HISTORY",
-        "className": "ClearOwnMarketplaceHistoryMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/marketplace/ClearOwnMarketplaceHistoryMessageComposer.ts"
-      },
-      "fields": [
         {
           "kind": "scalar",
           "type": "int",
@@ -4345,18 +4042,18 @@
       ]
     },
     {
-      "name": "NAVIGATOR_SEARCH_SAVE",
+      "name": "NAVIGATOR_ADD_SAVED_SEARCH",
       "direction": "client_to_server",
-      "header": 65461,
+      "header": 399,
       "java": {
         "symbol": "AddSavedSearchEvent",
         "className": "AddSavedSearchEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/AddSavedSearchEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_SEARCH_SAVE",
-        "className": "NavigatorSearchSaveComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSearchSaveComposer.ts"
+        "symbol": "NAVIGATOR_ADD_SAVED_SEARCH",
+        "className": "NavigatorAddSavedSearchComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorAddSavedSearchComposer.ts"
       },
       "fields": [
         {
@@ -4913,7 +4610,7 @@
     {
       "name": "SELF_DONATION",
       "direction": "client_to_server",
-      "header": 65452,
+      "header": 3403,
       "java": {
         "symbol": "SelfDonationEvent",
         "className": "SelfDonationEvent",
@@ -4944,6 +4641,11 @@
           "kind": "scalar",
           "type": "int",
           "name": "amount"
+        },
+        {
+          "kind": "scalar",
+          "type": "string",
+          "name": "extraParam"
         }
       ]
     },
@@ -5186,7 +4888,7 @@
     {
       "name": "ITEM_STACK_HELPER_ADJACENT",
       "direction": "client_to_server",
-      "header": 65449,
+      "header": 321,
       "java": {
         "symbol": "SetStackHelperAdjacentHeightEvent",
         "className": "SetStackHelperAdjacentHeightEvent",
@@ -5347,7 +5049,7 @@
     {
       "name": "GET_CFH_STATUS",
       "direction": "client_to_server",
-      "header": 65447,
+      "header": 3464,
       "java": {
         "symbol": "MySanctionStatusEvent",
         "className": "MySanctionStatusEvent",
@@ -5358,13 +5060,7 @@
         "className": "GetCfhStatusMessageComposer",
         "path": "packages/communication/src/messages/outgoing/help/GetCfhStatusMessageComposer.ts"
       },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
-        }
-      ]
+      "fields": []
     },
     {
       "name": "OPEN_QUEST_TRACKER",
@@ -5497,7 +5193,7 @@
     {
       "name": "UNIT_GIVE_HANDITEM_PET",
       "direction": "client_to_server",
-      "header": 65446,
+      "header": 3825,
       "java": {
         "symbol": "RoomUserGiveHandItemPetEvent",
         "className": "RoomUserGiveHandItemPetEvent",
@@ -5531,48 +5227,6 @@
         "path": "packages/communication/src/messages/outgoing/inventory/badges/RequestBadgesComposer.ts"
       },
       "fields": []
-    },
-    {
-      "name": "DISCORD_UPDATE_PREFERENCES",
-      "direction": "client_to_server",
-      "header": 65445,
-      "java": {
-        "symbol": "UpdateDiscordPreferencesEvent",
-        "className": "UpdateDiscordPreferencesEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/discord/UpdateDiscordPreferencesEvent.java"
-      },
-      "typescript": {
-        "symbol": "DISCORD_UPDATE_PREFERENCES",
-        "className": "UpdateDiscordPreferencesComposer",
-        "path": "packages/communication/src/messages/outgoing/discord/UpdateDiscordPreferencesComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "version"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "showHabbo"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "shareActivity"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "hideInHiddenRooms"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "allowJoining"
-        }
-      ]
     },
     {
       "name": "MESSENGER_INIT",
@@ -5791,28 +5445,6 @@
       ]
     },
     {
-      "name": "GAMES_INIT",
-      "direction": "client_to_server",
-      "header": 65444,
-      "java": {
-        "symbol": "GameCenterEvent",
-        "className": "GameCenterEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/gamecenter/GameCenterEvent.java"
-      },
-      "typescript": {
-        "symbol": "GAMES_INIT",
-        "className": "GetWeeklyGameRewardComposer",
-        "path": "packages/communication/src/messages/outgoing/game/score/GetWeeklyGameRewardComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
       "name": "PET_INFO",
       "direction": "client_to_server",
       "header": 559,
@@ -5833,22 +5465,6 @@
           "name": "petId"
         }
       ]
-    },
-    {
-      "name": "GET_MY_REPORTS_STATUS",
-      "direction": "client_to_server",
-      "header": 65443,
-      "java": {
-        "symbol": "GetMyReportsStatusEvent",
-        "className": "GetMyReportsStatusEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/helper/GetMyReportsStatusEvent.java"
-      },
-      "typescript": {
-        "symbol": "GET_MY_REPORTS_STATUS",
-        "className": "GetMyReportsStatusMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/help/GetMyReportsStatusMessageComposer.ts"
-      },
-      "fields": []
     },
     {
       "name": "ROOMS_WITH_HIGHEST_SCORE_SEARCH",
@@ -6215,28 +5831,6 @@
       ]
     },
     {
-      "name": "APPEAL_REPORT",
-      "direction": "client_to_server",
-      "header": 65440,
-      "java": {
-        "symbol": "AppealReportEvent",
-        "className": "AppealReportEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/helper/AppealReportEvent.java"
-      },
-      "typescript": {
-        "symbol": "APPEAL_REPORT",
-        "className": "AppealReportMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/help/AppealReportMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "reportId"
-        }
-      ]
-    },
-    {
       "name": "MYSTERYBOX_OPEN_TROPHY",
       "direction": "client_to_server",
       "header": 820,
@@ -6526,18 +6120,18 @@
       ]
     },
     {
-      "name": "NAVIGATOR_SETTINGS_SAVE",
+      "name": "NAVIGATOR_WINDOW_PREFERENCES",
       "direction": "client_to_server",
-      "header": 65438,
+      "header": 2581,
       "java": {
         "symbol": "SaveWindowSettingsEvent",
         "className": "SaveWindowSettingsEvent",
         "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/navigator/SaveWindowSettingsEvent.java"
       },
       "typescript": {
-        "symbol": "NAVIGATOR_SETTINGS_SAVE",
-        "className": "NavigatorSettingsSaveComposer",
-        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorSettingsSaveComposer.ts"
+        "symbol": "NAVIGATOR_WINDOW_PREFERENCES",
+        "className": "NavigatorWindowPreferencesComposer",
+        "path": "packages/communication/src/messages/outgoing/navigator/NavigatorWindowPreferencesComposer.ts"
       },
       "fields": [
         {
@@ -6591,28 +6185,6 @@
           "kind": "scalar",
           "type": "string",
           "name": "subscriptionType"
-        }
-      ]
-    },
-    {
-      "name": "GETGAMESTATUSMESSAGE",
-      "direction": "client_to_server",
-      "header": 65437,
-      "java": {
-        "symbol": "GameCenterRequestAccountStatusEvent",
-        "className": "GameCenterRequestAccountStatusEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/gamecenter/GameCenterRequestAccountStatusEvent.java"
-      },
-      "typescript": {
-        "symbol": "GETGAMESTATUSMESSAGE",
-        "className": "GetGameStatusMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/game/lobby/GetGameStatusMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "gameId"
         }
       ]
     },
@@ -6681,44 +6253,6 @@
           "name": "petId"
         }
       ]
-    },
-    {
-      "name": "GAMEUNLOADEDMESSAGE",
-      "direction": "client_to_server",
-      "header": 65436,
-      "java": {
-        "symbol": "GameCenterLeaveGameEvent",
-        "className": "GameCenterLeaveGameEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/gamecenter/GameCenterLeaveGameEvent.java"
-      },
-      "typescript": {
-        "symbol": "GAMEUNLOADEDMESSAGE",
-        "className": "GameUnloadedMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/game/lobby/GameUnloadedMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "ACTIVATE_NOTIFICATIONS",
-      "direction": "client_to_server",
-      "header": 65435,
-      "java": {
-        "symbol": "ActivateNotificationsEvent",
-        "className": "ActivateNotificationsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/notifications/ActivateNotificationsEvent.java"
-      },
-      "typescript": {
-        "symbol": "ACTIVATE_NOTIFICATIONS",
-        "className": "ActivateNotificationsComposer",
-        "path": "packages/communication/src/messages/outgoing/notifications/ActivateNotificationsComposer.ts"
-      },
-      "fields": []
     },
     {
       "name": "GAME2CHECKGAMEDIRECTORYSTATUSMESSAGE",
@@ -6879,28 +6413,6 @@
           "kind": "scalar",
           "type": "int",
           "name": "roomId"
-        }
-      ]
-    },
-    {
-      "name": "USER_IGNORE_ID",
-      "direction": "client_to_server",
-      "header": 65433,
-      "java": {
-        "symbol": "IgnoreUserIdEvent",
-        "className": "IgnoreUserIdEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/users/IgnoreUserIdEvent.java"
-      },
-      "typescript": {
-        "symbol": "USER_IGNORE_ID",
-        "className": "IgnoreUserIdComposer",
-        "path": "packages/communication/src/messages/outgoing/user/data/IgnoreUserIdComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "userId"
         }
       ]
     },
@@ -7249,7 +6761,7 @@
     {
       "name": "UNSEEN_RESET_CATEGORY",
       "direction": "client_to_server",
-      "header": 65428,
+      "header": 2733,
       "java": {
         "symbol": "UnseenResetCategoryEvent",
         "className": "UnseenResetCategoryEvent",
@@ -7389,6 +6901,11 @@
           "kind": "scalar",
           "type": "string",
           "name": "message"
+        },
+        {
+          "kind": "scalar",
+          "type": "int",
+          "name": "confirmationId"
         }
       ]
     },
@@ -7730,7 +7247,7 @@
     {
       "name": "GET_CATEGORIES_WITH_USER_COUNT",
       "direction": "client_to_server",
-      "header": 65424,
+      "header": 2675,
       "java": {
         "symbol": "GetCategoriesWithUserCountEvent",
         "className": "GetCategoriesWithUserCountEvent",
@@ -8265,28 +7782,6 @@
       ]
     },
     {
-      "name": "MARK_CONSOLE_READ",
-      "direction": "client_to_server",
-      "header": 4085,
-      "java": {
-        "symbol": "MarkConsoleReadEvent",
-        "className": "MarkConsoleReadEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/MarkConsoleReadEvent.java"
-      },
-      "typescript": {
-        "symbol": "MARK_CONSOLE_READ",
-        "className": "MarkConsoleReadComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/MarkConsoleReadComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "peerId"
-        }
-      ]
-    },
-    {
       "name": "CONSOLE_TYPING",
       "direction": "client_to_server",
       "header": 4087,
@@ -8352,128 +7847,6 @@
       ]
     },
     {
-      "name": "REQUEST_MESSENGER_CONVERSATIONS",
-      "direction": "client_to_server",
-      "header": 4900,
-      "java": {
-        "symbol": "RequestMessengerConversationsEvent",
-        "className": "RequestMessengerConversationsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/RequestMessengerConversationsEvent.java"
-      },
-      "typescript": {
-        "symbol": "REQUEST_MESSENGER_CONVERSATIONS",
-        "className": "RequestMessengerConversationsComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/RequestMessengerConversationsComposer.ts"
-      },
-      "fields": []
-    },
-    {
-      "name": "REQUEST_MESSENGER_HISTORY",
-      "direction": "client_to_server",
-      "header": 4901,
-      "java": {
-        "symbol": "RequestMessengerHistoryEvent",
-        "className": "RequestMessengerHistoryEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/RequestMessengerHistoryEvent.java"
-      },
-      "typescript": {
-        "symbol": "REQUEST_MESSENGER_HISTORY",
-        "className": "RequestMessengerHistoryComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/RequestMessengerHistoryComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "conversationId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "beforeMessageId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "limit"
-        }
-      ]
-    },
-    {
-      "name": "SEND_MESSENGER_MESSAGE",
-      "direction": "client_to_server",
-      "header": 4902,
-      "java": {
-        "symbol": "SendMessengerMessageEvent",
-        "className": "SendMessengerMessageEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/SendMessengerMessageEvent.java"
-      },
-      "typescript": {
-        "symbol": "SEND_MESSENGER_MESSAGE",
-        "className": "SendMessengerMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/SendMessengerMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "conversationId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "recipientId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "confirmationId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "type"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "message"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "metadata"
-        }
-      ]
-    },
-    {
-      "name": "MARK_MESSENGER_READ",
-      "direction": "client_to_server",
-      "header": 4903,
-      "java": {
-        "symbol": "MarkMessengerReadEvent",
-        "className": "MarkMessengerReadEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/MarkMessengerReadEvent.java"
-      },
-      "typescript": {
-        "symbol": "MARK_MESSENGER_READ",
-        "className": "MarkMessengerReadComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/MarkMessengerReadComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "conversationId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "messageId"
-        }
-      ]
-    },
-    {
       "name": "CLICK_FURNI",
       "direction": "client_to_server",
       "header": 2324,
@@ -8501,140 +7874,42 @@
       ]
     },
     {
-      "name": "ROOM_REMOVE_BACKGROUND",
+      "name": "INCOME_REWARD_CLAIM",
       "direction": "client_to_server",
-      "header": 7020,
-      "java": {
-        "symbol": "RoomRemoveBackgroundEvent",
-        "className": "RoomRemoveBackgroundEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/RoomRemoveBackgroundEvent.java"
+      "header": 1472,
+      "csharp": {
+        "symbol": "IncomeRewardClaimEvent",
+        "className": "IncomeRewardClaimEvent",
+        "path": "Communication/Packets/Incoming/Earnings/IncomeRewardClaimEvent.cs"
       },
       "typescript": {
-        "symbol": "ROOM_REMOVE_BACKGROUND",
-        "className": "RoomRemoveBackgroundComposer",
-        "path": "packages/communication/src/messages/outgoing/room/furniture/RoomRemoveBackgroundComposer.ts"
+        "symbol": "INCOME_REWARD_CLAIM",
+        "className": "ClaimIncomeRewardComposer",
+        "path": "packages/communication/src/messages/outgoing/earnings/ClaimIncomeRewardComposer.ts"
+      },
+      "fields": [
+        {
+          "kind": "scalar",
+          "type": "byte",
+          "name": "rewardCategory"
+        }
+      ]
+    },
+    {
+      "name": "INCOME_REWARD_STATUS",
+      "direction": "client_to_server",
+      "header": 3726,
+      "csharp": {
+        "symbol": "IncomeRewardStatusEvent",
+        "className": "IncomeRewardStatusEvent",
+        "path": "Communication/Packets/Incoming/Earnings/IncomeRewardStatusEvent.cs"
+      },
+      "typescript": {
+        "symbol": "INCOME_REWARD_STATUS",
+        "className": "GetIncomeRewardStatusComposer",
+        "path": "packages/communication/src/messages/outgoing/earnings/GetIncomeRewardStatusComposer.ts"
       },
       "fields": []
-    },
-    {
-      "name": "ROOM_REMOVE_PAINT",
-      "direction": "client_to_server",
-      "header": 7021,
-      "java": {
-        "symbol": "RoomRemovePaintEvent",
-        "className": "RoomRemovePaintEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/RoomRemovePaintEvent.java"
-      },
-      "typescript": {
-        "symbol": "ROOM_REMOVE_PAINT",
-        "className": "RoomRemovePaintComposer",
-        "path": "packages/communication/src/messages/outgoing/room/furniture/RoomRemovePaintComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "paintType"
-        }
-      ]
-    },
-    {
-      "name": "SET_BUILD_UNDERPASS",
-      "direction": "client_to_server",
-      "header": 7022,
-      "java": {
-        "symbol": "SetBuildUnderpassEvent",
-        "className": "SetBuildUnderpassEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/items/SetBuildUnderpassEvent.java"
-      },
-      "typescript": {
-        "symbol": "SET_BUILD_UNDERPASS",
-        "className": "SetBuildUnderpassComposer",
-        "path": "packages/communication/src/messages/outgoing/room/furniture/buildheight/SetBuildUnderpassComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "enabled"
-        }
-      ]
-    },
-    {
-      "name": "EARNINGS_REQUEST",
-      "direction": "client_to_server",
-      "header": 9308,
-      "java": {
-        "symbol": "RequestEarningsCenterEvent",
-        "className": "RequestEarningsCenterEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/earnings/RequestEarningsCenterEvent.java"
-      },
-      "typescript": {
-        "symbol": "EARNINGS_REQUEST",
-        "className": "RequestEarningsCenterComposer",
-        "path": "packages/communication/src/messages/outgoing/earnings/RequestEarningsCenterComposer.ts"
-      },
-      "fields": []
-    },
-    {
-      "name": "EARNINGS_CLAIM",
-      "direction": "client_to_server",
-      "header": 9309,
-      "java": {
-        "symbol": "ClaimEarningsRewardEvent",
-        "className": "ClaimEarningsRewardEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/earnings/ClaimEarningsRewardEvent.java"
-      },
-      "typescript": {
-        "symbol": "EARNINGS_CLAIM",
-        "className": "ClaimEarningsRewardComposer",
-        "path": "packages/communication/src/messages/outgoing/earnings/ClaimEarningsRewardComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "categoryKey"
-        }
-      ]
-    },
-    {
-      "name": "EARNINGS_CLAIM_ALL",
-      "direction": "client_to_server",
-      "header": 9310,
-      "java": {
-        "symbol": "ClaimAllEarningsRewardsEvent",
-        "className": "ClaimAllEarningsRewardsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/earnings/ClaimAllEarningsRewardsEvent.java"
-      },
-      "typescript": {
-        "symbol": "EARNINGS_CLAIM_ALL",
-        "className": "ClaimAllEarningsRewardsComposer",
-        "path": "packages/communication/src/messages/outgoing/earnings/ClaimAllEarningsRewardsComposer.ts"
-      },
-      "fields": []
-    },
-    {
-      "name": "PRESS_KEYBIND",
-      "direction": "client_to_server",
-      "header": 9311,
-      "java": {
-        "symbol": "PressKeybindEvent",
-        "className": "PressKeybindEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/items/PressKeybindEvent.java"
-      },
-      "typescript": {
-        "symbol": "PRESS_KEYBIND",
-        "className": "PressKeybindComposer",
-        "path": "packages/communication/src/messages/outgoing/room/PressKeybindComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "keyCode"
-        }
-      ]
     },
     {
       "name": "CHEST_WITHDRAW_COINS",
@@ -8805,28 +8080,6 @@
       ]
     },
     {
-      "name": "CHEST_REQUEST_LOG",
-      "direction": "client_to_server",
-      "header": 9318,
-      "java": {
-        "symbol": "ChestRequestLogEvent",
-        "className": "ChestRequestLogEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/items/ChestRequestLogEvent.java"
-      },
-      "typescript": {
-        "symbol": "CHEST_REQUEST_LOG",
-        "className": "ChestRequestLogComposer",
-        "path": "packages/communication/src/messages/outgoing/room/furniture/chest/ChestRequestLogComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "itemId"
-        }
-      ]
-    },
-    {
       "name": "CHEST_WITHDRAW_FURNI",
       "direction": "client_to_server",
       "header": 3413,
@@ -8962,120 +8215,6 @@
       ]
     },
     {
-      "name": "GET_TRAX_EDITOR_SONGS",
-      "direction": "client_to_server",
-      "header": 9330,
-      "java": {
-        "symbol": "TraxEditorRequestSongsEvent",
-        "className": "TraxEditorRequestSongsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/traxeditor/TraxEditorRequestSongsEvent.java"
-      },
-      "typescript": {
-        "symbol": "GET_TRAX_EDITOR_SONGS",
-        "className": "GetTraxEditorSongsComposer",
-        "path": "packages/communication/src/messages/outgoing/traxeditor/GetTraxEditorSongsComposer.ts"
-      },
-      "fields": []
-    },
-    {
-      "name": "TRAX_EDITOR_BUY_SONG",
-      "direction": "client_to_server",
-      "header": 9331,
-      "java": {
-        "symbol": "TraxEditorBuySongEvent",
-        "className": "TraxEditorBuySongEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/traxeditor/TraxEditorBuySongEvent.java"
-      },
-      "typescript": {
-        "symbol": "TRAX_EDITOR_BUY_SONG",
-        "className": "TraxEditorBuySongComposer",
-        "path": "packages/communication/src/messages/outgoing/traxeditor/TraxEditorBuySongComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "name"
-        }
-      ]
-    },
-    {
-      "name": "TRAX_EDITOR_SAVE_SONG",
-      "direction": "client_to_server",
-      "header": 9332,
-      "java": {
-        "symbol": "TraxEditorSaveSongEvent",
-        "className": "TraxEditorSaveSongEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/traxeditor/TraxEditorSaveSongEvent.java"
-      },
-      "typescript": {
-        "symbol": "TRAX_EDITOR_SAVE_SONG",
-        "className": "TraxEditorSaveSongComposer",
-        "path": "packages/communication/src/messages/outgoing/traxeditor/TraxEditorSaveSongComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "songId"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "name"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "data"
-        }
-      ]
-    },
-    {
-      "name": "TRAX_EDITOR_DELETE_SONG",
-      "direction": "client_to_server",
-      "header": 9333,
-      "java": {
-        "symbol": "TraxEditorDeleteSongEvent",
-        "className": "TraxEditorDeleteSongEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/traxeditor/TraxEditorDeleteSongEvent.java"
-      },
-      "typescript": {
-        "symbol": "TRAX_EDITOR_DELETE_SONG",
-        "className": "TraxEditorDeleteSongComposer",
-        "path": "packages/communication/src/messages/outgoing/traxeditor/TraxEditorDeleteSongComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "songId"
-        }
-      ]
-    },
-    {
-      "name": "WIRED_CHEST_TRANSACTION_DETAILS",
-      "direction": "client_to_server",
-      "header": 9334,
-      "java": {
-        "symbol": "WiredChestTransactionDetailsEvent",
-        "className": "WiredChestTransactionDetailsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/items/WiredChestTransactionDetailsEvent.java"
-      },
-      "typescript": {
-        "symbol": "WIRED_CHEST_TRANSACTION_DETAILS",
-        "className": "WiredChestTransactionDetailsComposer",
-        "path": "packages/communication/src/messages/outgoing/room/furniture/chest/WiredChestTransactionDetailsComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "transactionId"
-        }
-      ]
-    },
-    {
       "name": "WIRED_TRADE_ACCEPT",
       "direction": "client_to_server",
       "header": 2342,
@@ -9173,33 +8312,6 @@
       ]
     },
     {
-      "name": "SET_BUILD_HEIGHT",
-      "direction": "client_to_server",
-      "header": 9351,
-      "java": {
-        "symbol": "SetBuildHeightEvent",
-        "className": "SetBuildHeightEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/items/SetBuildHeightEvent.java"
-      },
-      "typescript": {
-        "symbol": "SET_BUILD_HEIGHT",
-        "className": "SetBuildHeightComposer",
-        "path": "packages/communication/src/messages/outgoing/room/furniture/buildheight/SetBuildHeightComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "enabled"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "height"
-        }
-      ]
-    },
-    {
       "name": "GET_HOT_LOOKS",
       "direction": "client_to_server",
       "header": 2252,
@@ -9220,65 +8332,6 @@
           "name": "count"
         }
       ]
-    },
-    {
-      "name": "USER_SETTINGS_PRIVACY",
-      "direction": "client_to_server",
-      "header": 9415,
-      "java": {
-        "symbol": "SaveGamePrivacySettingsEvent",
-        "className": "SaveGamePrivacySettingsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/users/SaveGamePrivacySettingsEvent.java"
-      },
-      "typescript": {
-        "symbol": "USER_SETTINGS_PRIVACY",
-        "className": "UserSettingsPrivacyComposer",
-        "path": "packages/communication/src/messages/outgoing/user/settings/UserSettingsPrivacyComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "hideOnline"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "blockFollowing"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "blockFriendRequests"
-        },
-        {
-          "kind": "optional",
-          "controller": "profileVisible",
-          "fields": [
-            {
-              "kind": "scalar",
-              "type": "boolean",
-              "name": "profileVisible"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "REQUEST_OFFLINE_MESSAGES",
-      "direction": "client_to_server",
-      "header": 9416,
-      "java": {
-        "symbol": "RequestOfflineMessagesEvent",
-        "className": "RequestOfflineMessagesEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/friends/RequestOfflineMessagesEvent.java"
-      },
-      "typescript": {
-        "symbol": "REQUEST_OFFLINE_MESSAGES",
-        "className": "RequestOfflineMessagesComposer",
-        "path": "packages/communication/src/messages/outgoing/friendlist/RequestOfflineMessagesComposer.ts"
-      },
-      "fields": []
     },
     {
       "name": "TRIGGER_HABBICON",
@@ -9478,48 +8531,6 @@
       ]
     },
     {
-      "name": "FURNITURE_FLOOR_POSITION_UPDATE",
-      "direction": "client_to_server",
-      "header": 10019,
-      "java": {
-        "symbol": "UpdateFurniturePositionEvent",
-        "className": "UpdateFurniturePositionEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/items/UpdateFurniturePositionEvent.java"
-      },
-      "typescript": {
-        "symbol": "FURNITURE_FLOOR_POSITION_UPDATE",
-        "className": "UpdateFurniturePositionComposer",
-        "path": "packages/communication/src/messages/outgoing/room/furniture/floor/UpdateFurniturePositionComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "furniId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "x"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "y"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "z"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "rotation"
-        }
-      ]
-    },
-    {
       "name": "CLICK_USER",
       "direction": "client_to_server",
       "header": 3507,
@@ -9687,419 +8698,6 @@
           "kind": "scalar",
           "type": "int",
           "name": "value"
-        }
-      ]
-    },
-    {
-      "name": "WIRED_USER_INSPECT_MOVE",
-      "direction": "client_to_server",
-      "header": 10027,
-      "java": {
-        "symbol": "WiredUserInspectMoveEvent",
-        "className": "WiredUserInspectMoveEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/wired/WiredUserInspectMoveEvent.java"
-      },
-      "typescript": {
-        "symbol": "WIRED_USER_INSPECT_MOVE",
-        "className": "WiredUserInspectMoveComposer",
-        "path": "packages/communication/src/messages/outgoing/roomevents/WiredUserInspectMoveComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "roomUnitId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "x"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "y"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "direction"
-        }
-      ]
-    },
-    {
-      "name": "WIRED_FURNI_RUNTIME_STATE_REQUEST",
-      "direction": "client_to_server",
-      "header": 10028,
-      "java": {
-        "symbol": "WiredFurniRuntimeStateRequestEvent",
-        "className": "WiredFurniRuntimeStateRequestEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/wired/WiredFurniRuntimeStateRequestEvent.java"
-      },
-      "typescript": {
-        "symbol": "WIRED_FURNI_RUNTIME_STATE_REQUEST",
-        "className": "WiredFurniRuntimeStateRequestComposer",
-        "path": "packages/communication/src/messages/outgoing/roomevents/WiredFurniRuntimeStateRequestComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "itemId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "action"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "key"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "requestedValue"
-        }
-      ]
-    },
-    {
-      "name": "WIRED_FEATURE_CAPABILITIES",
-      "direction": "client_to_server",
-      "header": 10029,
-      "java": {
-        "symbol": "WiredFeatureCapabilitiesEvent",
-        "className": "WiredFeatureCapabilitiesEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/wired/WiredFeatureCapabilitiesEvent.java"
-      },
-      "typescript": {
-        "symbol": "WIRED_FEATURE_CAPABILITIES",
-        "className": "WiredFeatureCapabilitiesComposer",
-        "path": "packages/communication/src/messages/outgoing/roomevents/WiredFeatureCapabilitiesComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "protocolVersion"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "capabilities"
-        }
-      ]
-    },
-    {
-      "name": "DELETE_PET",
-      "direction": "client_to_server",
-      "header": 10030,
-      "java": {
-        "symbol": "RequestInventoryPetDelete",
-        "className": "RequestInventoryPetDelete",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/inventory/RequestInventoryPetDelete.java"
-      },
-      "typescript": {
-        "symbol": "DELETE_PET",
-        "className": "DeletePetMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/inventory/pets/DeletePetMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "petId"
-        }
-      ]
-    },
-    {
-      "name": "DELETE_BADGE",
-      "direction": "client_to_server",
-      "header": 10031,
-      "java": {
-        "symbol": "RequestInventoryBadgeDelete",
-        "className": "RequestInventoryBadgeDelete",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/inventory/RequestInventoryBadgeDelete.java"
-      },
-      "typescript": {
-        "symbol": "DELETE_BADGE",
-        "className": "DeleteBadgeMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/inventory/badges/DeleteBadgeMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "badgeCode"
-        }
-      ]
-    },
-    {
-      "name": "CATALOG_PRODUCT_METADATA",
-      "direction": "client_to_server",
-      "header": 10081,
-      "java": {
-        "symbol": "CatalogProductMetadataEvent",
-        "className": "CatalogProductMetadataEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/catalog/CatalogProductMetadataEvent.java"
-      },
-      "typescript": {
-        "symbol": "CATALOG_PRODUCT_METADATA",
-        "className": "CatalogProductMetadataComposer",
-        "path": "packages/communication/src/messages/outgoing/catalog/metadata/CatalogProductMetadataComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "version"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "requestId"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "pageId"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "catalogMode"
-        }
-      ]
-    },
-    {
-      "name": "CATALOG_RUNTIME_CONFIGURATION",
-      "direction": "client_to_server",
-      "header": 10082,
-      "java": {
-        "symbol": "CatalogRuntimeConfigurationEvent",
-        "className": "CatalogRuntimeConfigurationEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/catalog/CatalogRuntimeConfigurationEvent.java"
-      },
-      "typescript": {
-        "symbol": "CATALOG_RUNTIME_CONFIGURATION",
-        "className": "CatalogRuntimeConfigurationComposer",
-        "path": "packages/communication/src/messages/outgoing/catalog/configuration/CatalogRuntimeConfigurationComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "version"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "requestId"
-        }
-      ]
-    },
-    {
-      "name": "GET_REWARD_TRACK_ADMIN_DATA",
-      "direction": "client_to_server",
-      "header": 10100,
-      "java": {
-        "symbol": "GetRewardTrackAdminDataEvent",
-        "className": "GetRewardTrackAdminDataEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/GetRewardTrackAdminDataEvent.java"
-      },
-      "typescript": {
-        "symbol": "GET_REWARD_TRACK_ADMIN_DATA",
-        "className": "GetRewardTrackAdminDataMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/GetRewardTrackAdminDataMessageComposer.ts"
-      },
-      "fields": []
-    },
-    {
-      "name": "SAVE_REWARD_TRACK",
-      "direction": "client_to_server",
-      "header": 10101,
-      "java": {
-        "symbol": "SaveRewardTrackEvent",
-        "className": "SaveRewardTrackEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SaveRewardTrackEvent.java"
-      },
-      "typescript": {
-        "symbol": "SAVE_REWARD_TRACK",
-        "className": "SaveRewardTrackMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SaveRewardTrackMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "input"
-        }
-      ]
-    },
-    {
-      "name": "SAVE_REWARD_TRACK_PRIZE",
-      "direction": "client_to_server",
-      "header": 10103,
-      "java": {
-        "symbol": "SaveRewardTrackPrizeEvent",
-        "className": "SaveRewardTrackPrizeEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SaveRewardTrackPrizeEvent.java"
-      },
-      "typescript": {
-        "symbol": "SAVE_REWARD_TRACK_PRIZE",
-        "className": "SaveRewardTrackPrizeMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SaveRewardTrackPrizeMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": "input"
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": "input"
-        }
-      ]
-    },
-    {
-      "name": "DELETE_REWARD_TRACK_ENTITY",
-      "direction": "client_to_server",
-      "header": 10104,
-      "java": {
-        "symbol": "DeleteRewardTrackEntityEvent",
-        "className": "DeleteRewardTrackEntityEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/DeleteRewardTrackEntityEvent.java"
-      },
-      "typescript": {
-        "symbol": "DELETE_REWARD_TRACK_ENTITY",
-        "className": "DeleteRewardTrackEntityMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/DeleteRewardTrackEntityMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "entity"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "trackId"
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "id"
-        }
-      ]
-    },
-    {
-      "name": "SEARCH_REWARD_TRACK_FURNI",
-      "direction": "client_to_server",
-      "header": 10106,
-      "java": {
-        "symbol": "SearchRewardTrackFurniEvent",
-        "className": "SearchRewardTrackFurniEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SearchRewardTrackFurniEvent.java"
-      },
-      "typescript": {
-        "symbol": "SEARCH_REWARD_TRACK_FURNI",
-        "className": "SearchRewardTrackFurniMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SearchRewardTrackFurniMessageComposer.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": "query"
         }
       ]
     },
@@ -11335,7 +9933,7 @@
     {
       "name": "LOVELOCK_FURNI_FINISHED",
       "direction": "server_to_client",
-      "header": 65420,
+      "header": 865,
       "java": {
         "symbol": "LoveLockFurniFinishedComposer",
         "className": "LoveLockFurniFinishedComposer",
@@ -11743,7 +10341,7 @@
     {
       "name": "HOTEL_WILL_CLOSE_MINUTES",
       "direction": "server_to_client",
-      "header": 65516,
+      "header": 1581,
       "java": {
         "symbol": "HotelWillCloseInMinutesComposer",
         "className": "HotelWillCloseInMinutesComposer",
@@ -12231,28 +10829,6 @@
       ]
     },
     {
-      "name": "COMMUNITY_GOAL_VOTE_EVENT",
-      "direction": "server_to_client",
-      "header": 65513,
-      "java": {
-        "symbol": "HotelViewHideCommunityVoteButtonComposer",
-        "className": "HotelViewHideCommunityVoteButtonComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/hotelview/HotelViewHideCommunityVoteButtonComposer.java"
-      },
-      "typescript": {
-        "symbol": "COMMUNITY_GOAL_VOTE_EVENT",
-        "className": "CommunityVoteReceivedParser",
-        "path": "packages/communication/src/messages/parser/landingview/votes/CommunityVoteReceivedParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
-        }
-      ]
-    },
-    {
       "name": "GUIDE_SESSION_ENDED",
       "direction": "server_to_client",
       "header": 1074,
@@ -12309,55 +10885,6 @@
         "symbol": "UNIT_HAND_ITEM",
         "className": "RoomUnitHandItemParser",
         "path": "packages/communication/src/messages/parser/room/unit/RoomUnitHandItemParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "LEFTQUEUE",
-      "direction": "server_to_client",
-      "header": 65512,
-      "java": {
-        "symbol": "BaseJumpLeaveQueueComposer",
-        "className": "BaseJumpLeaveQueueComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/gamecenter/basejump/BaseJumpLeaveQueueComposer.java"
-      },
-      "typescript": {
-        "symbol": "LEFTQUEUE",
-        "className": "LeftQueueMessageParser",
-        "path": "packages/communication/src/messages/parser/game/lobby/LeftQueueMessageParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "USER_FURNITURE_POSTIT_PLACED",
-      "direction": "server_to_client",
-      "header": 65510,
-      "java": {
-        "symbol": "UnknownFurniModelComposer",
-        "className": "UnknownFurniModelComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/unknown/UnknownFurniModelComposer.java"
-      },
-      "typescript": {
-        "symbol": "USER_FURNITURE_POSTIT_PLACED",
-        "className": "FurniturePostItPlacedParser",
-        "path": "packages/communication/src/messages/parser/inventory/furniture/FurniturePostItPlacedParser.ts"
       },
       "fields": [
         {
@@ -13045,33 +11572,6 @@
       ]
     },
     {
-      "name": "UNLOADGAME",
-      "direction": "server_to_client",
-      "header": 65507,
-      "java": {
-        "symbol": "BaseJumpUnloadGameComposer",
-        "className": "BaseJumpUnloadGameComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/gamecenter/basejump/BaseJumpUnloadGameComposer.java"
-      },
-      "typescript": {
-        "symbol": "UNLOADGAME",
-        "className": "UnloadGameMessageParser",
-        "path": "packages/communication/src/messages/parser/game/lobby/UnloadGameMessageParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        }
-      ]
-    },
-    {
       "name": "UNIT_TYPING",
       "direction": "server_to_client",
       "header": 604,
@@ -13158,13 +11658,40 @@
       ]
     },
     {
+      "name": "INCOME_REWARD_CLAIM_RESPONSE",
+      "direction": "server_to_client",
+      "header": 33,
+      "csharp": {
+        "symbol": "IncomeRewardClaimResponseComposer",
+        "className": "IncomeRewardClaimResponseComposer",
+        "path": "Communication/Packets/Outgoing/Earnings/IncomeRewardClaimResponseComposer.cs"
+      },
+      "typescript": {
+        "symbol": "INCOME_REWARD_CLAIM_RESPONSE",
+        "className": "IncomeRewardClaimResponseParser",
+        "path": "packages/communication/src/messages/parser/earnings/IncomeRewardClaimResponseParser.ts"
+      },
+      "fields": [
+        {
+          "kind": "scalar",
+          "type": "byte",
+          "name": "rewardCategory"
+        },
+        {
+          "kind": "scalar",
+          "type": "boolean",
+          "name": "result"
+        }
+      ]
+    },
+    {
       "name": "INCOME_REWARD_NOTIFICATION",
       "direction": "server_to_client",
       "header": 2534,
-      "java": {
+      "csharp": {
         "symbol": "IncomeRewardNotificationComposer",
         "className": "IncomeRewardNotificationComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/earnings/IncomeRewardNotificationComposer.java"
+        "path": "Communication/Packets/Outgoing/Earnings/IncomeRewardNotificationComposer.cs"
       },
       "typescript": {
         "symbol": "INCOME_REWARD_NOTIFICATION",
@@ -13175,7 +11702,7 @@
         {
           "kind": "scalar",
           "type": "byte",
-          "name": ""
+          "name": "rewardCategory"
         }
       ]
     },
@@ -13364,28 +11891,6 @@
           "type": "int",
           "name": ""
         },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "WIRED_OPEN",
-      "direction": "server_to_client",
-      "header": 65506,
-      "java": {
-        "symbol": "WiredOpenComposer",
-        "className": "WiredOpenComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/wired/WiredOpenComposer.java"
-      },
-      "typescript": {
-        "symbol": "WIRED_OPEN",
-        "className": "WiredOpenParser",
-        "path": "packages/communication/src/messages/parser/roomevents/WiredOpenParser.ts"
-      },
-      "fields": [
         {
           "kind": "scalar",
           "type": "int",
@@ -13798,22 +12303,6 @@
       ]
     },
     {
-      "name": "NAVIGATOR_OPEN_ROOM_CREATOR",
-      "direction": "server_to_client",
-      "header": 65502,
-      "java": {
-        "symbol": "OpenRoomCreationWindowComposer",
-        "className": "OpenRoomCreationWindowComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/navigator/OpenRoomCreationWindowComposer.java"
-      },
-      "typescript": {
-        "symbol": "NAVIGATOR_OPEN_ROOM_CREATOR",
-        "className": "NavigatorOpenRoomCreatorParser",
-        "path": "packages/communication/src/messages/parser/navigator/NavigatorOpenRoomCreatorParser.ts"
-      },
-      "fields": []
-    },
-    {
       "name": "CRAFTING_RECIPES_AVAILABLE",
       "direction": "server_to_client",
       "header": 2135,
@@ -13902,28 +12391,6 @@
           "type": "int",
           "name": ""
         },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "SPECIAL_ROOM_EVENT",
-      "direction": "server_to_client",
-      "header": 65501,
-      "java": {
-        "symbol": "SpecialRoomEventComposer",
-        "className": "SpecialRoomEventComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/rooms/SpecialRoomEventComposer.java"
-      },
-      "typescript": {
-        "symbol": "SPECIAL_ROOM_EVENT",
-        "className": "SpecialRoomEventParser",
-        "path": "packages/communication/src/messages/parser/room/engine/SpecialRoomEventParser.ts"
-      },
-      "fields": [
         {
           "kind": "scalar",
           "type": "int",
@@ -14204,28 +12671,6 @@
           "type": "int",
           "name": ""
         },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "WELCOME_GIFT_CHANGE_EMAIL_RESULT",
-      "direction": "server_to_client",
-      "header": 65498,
-      "java": {
-        "symbol": "WelcomeGiftErrorComposer",
-        "className": "WelcomeGiftErrorComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/unknown/WelcomeGiftErrorComposer.java"
-      },
-      "typescript": {
-        "symbol": "WELCOME_GIFT_CHANGE_EMAIL_RESULT",
-        "className": "WelcomeGiftChangeEmailResultParser",
-        "path": "packages/communication/src/messages/parser/user/WelcomeGiftChangeEmailResultParser.ts"
-      },
-      "fields": [
         {
           "kind": "scalar",
           "type": "int",
@@ -14853,38 +13298,6 @@
       ]
     },
     {
-      "name": "LOAD_GAME_URL",
-      "direction": "server_to_client",
-      "header": 65493,
-      "java": {
-        "symbol": "BaseJumpLoadGameURLComposer",
-        "className": "BaseJumpLoadGameURLComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/gamecenter/basejump/BaseJumpLoadGameURLComposer.java"
-      },
-      "typescript": {
-        "symbol": "LOAD_GAME_URL",
-        "className": "LoadGameUrlParser",
-        "path": "packages/communication/src/messages/parser/game/lobby/LoadGameUrlParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        }
-      ]
-    },
-    {
       "name": "UNIT_REMOVE",
       "direction": "server_to_client",
       "header": 1977,
@@ -14971,48 +13384,6 @@
       ]
     },
     {
-      "name": "WELCOME_GIFT_STATUS",
-      "direction": "server_to_client",
-      "header": 65489,
-      "java": {
-        "symbol": "WelcomeGiftComposer",
-        "className": "WelcomeGiftComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/unknown/WelcomeGiftComposer.java"
-      },
-      "typescript": {
-        "symbol": "WELCOME_GIFT_STATUS",
-        "className": "WelcomeGiftStatusParser",
-        "path": "packages/communication/src/messages/parser/room/furniture/WelcomeGiftStatusParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
-        }
-      ]
-    },
-    {
       "name": "TRADE_CONFIRMATION",
       "direction": "server_to_client",
       "header": 2686,
@@ -15063,7 +13434,7 @@
     {
       "name": "HOTEL_CLOSES_AND_OPENS_AT",
       "direction": "server_to_client",
-      "header": 65488,
+      "header": 1717,
       "java": {
         "symbol": "HotelClosesAndWillOpenAtComposer",
         "className": "HotelClosesAndWillOpenAtComposer",
@@ -16575,7 +14946,7 @@
     {
       "name": "HOTEL_CLOSED_AND_OPENS",
       "direction": "server_to_client",
-      "header": 65474,
+      "header": 1906,
       "java": {
         "symbol": "HotelClosedAndOpensComposer",
         "className": "HotelClosedAndOpensComposer",
@@ -16779,33 +15150,6 @@
       ]
     },
     {
-      "name": "GAMESTATUSMESSAGE",
-      "direction": "server_to_client",
-      "header": 65473,
-      "java": {
-        "symbol": "GameCenterGameComposer",
-        "className": "GameCenterGameComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/gamecenter/GameCenterGameComposer.java"
-      },
-      "typescript": {
-        "symbol": "GAMESTATUSMESSAGE",
-        "className": "GameStatusMessageParser",
-        "path": "packages/communication/src/messages/parser/game/lobby/GameStatusMessageParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
       "name": "COMPETITION_USER_PART_OF",
       "direction": "server_to_client",
       "header": 3495,
@@ -16959,28 +15303,6 @@
         "symbol": "GUILD_EDIT_FAILED",
         "className": "GuildEditFailedMessageParser",
         "path": "packages/communication/src/messages/parser/user/GuildEditFailedMessageParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "CONSOLE_READ_RECEIPT",
-      "direction": "server_to_client",
-      "header": 4086,
-      "java": {
-        "symbol": "ConsoleReadReceiptComposer",
-        "className": "ConsoleReadReceiptComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/ConsoleReadReceiptComposer.java"
-      },
-      "typescript": {
-        "symbol": "CONSOLE_READ_RECEIPT",
-        "className": "ConsoleReadReceiptParser",
-        "path": "packages/communication/src/messages/parser/friendlist/ConsoleReadReceiptParser.ts"
       },
       "fields": [
         {
@@ -17260,80 +15582,6 @@
       ]
     },
     {
-      "name": "CHEST_NOTIFICATION",
-      "direction": "server_to_client",
-      "header": 9336,
-      "java": {
-        "symbol": "ChestNotificationComposer",
-        "className": "ChestNotificationComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/rooms/items/ChestNotificationComposer.java"
-      },
-      "typescript": {
-        "symbol": "CHEST_NOTIFICATION",
-        "className": "ChestNotificationMessageParser",
-        "path": "packages/communication/src/messages/parser/room/furniture/ChestNotificationMessageParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "BUILD_HEIGHT_AVAILABLE",
-      "direction": "server_to_client",
-      "header": 9350,
-      "java": {
-        "symbol": "BuildHeightAvailableComposer",
-        "className": "BuildHeightAvailableComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/rooms/BuildHeightAvailableComposer.java"
-      },
-      "typescript": {
-        "symbol": "BUILD_HEIGHT_AVAILABLE",
-        "className": "BuildHeightAvailableParser",
-        "path": "packages/communication/src/messages/parser/room/furniture/BuildHeightAvailableParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
       "name": "ROOM_USE_HABBICON",
       "direction": "server_to_client",
       "header": 1898,
@@ -17353,28 +15601,6 @@
           "type": "int",
           "name": ""
         },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "TRAX_EDITOR_ERROR",
-      "direction": "server_to_client",
-      "header": 9431,
-      "java": {
-        "symbol": "TraxEditorErrorComposer",
-        "className": "TraxEditorErrorComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/traxeditor/TraxEditorErrorComposer.java"
-      },
-      "typescript": {
-        "symbol": "TRAX_EDITOR_ERROR",
-        "className": "TraxEditorErrorParser",
-        "path": "packages/communication/src/messages/parser/traxeditor/TraxEditorErrorParser.ts"
-      },
-      "fields": [
         {
           "kind": "scalar",
           "type": "int",
@@ -17644,80 +15870,6 @@
         {
           "kind": "scalar",
           "type": "boolean",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "CATALOG_RUNTIME_CONFIGURATION",
-      "direction": "server_to_client",
-      "header": 10082,
-      "java": {
-        "symbol": "CatalogRuntimeConfigurationComposer",
-        "className": "CatalogRuntimeConfigurationComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/catalog/CatalogRuntimeConfigurationComposer.java"
-      },
-      "typescript": {
-        "symbol": "CATALOG_RUNTIME_CONFIGURATION",
-        "className": "CatalogRuntimeConfigurationMessageParser",
-        "path": "packages/communication/src/messages/parser/catalog/configuration/CatalogRuntimeConfigurationMessageParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "int",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "name": "REWARD_TRACK_ADMIN_RESULT",
-      "direction": "server_to_client",
-      "header": 10105,
-      "java": {
-        "symbol": "RewardTrackAdminResultComposer",
-        "className": "RewardTrackAdminResultComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/quests/RewardTrackAdminResultComposer.java"
-      },
-      "typescript": {
-        "symbol": "REWARD_TRACK_ADMIN_RESULT",
-        "className": "RewardTrackAdminResultMessageParser",
-        "path": "packages/communication/src/messages/parser/quest/RewardTrackAdminResultMessageParser.ts"
-      },
-      "fields": [
-        {
-          "kind": "scalar",
-          "type": "boolean",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
-          "name": ""
-        },
-        {
-          "kind": "scalar",
-          "type": "string",
           "name": ""
         }
       ]
@@ -18223,30 +16375,6 @@
     {
       "direction": "client_to_server",
       "side": "typescript",
-      "header": 65397,
-      "symbol": "WELCOME_GIFT_CHANGE_EMAIL",
-      "path": "packages/communication/src/messages/outgoing/user/WelcomeGiftChangeEmailComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 65381,
-      "symbol": "REDEEM_COMMUNITY_GOAL_PRIZE",
-      "path": "packages/communication/src/messages/outgoing/quest/RedeemCommunityGoalPrizeMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 65421,
-      "symbol": "GETUSERGAMEACHIEVEMENTSMESSAGE",
-      "path": "packages/communication/src/messages/outgoing/game/lobby/GetUserGameAchievementsMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
       "header": 2813,
       "symbol": "PET_SELECTED",
       "path": "packages/communication/src/messages/outgoing/room/pets/PetSelectedMessageComposer.ts",
@@ -18263,14 +16391,6 @@
     {
       "direction": "client_to_server",
       "side": "typescript",
-      "header": 65400,
-      "symbol": "GET_HABBO_BASIC_MEMBERSHIP_EXTEND_OFFER",
-      "path": "packages/communication/src/messages/outgoing/catalog/GetHabboBasicMembershipExtendOfferComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
       "header": 65442,
       "symbol": "GO_TO_FLAT",
       "path": "packages/communication/src/messages/outgoing/room/session/GoToFlatMessageComposer.ts",
@@ -18279,25 +16399,9 @@
     {
       "direction": "client_to_server",
       "side": "typescript",
-      "header": 65389,
-      "symbol": "GET_CATALOG_PAGE_EXPIRATION",
-      "path": "packages/communication/src/messages/outgoing/catalog/GetCatalogPageExpirationComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
       "header": 2206,
       "symbol": "TRY_PHONE_NUMBER",
       "path": "packages/communication/src/messages/outgoing/gifts/TryPhoneNumberMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 65384,
-      "symbol": "GET_DIRECT_CLUB_BUY_AVAILABLE",
-      "path": "packages/communication/src/messages/outgoing/catalog/GetDirectClubBuyAvailableComposer.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -18375,25 +16479,9 @@
     {
       "direction": "client_to_server",
       "side": "typescript",
-      "header": 65466,
-      "symbol": "GET_FAQ_TEXT",
-      "path": "packages/communication/src/messages/outgoing/help/GetFaqTextMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
       "header": 3113,
       "symbol": "MARKETPLACE_BUY_TOKENS",
       "path": "packages/communication/src/messages/outgoing/marketplace/BuyMarketplaceTokensMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 65463,
-      "symbol": "SEARCH_FAQS",
-      "path": "packages/communication/src/messages/outgoing/help/SearchFaqsMessageComposer.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -18439,14 +16527,6 @@
     {
       "direction": "client_to_server",
       "side": "typescript",
-      "header": 65458,
-      "symbol": "LEAVEQUEUEMESSAGE",
-      "path": "packages/communication/src/messages/outgoing/game/lobby/LeaveQueueMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
       "header": 65475,
       "symbol": "GETGAMEACHIEVEMENTSMESSAGE",
       "path": "packages/communication/src/messages/outgoing/game/lobby/GetGameAchievementsMessageComposer.ts",
@@ -18466,22 +16546,6 @@
       "header": 3294,
       "symbol": "GAME2LOADSTAGEREADYMESSAGE",
       "path": "packages/communication/src/messages/outgoing/game/arena/Game2LoadStageReadyMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 65456,
-      "symbol": "GET_GIFT",
-      "path": "packages/communication/src/messages/outgoing/gifts/GetGiftMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 65454,
-      "symbol": "UPDATE_ROOM_THUMBNAIL",
-      "path": "packages/communication/src/messages/outgoing/navigator/UpdateRoomThumbnailMessageComposer.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -18511,25 +16575,9 @@
     {
       "direction": "client_to_server",
       "side": "typescript",
-      "header": 65450,
-      "symbol": "WELCOME_OPEN_GIFT",
-      "path": "packages/communication/src/messages/outgoing/room/furniture/OpenWelcomeGiftComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
       "header": 798,
       "symbol": "ROOM_AD_EVENT_TAB_VIEWED",
       "path": "packages/communication/src/messages/outgoing/navigator/RoomAdEventTabViewedComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 65448,
-      "symbol": "GET_COMMUNITY_GOAL_EARNED_PRIZES",
-      "path": "packages/communication/src/messages/outgoing/quest/GetCommunityGoalEarnedPrizesMessageComposer.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -18623,14 +16671,6 @@
     {
       "direction": "client_to_server",
       "side": "typescript",
-      "header": 65431,
-      "symbol": "GET_FAQ_CATEGORY",
-      "path": "packages/communication/src/messages/outgoing/help/GetFaqCategoryMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
       "header": 1648,
       "symbol": "SHOP_TARGETED_OFFER_VIEWED",
       "path": "packages/communication/src/messages/outgoing/catalog/ShopTargetedOfferViewedComposer.ts",
@@ -18642,14 +16682,6 @@
       "header": 2487,
       "symbol": "GET_SOUND_MACHINE_PLAYLIST",
       "path": "packages/communication/src/messages/outgoing/sound/GetSoundMachinePlayListMessageComposer.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "client_to_server",
-      "side": "typescript",
-      "header": 65423,
-      "symbol": "ACCEPTGAMEINVITE",
-      "path": "packages/communication/src/messages/outgoing/game/lobby/AcceptGameInviteMessageComposer.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -18719,38 +16751,6 @@
     {
       "direction": "server_to_client",
       "side": "typescript",
-      "header": 65503,
-      "symbol": "DIRECT_SMS_CLUB_BUY",
-      "path": "packages/communication/src/messages/parser/catalog/DirectSMSClubBuyAvailableMessageParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65466,
-      "symbol": "CAMERA_SNAPSHOT",
-      "path": "packages/communication/src/messages/parser/camera/CameraSnapshotMessageParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65422,
-      "symbol": "AVAILABILITY_TIME",
-      "path": "packages/communication/src/messages/parser/availability/AvailabilityTimeMessageParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65421,
-      "symbol": "IS_OFFER_GIFTABLE",
-      "path": "packages/communication/src/messages/parser/catalog/IsOfferGiftableMessageParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
       "header": 3166,
       "symbol": "GAME_CENTER_IN_ARENA_QUEUE",
       "path": "packages/communication/src/messages/parser/game/directory/Game2InArenaQueueMessageParser.ts",
@@ -18759,33 +16759,9 @@
     {
       "direction": "server_to_client",
       "side": "typescript",
-      "header": 65415,
-      "symbol": "GAMEINVITE",
-      "path": "packages/communication/src/messages/parser/game/lobby/GameInviteMessageParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
       "header": 1406,
       "symbol": "GROUP_MEMBERSHIP_REQUESTED",
       "path": "packages/communication/src/messages/parser/user/GroupMembershipRequestedMessageParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65509,
-      "symbol": "HOTEL_MERGE_NAME_CHANGE",
-      "path": "packages/communication/src/messages/parser/help/HotelMergeNameChangeParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65508,
-      "symbol": "GAMEACHIEVEMENTS",
-      "path": "packages/communication/src/messages/parser/game/lobby/GameAchievementsMessageParser.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -18802,14 +16778,6 @@
       "header": 1997,
       "symbol": "GAME2_TOTAL_GROUP_LEADERBOARD",
       "path": "packages/communication/src/messages/parser/game/score/Game2GroupLeaderboardParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65504,
-      "symbol": "THUMBNAIL_UPDATE_RESULT",
-      "path": "packages/communication/src/messages/parser/navigator/RoomThumbnailUpdateResultMessageParser.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -18855,30 +16823,6 @@
     {
       "direction": "server_to_client",
       "side": "typescript",
-      "header": 65492,
-      "symbol": "WEEKLY_GAME_REWARD",
-      "path": "packages/communication/src/messages/parser/game/score/WeeklyGameRewardParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65490,
-      "symbol": "CATALOG_PAGE_EXPIRATION",
-      "path": "packages/communication/src/messages/parser/catalog/CatalogPageExpirationParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65485,
-      "symbol": "TRADE_NO_SUCH_ITEM",
-      "path": "packages/communication/src/messages/parser/inventory/trading/TradingNoSuchItemParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
       "header": 1567,
       "symbol": "ROOM_SETTINGS_ERROR",
       "path": "packages/communication/src/messages/parser/roomsettings/RoomSettingsErrorParser.ts",
@@ -18890,22 +16834,6 @@
       "header": 1329,
       "symbol": "GAME2_WEEKLY_GROUP_LEADERBOARD",
       "path": "packages/communication/src/messages/parser/game/score/Game2WeeklyGroupLeaderboardParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65483,
-      "symbol": "JOININGQUEUEFAILED",
-      "path": "packages/communication/src/messages/parser/game/lobby/JoiningQueueFailedMessageParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65481,
-      "symbol": "WEEKLY_GAME_REWARD_WINNERS",
-      "path": "packages/communication/src/messages/parser/game/score/WeeklyGameRewardWinnersParser.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -18927,33 +16855,9 @@
     {
       "direction": "server_to_client",
       "side": "typescript",
-      "header": 65480,
-      "symbol": "COMMUNITY_GOAL_EARNED_PRIZES",
-      "path": "packages/communication/src/messages/parser/quest/CommunityGoalEarnedPrizesMessageParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
       "header": 1764,
       "symbol": "WEEKLY_COMPETITIVE_LEADERBOARD",
       "path": "packages/communication/src/messages/parser/game/score/Game2WeeklyLeaderboardParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65478,
-      "symbol": "WEEKLY_COMPETITIVE_FRIENDS_LEADERBOARD",
-      "path": "packages/communication/src/messages/parser/game/score/Game2WeeklyLeaderboardParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 65475,
-      "symbol": "BOT_RECEIVED",
-      "path": "packages/communication/src/messages/parser/bots/BotReceivedMessageParser.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -18970,22 +16874,6 @@
       "header": 5120,
       "symbol": "FURNITURE_METADATA",
       "path": "packages/communication/src/messages/parser/room/furniture/FurnitureMetadataParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 5108,
-      "symbol": "WIRED_FURNI_RUNTIME_STATE",
-      "path": "packages/communication/src/messages/parser/roomevents/WiredFurniRuntimeStateParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 5109,
-      "symbol": "WIRED_FURNI_OPACITY",
-      "path": "packages/communication/src/messages/parser/roomevents/WiredFurniOpacityParser.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -19010,14 +16898,6 @@
       "header": 5201,
       "symbol": "POLL_ROOM_RESULT",
       "path": "packages/communication/src/messages/parser/poll/RoomPollResultParser.ts",
-      "reason": "Header is registered only by the Volt Renderer packet registry"
-    },
-    {
-      "direction": "server_to_client",
-      "side": "typescript",
-      "header": 5210,
-      "symbol": "FIREWORK_CHARGE_DATA",
-      "path": "packages/communication/src/messages/parser/catalog/FireworkChargeDataParser.ts",
       "reason": "Header is registered only by the Volt Renderer packet registry"
     },
     {
@@ -20132,6 +18012,38 @@
     {
       "direction": "server_to_client",
       "side": "typescript",
+      "header": 848,
+      "symbol": "CINEMATIC_WIRED",
+      "path": "packages/communication/src/messages/parser/roomevents/CinematicWiredParser.ts",
+      "reason": "AIR 44 cinematic Wired message; the PlusEMU companion has no verified field contract yet."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 2303,
+      "symbol": "WIRED_PLAY_TRAX_SOUND",
+      "path": "packages/communication/src/messages/parser/roomevents/WiredPlayTraxSoundParser.ts",
+      "reason": "AIR 44 cinematic Wired message; the PlusEMU companion has no verified field contract yet."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 1992,
+      "symbol": "COMPLETE_CINEMATIC_SPEECH",
+      "path": "packages/communication/src/messages/outgoing/roomevents/CompleteCinematicSpeechComposer.ts",
+      "reason": "AIR 44 cinematic Wired message; the PlusEMU companion has no verified field contract yet."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 628,
+      "symbol": "CINEMATIC_CAMERA_SKIP",
+      "path": "packages/communication/src/messages/outgoing/roomevents/CinematicCameraSkipComposer.ts",
+      "reason": "AIR 44 cinematic Wired message; the PlusEMU companion has no verified field contract yet."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
       "header": 3388,
       "symbol": "GROUP_LIST_RESULT",
       "path": "packages/communication/src/messages/parser/group/GroupListResultParser.ts",
@@ -20240,6 +18152,30 @@
       "symbol": "INVITE_ROOM_USER_TO_GROUP",
       "path": "packages/communication/src/messages/outgoing/group/InviteRoomUserToGroupComposer.ts",
       "reason": "AIR 44 group invitation message read from class_3877; PlusEMU provides the companion implementation."
+    },
+    {
+      "direction": "server_to_client",
+      "side": "typescript",
+      "header": 285,
+      "symbol": "MESSENGER_HISTORY",
+      "path": "packages/communication/src/messages/parser/friendlist/ConsoleMessageHistoryParser.ts",
+      "reason": "AIR 44 ConsoleMessageHistory. PlusEMU ConsoleMessageHistoryComposer writes the chat id, then per message the sender id, name and figure, the content, the seconds since sent and the message id. This message has no Java counterpart."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 3668,
+      "symbol": "MESSENGER_HABBICON",
+      "path": "packages/communication/src/messages/outgoing/friendlist/SendHabbiconComposer.ts",
+      "reason": "AIR 44 SendHabbicon. PlusEMU SendHabbiconEvent reads the friend id, the Habbicon id and the confirmation id as ints. This message has no Java counterpart."
+    },
+    {
+      "direction": "client_to_server",
+      "side": "typescript",
+      "header": 1163,
+      "symbol": "MESSENGER_HISTORY",
+      "path": "packages/communication/src/messages/outgoing/friendlist/GetMessengerHistoryComposer.ts",
+      "reason": "AIR 44 GetMessengerHistory. PlusEMU GetMessengerHistoryEvent reads the chat id as an int and the oldest known message id as a string. This message has no Java counterpart."
     }
   ],
   "exemptions": [
@@ -21110,7 +19046,7 @@
     {
       "name": "UNSEEN_RESET_ITEMS",
       "direction": "client_to_server",
-      "header": 65459,
+      "header": 1721,
       "java": {
         "symbol": "UnseenResetItemsEvent",
         "className": "UnseenResetItemsEvent",
@@ -21748,22 +19684,6 @@
       "reason": "Pre-existing wire mismatch requires runtime protocol decision: Java [int] versus TypeScript []"
     },
     {
-      "name": "FURNITURE_PICKUP_ALL",
-      "direction": "client_to_server",
-      "header": 10017,
-      "java": {
-        "symbol": "RoomPickupChooserEvent",
-        "className": "RoomPickupChooserEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/rooms/items/RoomPickupChooserEvent.java"
-      },
-      "typescript": {
-        "symbol": "FURNITURE_PICKUP_ALL",
-        "className": "FurniturePickupAllComposer",
-        "path": "packages/communication/src/messages/outgoing/room/furniture/FurniturePickupAllComposer.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForStmt inside handle; TypeScript analyzer: Outgoing value objectId.length has no statically resolvable wire type"
-    },
-    {
       "name": "WIRED_MONITOR_REQUEST",
       "direction": "client_to_server",
       "header": 10021,
@@ -21778,38 +19698,6 @@
         "path": "packages/communication/src/messages/outgoing/roomevents/WiredMonitorRequestComposer.ts"
       },
       "reason": "Java analyzer: Data-dependent packet operations in IfStmt inside handle"
-    },
-    {
-      "name": "SAVE_REWARD_TRACK_TASK",
-      "direction": "client_to_server",
-      "header": 10102,
-      "java": {
-        "symbol": "SaveRewardTrackTaskEvent",
-        "className": "SaveRewardTrackTaskEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SaveRewardTrackTaskEvent.java"
-      },
-      "typescript": {
-        "symbol": "SAVE_REWARD_TRACK_TASK",
-        "className": "SaveRewardTrackTaskMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SaveRewardTrackTaskMessageComposer.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForStmt inside handle; TypeScript analyzer: Outgoing message array _data is mutated with push"
-    },
-    {
-      "name": "SAVE_REWARD_TRACK_TEXTS",
-      "direction": "client_to_server",
-      "header": 10108,
-      "java": {
-        "symbol": "SaveRewardTrackTextsEvent",
-        "className": "SaveRewardTrackTextsEvent",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/incoming/quests/admin/SaveRewardTrackTextsEvent.java"
-      },
-      "typescript": {
-        "symbol": "SAVE_REWARD_TRACK_TEXTS",
-        "className": "SaveRewardTrackTextsMessageComposer",
-        "path": "packages/communication/src/messages/outgoing/quest/SaveRewardTrackTextsMessageComposer.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForStmt inside handle; TypeScript analyzer: Outgoing message array _data is mutated with push"
     },
     {
       "name": "JUKEBOX_SONG_DISKS",
@@ -24340,22 +22228,6 @@
       "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in WhileStatement inside parse"
     },
     {
-      "name": "MY_REPORTS_STATUS",
-      "direction": "server_to_client",
-      "header": 65484,
-      "java": {
-        "symbol": "MyReportsStatusComposer",
-        "className": "MyReportsStatusComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/modtool/MyReportsStatusComposer.java"
-      },
-      "typescript": {
-        "symbol": "MY_REPORTS_STATUS",
-        "className": "MyReportsStatusMessageParser",
-        "path": "packages/communication/src/messages/parser/help/MyReportsStatusMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Packet fields delegated to external constructor MyReportStatusData inside parse"
-    },
-    {
       "name": "POLL_CONTENTS",
       "direction": "server_to_client",
       "header": 358,
@@ -25030,7 +22902,7 @@
     {
       "name": "NAVIGATOR_SEARCHES",
       "direction": "server_to_client",
-      "header": 65471,
+      "header": 1230,
       "java": {
         "symbol": "NewNavigatorSavedSearchesComposer",
         "className": "NewNavigatorSavedSearchesComposer",
@@ -25092,134 +22964,6 @@
       "reason": "TypeScript analyzer: Data-dependent packet operations in IfStatement inside parse"
     },
     {
-      "name": "AVAILABLE_COMMANDS",
-      "direction": "server_to_client",
-      "header": 4050,
-      "java": {
-        "symbol": "AvailableCommandsComposer",
-        "className": "AvailableCommandsComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/commands/AvailableCommandsComposer.java"
-      },
-      "typescript": {
-        "symbol": "AVAILABLE_COMMANDS",
-        "className": "AvailableCommandsParser",
-        "path": "packages/communication/src/messages/parser/commands/AvailableCommandsParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_CONVERSATIONS",
-      "direction": "server_to_client",
-      "header": 4900,
-      "java": {
-        "symbol": "MessengerConversationsComposer",
-        "className": "MessengerConversationsComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerConversationsComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_CONVERSATIONS",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_HISTORY",
-      "direction": "server_to_client",
-      "header": 4901,
-      "java": {
-        "symbol": "MessengerHistoryComposer",
-        "className": "MessengerHistoryComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerHistoryComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_HISTORY",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_MESSAGE_ACK",
-      "direction": "server_to_client",
-      "header": 4902,
-      "java": {
-        "symbol": "MessengerMessageAckComposer",
-        "className": "MessengerMessageAckComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerMessageAckComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_MESSAGE_ACK",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_MESSAGE_FAILED",
-      "direction": "server_to_client",
-      "header": 4903,
-      "java": {
-        "symbol": "MessengerMessageFailedComposer",
-        "className": "MessengerMessageFailedComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerMessageFailedComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_MESSAGE_FAILED",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_MESSAGE",
-      "direction": "server_to_client",
-      "header": 4904,
-      "java": {
-        "symbol": "MessengerMessageComposer",
-        "className": "MessengerMessageComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerMessageComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_MESSAGE",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "Java analyzer: Packet fields delegated to external serializer appendMessage inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "MESSENGER_READ_CURSOR",
-      "direction": "server_to_client",
-      "header": 4905,
-      "java": {
-        "symbol": "MessengerReadCursorComposer",
-        "className": "MessengerReadCursorComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/friends/MessengerReadCursorComposer.java"
-      },
-      "typescript": {
-        "symbol": "MESSENGER_READ_CURSOR",
-        "className": "MessengerConversationsParser",
-        "path": "packages/communication/src/messages/parser/friendlist/MessengerConversationsParser.ts"
-      },
-      "reason": "TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "NOTIFICATION_SIMPLE_ALERT",
-      "direction": "server_to_client",
-      "header": 5100,
-      "java": {
-        "symbol": "SimpleAlertComposer",
-        "className": "SimpleAlertComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/generic/alerts/SimpleAlertComposer.java"
-      },
-      "typescript": {
-        "symbol": "NOTIFICATION_SIMPLE_ALERT",
-        "className": "SimpleAlertMessageParser",
-        "path": "packages/communication/src/messages/parser/notifications/SimpleAlertMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in IfStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in IfStatement inside parse"
-    },
-    {
       "name": "WIRED_MONITOR_DATA",
       "direction": "server_to_client",
       "header": 5101,
@@ -25268,22 +23012,6 @@
       "reason": "TypeScript analyzer: Packet fields delegated to external constructor AreaHideMessageData inside parse"
     },
     {
-      "name": "CHEST_LOG",
-      "direction": "server_to_client",
-      "header": 9319,
-      "java": {
-        "symbol": "ChestLogComposer",
-        "className": "ChestLogComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/rooms/items/ChestLogComposer.java"
-      },
-      "typescript": {
-        "symbol": "CHEST_LOG",
-        "className": "ChestLogMessageParser",
-        "path": "packages/communication/src/messages/parser/room/furniture/ChestLogMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
       "name": "CHEST_FURNI_CHUNK",
       "direction": "server_to_client",
       "header": 1868,
@@ -25314,22 +23042,6 @@
         "path": "packages/communication/src/messages/parser/room/furniture/ChestFurniUpdateMessageParser.ts"
       },
       "reason": "TypeScript analyzer: data-dependent loops and delegated ChestStorage rows; wire is int chestId, int n, int[n] removedIds, int m, ChestStorage[m] (AIR WIN63-202610121709 id 518, package_112/class_3289)"
-    },
-    {
-      "name": "WIRED_CHEST_TRANSACTION_DETAILS",
-      "direction": "server_to_client",
-      "header": 9330,
-      "java": {
-        "symbol": "WiredChestTransactionDetailsComposer",
-        "className": "WiredChestTransactionDetailsComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/rooms/items/WiredChestTransactionDetailsComposer.java"
-      },
-      "typescript": {
-        "symbol": "WIRED_CHEST_TRANSACTION_DETAILS",
-        "className": "WiredChestTransactionDetailsMessageParser",
-        "path": "packages/communication/src/messages/parser/room/furniture/WiredChestTransactionDetailsMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
     },
     {
       "name": "WIRED_TRADE_OPEN",
@@ -25396,52 +23108,20 @@
       "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
     },
     {
-      "name": "EARNINGS_CENTER",
+      "name": "INCOME_REWARD_STATUS",
       "direction": "server_to_client",
-      "header": 9407,
-      "java": {
-        "symbol": "EarningsCenterComposer",
-        "className": "EarningsCenterComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/earnings/EarningsCenterComposer.java"
+      "header": 3667,
+      "csharp": {
+        "symbol": "IncomeRewardStatusComposer",
+        "className": "IncomeRewardStatusComposer",
+        "path": "Communication/Packets/Outgoing/Earnings/IncomeRewardStatusComposer.cs"
       },
       "typescript": {
-        "symbol": "EARNINGS_CENTER",
-        "className": "EarningsCenterParser",
-        "path": "packages/communication/src/messages/parser/earnings/EarningsCenterParser.ts"
+        "symbol": "INCOME_REWARD_STATUS",
+        "className": "IncomeRewardStatusParser",
+        "path": "packages/communication/src/messages/parser/earnings/IncomeRewardStatusParser.ts"
       },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside serializeEntry"
-    },
-    {
-      "name": "EARNINGS_CLAIM_RESULT",
-      "direction": "server_to_client",
-      "header": 9408,
-      "java": {
-        "symbol": "EarningsClaimResultComposer",
-        "className": "EarningsClaimResultComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/earnings/EarningsClaimResultComposer.java"
-      },
-      "typescript": {
-        "symbol": "EARNINGS_CLAIM_RESULT",
-        "className": "EarningsClaimResultParser",
-        "path": "packages/communication/src/messages/parser/earnings/EarningsClaimResultParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "TRAX_EDITOR_SONGS",
-      "direction": "server_to_client",
-      "header": 9430,
-      "java": {
-        "symbol": "TraxEditorSongsComposer",
-        "className": "TraxEditorSongsComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/traxeditor/TraxEditorSongsComposer.java"
-      },
-      "typescript": {
-        "symbol": "TRAX_EDITOR_SONGS",
-        "className": "TraxEditorSongsParser",
-        "path": "packages/communication/src/messages/parser/traxeditor/TraxEditorSongsParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
+      "reason": "C# analyzer: Data-dependent packet operations in foreach inside Compose; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
     },
     {
       "name": "DAILY_TASK_UPDATED",
@@ -25538,70 +23218,6 @@
         "path": "packages/communication/src/messages/parser/notifications/TreasureHuntFirstWinnerMessageParser.ts"
       },
       "reason": "TypeScript analyzer: Packet fields delegated to external constructor TreasureHuntWinnerInfo inside parse"
-    },
-    {
-      "name": "CATALOG_PRODUCT_METADATA",
-      "direction": "server_to_client",
-      "header": 10081,
-      "java": {
-        "symbol": "CatalogProductMetadataComposer",
-        "className": "CatalogProductMetadataComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/catalog/CatalogProductMetadataComposer.java"
-      },
-      "typescript": {
-        "symbol": "CATALOG_PRODUCT_METADATA",
-        "className": "CatalogProductMetadataMessageParser",
-        "path": "packages/communication/src/messages/parser/catalog/metadata/CatalogProductMetadataMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "REWARD_TRACK_ADMIN_DATA",
-      "direction": "server_to_client",
-      "header": 10100,
-      "java": {
-        "symbol": "RewardTrackAdminDataComposer",
-        "className": "RewardTrackAdminDataComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/quests/RewardTrackAdminDataComposer.java"
-      },
-      "typescript": {
-        "symbol": "REWARD_TRACK_ADMIN_DATA",
-        "className": "RewardTrackAdminDataMessageParser",
-        "path": "packages/communication/src/messages/parser/quest/RewardTrackAdminDataMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "REWARD_TRACK_FURNI_SEARCH_RESULT",
-      "direction": "server_to_client",
-      "header": 10107,
-      "java": {
-        "symbol": "RewardTrackFurniSearchResultComposer",
-        "className": "RewardTrackFurniSearchResultComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/quests/RewardTrackFurniSearchResultComposer.java"
-      },
-      "typescript": {
-        "symbol": "REWARD_TRACK_FURNI_SEARCH_RESULT",
-        "className": "RewardTrackFurniSearchResultMessageParser",
-        "path": "packages/communication/src/messages/parser/quest/RewardTrackFurniSearchResultMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
-    },
-    {
-      "name": "REWARD_TRACK_TEXTS",
-      "direction": "server_to_client",
-      "header": 10109,
-      "java": {
-        "symbol": "RewardTrackTextsComposer",
-        "className": "RewardTrackTextsComposer",
-        "path": "Emulator/src/main/java/com/eu/habbo/messages/outgoing/quests/RewardTrackTextsComposer.java"
-      },
-      "typescript": {
-        "symbol": "REWARD_TRACK_TEXTS",
-        "className": "RewardTrackTextsMessageParser",
-        "path": "packages/communication/src/messages/parser/quest/RewardTrackTextsMessageParser.ts"
-      },
-      "reason": "Java analyzer: Data-dependent packet operations in ForEachStmt inside composeInternal; TypeScript analyzer: Data-dependent packet operations in ForStatement inside parse"
     },
     {
       "name": "WIRED_VARIABLE_FX_CONFIGS",
@@ -25929,7 +23545,7 @@
       {"direction":"server_to_client","header":23,"sourceClass":"class_3166","sourcePath":"decompiled/scripts/package_112/class_3166.as","sourceSha256":"658877348fcc2fdb9a9f2422ea5baa70aca48e02b28334ffb6f62aa764034444","mapLine":1494,"reportedName":"UpgradeChestResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredChestUpgradeComposer"],"typescript":["CHEST_UPGRADE_RESULT"]}},
       {"direction":"server_to_client","header":26,"sourceClass":"class_3030","sourcePath":"decompiled/scripts/package_194/class_3030.as","sourceSha256":"91ed1750f401e4c3401676d3b05b23e8510cd2bd3185276e3f7232dd7758fd86","mapLine":1554,"reportedName":"WiredTradeItemsUpdate","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredChestTradeItemsComposer"],"typescript":["WIRED_TRADE_ITEMS"]}},
       {"direction":"server_to_client","header":30,"sourceClass":"class_2605","sourcePath":"decompiled/scripts/package_102/class_2605.as","sourceSha256":"cba4d3bd6e1da2169299c869b5332bf276b8dee6909e835f752448c500d8f993","mapLine":1639,"reportedName":"FurniRentOrBuyoutOffer","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["RENTABLE_FURNI_RENT_OR_BUYOUT_OFFER"]}},
-      {"direction":"server_to_client","header":33,"sourceClass":"class_3710","sourcePath":"decompiled/scripts/package_221/class_3710.as","sourceSha256":"e700748ebec3f380d949f6682b5b02dc170f14379772f9fcd5a65820f6c25603","mapLine":1680,"reportedName":"IncomeRewardClaimResponse","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"server_to_client","header":33,"sourceClass":"class_3710","sourcePath":"decompiled/scripts/package_221/class_3710.as","sourceSha256":"e700748ebec3f380d949f6682b5b02dc170f14379772f9fcd5a65820f6c25603","mapLine":1680,"reportedName":"IncomeRewardClaimResponse","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardClaimResponseComposer"],"typescript":["INCOME_REWARD_CLAIM_RESPONSE"]}},
       {"direction":"server_to_client","header":49,"sourceClass":"UserGameAchievementsMessageEvent","sourcePath":"decompiled/scripts/package_204/UserGameAchievementsMessageEvent.as","sourceSha256":"2a42169b13f695e151c154e1baf0c4c8eda5f30c11e154ea651c4108bee135d3","mapLine":1811,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GameAchievementListComposer"],"typescript":["GAME_CENTER_ACHIEVEMENTS"]}},
       {"direction":"server_to_client","header":50,"sourceClass":"class_3906","sourcePath":"decompiled/scripts/package_42/class_3906.as","sourceSha256":"16445d7692206c2818fe5ad035d85d74f6fe2ef26054c0ae2f8f51f19e4d662e","mapLine":1814,"reportedName":"HabbiconInfo","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["HabbiconInfoComposer"],"typescript":["HABBICON_INFO"]}},
       {"direction":"server_to_client","header":53,"sourceClass":"class_2695","sourcePath":"decompiled/scripts/package_118/class_2695.as","sourceSha256":"41cc061137d16a0aef1da78ff03da48f75699f15fbf043bf1dee9b71e7ddc496","mapLine":1821,"reportedName":"BotForceOpenContextMenu","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["BOT_FORCE_OPEN_CONTEXT_MENU"]}},
@@ -25946,7 +23562,7 @@
       {"direction":"server_to_client","header":113,"sourceClass":"class_2098","sourcePath":"decompiled/scripts/package_1/class_2098.as","sourceSha256":"f9dbf407cc8ab07b7cd436ddf71e2e84b8ca7005c1ecb63fa0f733b8170b9919","mapLine":1287,"reportedName":"NoobnessLevel","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["NOOBNESS_LEVEL"]}},
       {"direction":"server_to_client","header":124,"sourceClass":"class_2269","sourcePath":"decompiled/scripts/package_20/class_2269.as","sourceSha256":"233bca34b1386d8378406015a1c3a348f6beb4d4c3ce2ca0e70571c408b3314d","mapLine":1307,"reportedName":"RoomInvite","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RoomInviteComposer"],"typescript":["MESSENGER_INVITE"]}},
       {"direction":"server_to_client","header":129,"sourceClass":"class_2212","sourcePath":"decompiled/scripts/package_56/class_2212.as","sourceSha256":"3c1a2d92f5c08cf76b2a095ba0bc3851bd30a2c18ca46a1fb6abf1a83e90b831","mapLine":1318,"reportedName":"UserPurchasableChatStyleChanged","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["UserPurchasableChatStyleChangedComposer"],"typescript":["CHAT_STYLE_NOTIFICATION"]}},
-      {"direction":"server_to_client","header":134,"sourceClass":"class_3840","sourcePath":"decompiled/scripts/package_32/class_3840.as","sourceSha256":"8e534c083f0e39da9c82b068bad4883d098c2b2e1ff5634600aab0b74ccc339c","mapLine":1325,"reportedName":"GuideOnDutyStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["HelperToolComposer"],"typescript":["GUIDE_ON_DUTY_STATUS"]}},
+      {"direction":"server_to_client","header":134,"sourceClass":"class_3840","sourcePath":"decompiled/scripts/package_32/class_3840.as","sourceSha256":"8e534c083f0e39da9c82b068bad4883d098c2b2e1ff5634600aab0b74ccc339c","mapLine":1325,"reportedName":"GuideOnDutyStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GUIDE_ON_DUTY_STATUS"]}},
       {"direction":"server_to_client","header":141,"sourceClass":"class_3392","sourcePath":"decompiled/scripts/package_32/class_3392.as","sourceSha256":"c03792d5381aa34413e1f4825d004ef71574c36400ba11ea8d3e446cd6844584","mapLine":1340,"reportedName":"ChatReviewSessionOfferedToGuide","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["CHAT_REVIEW_SESSION_OFFERED_TO_GUIDE"]}},
       {"direction":"server_to_client","header":149,"sourceClass":"class_3821","sourcePath":"decompiled/scripts/package_112/class_3821.as","sourceSha256":"56c1b8d4ae5b80952352fa462473df41c722eb4cc06a8cf0bd2ee6e760d8bccb","mapLine":1359,"reportedName":"CoinsChestContents","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredChestCoinsComposer"],"typescript":["CHEST_COINS"]}},
       {"direction":"server_to_client","header":155,"sourceClass":"class_2118","sourcePath":"decompiled/scripts/package_9/class_2118.as","sourceSha256":"10c7ac78704f4092441496a7729773b6297c879d8da7f81b6fe3ed2ba5854549","mapLine":1368,"reportedName":"HabboGroupDeactivated","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GroupDeactivatedComposer"],"typescript":["GROUP_DEACTIVATE"]}},
@@ -25989,7 +23605,7 @@
       {"direction":"server_to_client","header":358,"sourceClass":"class_3758","sourcePath":"decompiled/scripts/package_157/class_3758.as","sourceSha256":"d1d14bbf3b54f0ed70ccb7d1d563416fcfa36870b5678eca3e0ac3c12083ab41","mapLine":1739,"reportedName":"PollContents","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["PollContentsComposer"],"typescript":["POLL_CONTENTS"]}},
       {"direction":"server_to_client","header":362,"sourceClass":"class_1916","sourcePath":"decompiled/scripts/package_5/class_1916.as","sourceSha256":"fe59b2256a43c70f3d96ccedd7a12c9dfe3cad6d7b26dff5da86f5c8e2243b17","mapLine":1744,"reportedName":"LtdRaffleEntered","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["CATALOG_LTD_RAFFLE_ENTERED"]}},
       {"direction":"server_to_client","header":372,"sourceClass":"class_2871","sourcePath":"decompiled/scripts/package_52/class_2871.as","sourceSha256":"0e284beaf4aa914985b07b78256943ac6f71dbbc8e84f4b2fe6c0b6ce71bb1da","mapLine":1761,"reportedName":"RoomEventCancel","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["ROOM_EVENT_CANCEL"]}},
-      {"direction":"server_to_client","header":374,"sourceClass":"class_2778","sourcePath":"decompiled/scripts/package_2/class_2778.as","sourceSha256":"4be7766ea00dddd2b11a388d300f2114c16ce2ac446a9c2dfc215ce4a504a47d","mapLine":1764,"reportedName":"ShowEnforceRoomCategoryDialog","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["EnforceCategoryUpdateComposer"],"typescript":["SHOW_ENFORCE_ROOM_CATEGORY"]}},
+      {"direction":"server_to_client","header":374,"sourceClass":"class_2778","sourcePath":"decompiled/scripts/package_2/class_2778.as","sourceSha256":"4be7766ea00dddd2b11a388d300f2114c16ce2ac446a9c2dfc215ce4a504a47d","mapLine":1764,"reportedName":"ShowEnforceRoomCategoryDialog","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["SHOW_ENFORCE_ROOM_CATEGORY"]}},
       {"direction":"server_to_client","header":380,"sourceClass":"class_3870","sourcePath":"decompiled/scripts/package_52/class_3870.as","sourceSha256":"0dc2b1d370b64bee7c579cf221a293ba5cceaa2482de931d2c8b771b7195de72","mapLine":1772,"reportedName":"UserEventCats","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["NavigatorFlatCatsComposer"],"typescript":["NAVIGATOR_EVENT_CATEGORIES"]}},
       {"direction":"server_to_client","header":392,"sourceClass":"class_2142","sourcePath":"decompiled/scripts/package_64/class_2142.as","sourceSha256":"03e9ce8b694944bedfc65d5874e4a09179daa17108c66191b1aa2deaf1b58325","mapLine":1791,"reportedName":"Users","namingSource":"Sulek","canonicalName":"Users","canonicalStatus":"semantic-verified","localBindings":{"csharp":["UsersComposer"],"typescript":["UNIT"]}},
       {"direction":"server_to_client","header":399,"sourceClass":"class_2051","sourcePath":"decompiled/scripts/package_56/class_2051.as","sourceSha256":"795f4500386ca928a03ba7c6a0003504a135e7f69ef88fc495d729576d42d7c8","mapLine":1802,"reportedName":"UserPurchasableChatStyles","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["UserPurchasableChatStylesComposer"],"typescript":["PURCHASABLE_CHAT_STYLES"]}},
@@ -26004,7 +23620,7 @@
       {"direction":"server_to_client","header":498,"sourceClass":"class_2757","sourcePath":"decompiled/scripts/package_9/class_2757.as","sourceSha256":"8d92c5dc1dbe39376bf5af4f397973971b8fa1d2ede40f23a5b47cff8c2eac05","mapLine":1813,"reportedName":"HabboGroupBadges","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["HabboGroupBadgesComposer"],"typescript":["GROUP_BADGES"]}},
       {"direction":"server_to_client","header":504,"sourceClass":"class_3303","sourcePath":"decompiled/scripts/package_112/class_3303.as","sourceSha256":"bea6b9e45330af3d74c86f95e867f569c0b1dee614eb24fa025191a147de0faf","mapLine":1815,"reportedName":"ItemsChestContentsUpdated","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredChestFurniUpdateComposer"],"typescript":["CHEST_FURNI_UPDATE"]}},
       {"direction":"server_to_client","header":511,"sourceClass":"class_2141","sourcePath":"decompiled/scripts/package_9/class_2141.as","sourceSha256":"0753e0f1702f9d52e0aae8bbdc1cf15fe8281804c58be493e82e74b75eb93cd3","mapLine":1816,"reportedName":"ApproveName","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CheckPetNameComposer"],"typescript":["CATALOG_APPROVE_NAME_RESULT"]}},
-      {"direction":"server_to_client","header":517,"sourceClass":"class_3633","sourcePath":"decompiled/scripts/package_19/class_3633.as","sourceSha256":"060fe574b4ac1e4bc3751ebc4a9fddbf6101c4cc647eeb68d9c9ba8bce113221","mapLine":1817,"reportedName":"Wardrobe","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WardrobeComposer"],"typescript":["USER_OUTFITS","USER_WARDROBE_PAGE"]}},
+      {"direction":"server_to_client","header":517,"sourceClass":"class_3633","sourcePath":"decompiled/scripts/package_19/class_3633.as","sourceSha256":"060fe574b4ac1e4bc3751ebc4a9fddbf6101c4cc647eeb68d9c9ba8bce113221","mapLine":1817,"reportedName":"Wardrobe","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WardrobeComposer"],"typescript":["USER_WARDROBE_PAGE"]}},
       {"direction":"server_to_client","header":524,"sourceClass":"class_3580","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/incoming/userdefinedroomevents/class_3580.as","sourceSha256":"1fb543a01fec39c651101c6e5120ef6cb199ccf6882aabb87900aea6104f93de","mapLine":1818,"reportedName":"_-TD","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredFurniVisualizationStateComposer"],"typescript":["WIRED_FURNI_VISUALIZATION_STATE"]}},
       {"direction":"server_to_client","header":527,"sourceClass":"class_3789","sourcePath":"decompiled/scripts/package_52/class_3789.as","sourceSha256":"d538701b49202866a9ab1eb276053bfcd872178945a4ebbdad31e40239448f5c","mapLine":1819,"reportedName":"Favourites","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["FavouritesComposer"],"typescript":["USER_FAVORITE_ROOM_COUNT"]}},
       {"direction":"server_to_client","header":529,"sourceClass":"class_2939","sourcePath":"decompiled/scripts/package_64/class_2939.as","sourceSha256":"39e8feecdc6fe524eba6301f38185b6823b788f282e3416809f2beb00c9c09fc","mapLine":1820,"reportedName":"Objects","namingSource":"Sulek","canonicalName":"Objects","canonicalStatus":"semantic-verified","localBindings":{"csharp":["ObjectsComposer"],"typescript":["FURNITURE_FLOOR"]}},
@@ -26021,7 +23637,7 @@
       {"direction":"server_to_client","header":615,"sourceClass":"class_2788","sourcePath":"decompiled/scripts/package_65/class_2788.as","sourceSha256":"371545152fdf678334c9284a40deec56baff849359848ad660763b1a7c0acaf0","mapLine":1834,"reportedName":"NftClaimResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["NftClaimResultComposer"],"typescript":["NFT_CLAIM_RESULT"]}},
       {"direction":"server_to_client","header":618,"sourceClass":"class_2420","sourcePath":"decompiled/scripts/package_9/class_2420.as","sourceSha256":"b695b8840f9997a35f06457968b52399a98d4ad5514cce27db50b544a5ff3bd4","mapLine":1835,"reportedName":"BlockUserUpdate","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":619,"sourceClass":"class_2373","sourcePath":"decompiled/scripts/package_87/class_2373.as","sourceSha256":"647829a167a4378dd5cbec6b160615c17cf85878b84544234234ab51637e5d3f","mapLine":1836,"reportedName":"PetRemovedFromInventory","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["PetRemovedFromInventoryComposer"],"typescript":["USER_PET_REMOVE"]}},
-      {"direction":"server_to_client","header":621,"sourceClass":"class_1966","sourcePath":"decompiled/scripts/package_9/class_1966.as","sourceSha256":"5b4c8b271ab0f16b97bc59d76f911cf8a4abf793c8c2d76fc64193288f084b63","mapLine":1837,"reportedName":"GroupDetailsChanged","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SetGroupIdComposer"],"typescript":["GROUP_DETAILS_CHANGED"]}},
+      {"direction":"server_to_client","header":621,"sourceClass":"class_1966","sourcePath":"decompiled/scripts/package_9/class_1966.as","sourceSha256":"5b4c8b271ab0f16b97bc59d76f911cf8a4abf793c8c2d76fc64193288f084b63","mapLine":1837,"reportedName":"GroupDetailsChanged","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GROUP_DETAILS_CHANGED"]}},
       {"direction":"server_to_client","header":624,"sourceClass":"class_2038","sourcePath":"decompiled/scripts/package_51/class_2038.as","sourceSha256":"88f41c736b075bb82b9c455c21b5a5f50092ffd05b2bf756fccaf62c45edd6e5","mapLine":1838,"reportedName":"RecyclerStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RecyclerStatusComposer"],"typescript":["RECYCLER_STATUS"]}},
       {"direction":"server_to_client","header":626,"sourceClass":"class_3258","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/incoming/userdefinedroomevents/class_3258.as","sourceSha256":"159a1361fb3b77fedf2d3554aee3ccdfb1bb79592072b5306206ddb26a79c011","mapLine":1839,"reportedName":"VariableFxConfigsRemoved","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredVariableFxConfigsRemovedComposer"],"typescript":["WIRED_VARIABLE_FX_CONFIGS_REMOVED"]}},
       {"direction":"server_to_client","header":631,"sourceClass":"class_3411","sourcePath":"decompiled/scripts/package_2/class_3411.as","sourceSha256":"306933143e8ca07f83e7c0f1e6df6d52264df5f568a42fd2ec7b00d24ed6fd9f","mapLine":1840,"reportedName":"MuteAllInRoom","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RoomMuteSettingsComposer"],"typescript":["ROOM_MUTED"]}},
@@ -26076,12 +23692,12 @@
       {"direction":"server_to_client","header":976,"sourceClass":"class_3249","sourcePath":"decompiled/scripts/package_102/class_3249.as","sourceSha256":"bf638f9b550c15197cf9fbcf83eb798bd45d6dcd043e72bfb6bf58d3cf0f6e07","mapLine":1897,"reportedName":"OpenPetPackageRequested","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GnomeBoxComposer"],"typescript":["PET_OPEN_PACKAGE_REQUESTED"]}},
       {"direction":"server_to_client","header":978,"sourceClass":"class_3898","sourcePath":"decompiled/scripts/package_161/class_3898.as","sourceSha256":"3e535ddd5430256e3b03de5ecebee5c204bfb86430548a57e95abd28154d714c","mapLine":1898,"reportedName":"ForumsList","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ForumsListDataComposer"],"typescript":["GROUP_FORUM_LIST"]}},
       {"direction":"server_to_client","header":996,"sourceClass":"class_3601","sourcePath":"decompiled/scripts/package_206/class_3601.as","sourceSha256":"2809a4c36427066b0c213c56cb1cb38f44f7516f8e32b8037171b7432f3ee50f","mapLine":1899,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
-      {"direction":"server_to_client","header":1008,"sourceClass":"class_3070","sourcePath":"decompiled/scripts/package_102/class_3070.as","sourceSha256":"3dce21f4fbd105de7237f6f9a16b7aed7caf784c38416234510da2b26acdf411","mapLine":1264,"reportedName":"RentableSpaceRentFailed","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RentableSpacesErrorComposer"],"typescript":["RENTABLE_SPACE_RENT_FAILED"]}},
+      {"direction":"server_to_client","header":1008,"sourceClass":"class_3070","sourcePath":"decompiled/scripts/package_102/class_3070.as","sourceSha256":"3dce21f4fbd105de7237f6f9a16b7aed7caf784c38416234510da2b26acdf411","mapLine":1264,"reportedName":"RentableSpaceRentFailed","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["RENTABLE_SPACE_RENT_FAILED"]}},
       {"direction":"server_to_client","header":1017,"sourceClass":"class_3868","sourcePath":"decompiled/scripts/package_9/class_3868.as","sourceSha256":"4b0a860aecee05df9c50051c283e257c98a068f916524f7fc252e895bc732fa0","mapLine":1266,"reportedName":"RespectNotification","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RespectNotificationComposer"],"typescript":["USER_RESPECT"]}},
       {"direction":"server_to_client","header":1022,"sourceClass":"class_3797","sourcePath":"decompiled/scripts/package_9/class_3797.as","sourceSha256":"7249cf8cfbd21cac92998588a587a5d208688766320edfca4c4bbf6da5dd652c","mapLine":1267,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":1032,"sourceClass":"class_2583","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/incoming/userdefinedroomevents/class_2583.as","sourceSha256":"c34a3abe07808d966a2c8e730dff03afd81adf10f373740c15ac801b6743dc30","mapLine":1268,"reportedName":"WiredFurniSelector","namingSource":"Sulek","canonicalName":"WiredFurniSelector","canonicalStatus":"semantic-verified","localBindings":{"csharp":["WiredSelectorConfigComposer"],"typescript":["WIRED_SELECTOR"]}},
       {"direction":"server_to_client","header":1036,"sourceClass":"class_3017","sourcePath":"decompiled/scripts/package_193/class_3017.as","sourceSha256":"e82d0ebd971f17e6d2cf69f40e1d31cb857e7729a8f3c71a60fa5e95fbe01f13","mapLine":1269,"reportedName":"TreasureHuntUpdate","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["TREASURE_HUNT_UPDATE"]}},
-      {"direction":"server_to_client","header":1041,"sourceClass":"class_2265","sourcePath":"decompiled/scripts/package_32/class_2265.as","sourceSha256":"7a767d436ef29c8f35f60d9204759dd74ef399a29eb53eaa3c09932a2e996b44","mapLine":1270,"reportedName":"CallForHelpDisabledNotify","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["MODERATION_REPORT_DISABLED","CFH_DISABLED_NOTIFY"]}},
+      {"direction":"server_to_client","header":1041,"sourceClass":"class_2265","sourcePath":"decompiled/scripts/package_32/class_2265.as","sourceSha256":"7a767d436ef29c8f35f60d9204759dd74ef399a29eb53eaa3c09932a2e996b44","mapLine":1270,"reportedName":"CallForHelpDisabledNotify","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["CFH_DISABLED_NOTIFY"]}},
       {"direction":"server_to_client","header":1042,"sourceClass":"class_3085","sourcePath":"decompiled/scripts/package_101/class_3085.as","sourceSha256":"9cd8d4aabccd987ac3cbdb4c72c1670f2d35352d06c4b326a3e4196be3bef277","mapLine":1271,"reportedName":"NoOwnedRoomsAlert","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":1047,"sourceClass":"class_2152","sourcePath":"decompiled/scripts/package_9/class_2152.as","sourceSha256":"9f718807147a59b7857b688566dd67233680a4c8467e55da52536f4591e26f60","mapLine":1272,"reportedName":"GuildMemberFurniCountInHQ","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":1052,"sourceClass":"class_3362","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/incoming/userdefinedroomevents/class_3362.as","sourceSha256":"21a9ea1fc7fcc5ffceda9fa3d1ad5d19251d182a373331476814ab83fb543792","mapLine":1274,"reportedName":"WiredClickSettings","namingSource":"Sulek","canonicalName":"WiredClickSettings","canonicalStatus":"semantic-verified","localBindings":{"csharp":["WiredClickSettingsComposer"],"typescript":["WIRED_CLICK_SETTINGS"]}},
@@ -26156,7 +23772,7 @@
       {"direction":"server_to_client","header":1451,"sourceClass":"class_1873","sourcePath":"decompiled/scripts/package_5/class_1873.as","sourceSha256":"98bd89e7369b09d0faa39114f1e84e2b76ce59e71bbe31cdf42e7065cdda95e8","mapLine":1350,"reportedName":"HabboClubOffers","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["HabboClubOffersComposer"],"typescript":["CLUB_OFFERS"]}},
       {"direction":"server_to_client","header":1454,"sourceClass":"class_2925","sourcePath":"decompiled/scripts/package_32/class_2925.as","sourceSha256":"df88eb6b64af66b28c4c937746fc2d03684f221d871ae04458e5ba7d5dfb573c","mapLine":1351,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":1460,"sourceClass":"class_2765","sourcePath":"decompiled/scripts/package_50/class_2765.as","sourceSha256":"c0893e067a66f2a8bb950817167c51ce5e840c1eade737ed9f1dc887aeeb5c2f","mapLine":1352,"reportedName":"ModeratorRoomInfo","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ModeratorRoomInfoComposer"],"typescript":["MODTOOL_ROOM_INFO"]}},
-      {"direction":"server_to_client","header":1467,"sourceClass":"class_3254","sourcePath":"decompiled/scripts/package_165/class_3254.as","sourceSha256":"0f85b8c5eaf7042486951f62b41728ed84cc219f2eb4630d1012be0ef645a591","mapLine":1353,"reportedName":"BotRemovedFromInventory","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["USER_BOT_REMOVE","REMOVE_BOT_FROM_INVENTORY"]}},
+      {"direction":"server_to_client","header":1467,"sourceClass":"class_3254","sourcePath":"decompiled/scripts/package_165/class_3254.as","sourceSha256":"0f85b8c5eaf7042486951f62b41728ed84cc219f2eb4630d1012be0ef645a591","mapLine":1353,"reportedName":"BotRemovedFromInventory","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["REMOVE_BOT_FROM_INVENTORY"]}},
       {"direction":"server_to_client","header":1475,"sourceClass":"class_3559","sourcePath":"decompiled/scripts/package_93/class_3559.as","sourceSha256":"be1c7e99adf2c8772b3d66ec4324483659ce4ba88eb7db18e758774757ceff1f","mapLine":1354,"reportedName":"AchievementsScore","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["AchievementScoreComposer"],"typescript":["USER_ACHIEVEMENT_SCORE"]}},
       {"direction":"server_to_client","header":1476,"sourceClass":"class_2954","sourcePath":"decompiled/scripts/package_187/class_2954.as","sourceSha256":"81b700980645d70a689bdbd00988f3100c9cfef90eb2198e71db69cfab9386cc","mapLine":1355,"reportedName":"ThumbnailStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ThumbnailStatusComposer"],"typescript":["THUMBNAIL_STATUS"]}},
       {"direction":"server_to_client","header":1477,"sourceClass":"class_2822","sourcePath":"decompiled/scripts/package_64/class_2822.as","sourceSha256":"2be9b58c4930e0edbfd8e60e0974de2b3153216ae39980f32eddc48de7cd554c","mapLine":1356,"reportedName":"ItemRemove","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ItemRemoveComposer"],"typescript":["ITEM_WALL_REMOVE"]}},
@@ -26212,7 +23828,7 @@
       {"direction":"server_to_client","header":1905,"sourceClass":"class_3887","sourcePath":"decompiled/scripts/package_232/class_3887.as","sourceSha256":"b9481b894fb231737be1c00b890fd370472359cfd864a759ca8be198f080e106","mapLine":1411,"reportedName":"CommunityVoteReceived","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":1906,"sourceClass":"class_2877","sourcePath":"decompiled/scripts/package_54/class_2877.as","sourceSha256":"c2c8ae9c15a3f39c93431d35f6436288f654b739482866e7190ffce33b6eed34","mapLine":1412,"reportedName":"LoginFailedHotelClosed","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":1914,"sourceClass":"Game2StartCounterMessageEvent","sourcePath":"decompiled/scripts/package_96/Game2StartCounterMessageEvent.as","sourceSha256":"1d6a35e0d1d053e7174acdb57dd53a75da60b08c5b7789ad0dc7db5342794f98","mapLine":1413,"reportedName":"Game2StartCounter","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["Game2StartCounterComposer"],"typescript":["GAME2_START_COUNTER"]}},
-      {"direction":"server_to_client","header":1916,"sourceClass":"class_2891","sourcePath":"decompiled/scripts/package_177/class_2891.as","sourceSha256":"6dbddfe4d7c2e8c663c5a1734b89733b41d64ae4aef31394122527b7400e6219","mapLine":1414,"reportedName":"PromoArticles","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["PromoArticlesComposer"],"typescript":["DESKTOP_NEWS","PROMO_ARTICLES"]}},
+      {"direction":"server_to_client","header":1916,"sourceClass":"class_2891","sourcePath":"decompiled/scripts/package_177/class_2891.as","sourceSha256":"6dbddfe4d7c2e8c663c5a1734b89733b41d64ae4aef31394122527b7400e6219","mapLine":1414,"reportedName":"PromoArticles","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["PromoArticlesComposer"],"typescript":["PROMO_ARTICLES"]}},
       {"direction":"server_to_client","header":1918,"sourceClass":"class_3053","sourcePath":"decompiled/scripts/package_161/class_3053.as","sourceSha256":"2a2f42032a8c97d662d6f6a19a109f74a9a3dbc33f2ce89ecea5d4c845b242d0","mapLine":1415,"reportedName":"PostMessage","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ThreadReplyComposer"],"typescript":["GROUP_FORUM_POST"]}},
       {"direction":"server_to_client","header":1929,"sourceClass":"class_3839","sourcePath":"decompiled/scripts/package_50/class_3839.as","sourceSha256":"20a8c2feda60ffd4a2d6e347a92b8321ff39d38a15bd8925a6c90cb9c4eb00ec","mapLine":1416,"reportedName":"CfhChatlog","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ModeratorTicketChatlogComposer"],"typescript":["CFH_CHATLOG"]}},
       {"direction":"server_to_client","header":1937,"sourceClass":"class_3322","sourcePath":"decompiled/scripts/package_9/class_3322.as","sourceSha256":"6b6a6aceae6a56649a02878f493fd0682feb964914ff5d284e5335f8cd3a7c06","mapLine":1417,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
@@ -26223,7 +23839,7 @@
       {"direction":"server_to_client","header":1967,"sourceClass":"class_3690","sourcePath":"decompiled/scripts/package_148/class_3690.as","sourceSha256":"0a8aa8fb310723167d1e2421198ee5603aafb8e9149192ff91c07b0c97de36ae","mapLine":1423,"reportedName":"FriendFurniStartConfirmation","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["FriendFurniStartConfirmationComposer"],"typescript":["LOVELOCK_FURNI_START"]}},
       {"direction":"server_to_client","header":1972,"sourceClass":"class_1902","sourcePath":"decompiled/scripts/package_32/class_1902.as","sourceSha256":"8699b58b9bd65a5c0a65bb2b6520f45cfcc9acbdda992e715038adb7641f4414","mapLine":1424,"reportedName":"CallForHelpPendingCallsDeleted","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["CFH_PENDING_CALLS_DELETED"]}},
       {"direction":"server_to_client","header":1977,"sourceClass":"class_2575","sourcePath":"decompiled/scripts/package_64/class_2575.as","sourceSha256":"22938239388535cb86512bbc4665293ffae27064d14b0f82413233d98bc6cede","mapLine":1425,"reportedName":"UserRemove","namingSource":"Sulek","canonicalName":"UserRemove","canonicalStatus":"semantic-verified","localBindings":{"csharp":["UserRemoveComposer"],"typescript":["UNIT_REMOVE"]}},
-      {"direction":"server_to_client","header":1980,"sourceClass":"class_2769","sourcePath":"decompiled/scripts/package_111/class_2769.as","sourceSha256":"565ff651e3953d1226c98e0a1656f2040f139d6f6500fdbfc58a432642f59b48","mapLine":1426,"reportedName":"AvatarEffects","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["AvatarEffectsComposer"],"typescript":["USER_EFFECTS","USER_EFFECT_LIST"]}},
+      {"direction":"server_to_client","header":1980,"sourceClass":"class_2769","sourcePath":"decompiled/scripts/package_111/class_2769.as","sourceSha256":"565ff651e3953d1226c98e0a1656f2040f139d6f6500fdbfc58a432642f59b48","mapLine":1426,"reportedName":"AvatarEffects","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["AvatarEffectsComposer"],"typescript":["USER_EFFECT_LIST"]}},
       {"direction":"server_to_client","header":1982,"sourceClass":"class_3851","sourcePath":"decompiled/scripts/package_73/class_3851.as","sourceSha256":"a2ca3dc0805e8719a26e3047b3181d483eb382e293372d8e6e26cb86fe911214","mapLine":1427,"reportedName":"Shout","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ShoutComposer"],"typescript":["UNIT_CHAT_SHOUT"]}},
       {"direction":"server_to_client","header":1991,"sourceClass":"class_3734","sourcePath":"decompiled/scripts/package_133/class_3734.as","sourceSha256":"1c7a2ba45ad2ae509eb7a7870bceda1bbe29489ec1abd2897272f2d7dd6535c1","mapLine":1428,"reportedName":"CarryObject","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CarryObjectComposer"],"typescript":["UNIT_HAND_ITEM"]}},
       {"direction":"server_to_client","header":1997,"sourceClass":"Game2TotalGroupLeaderboardEvent","sourcePath":"decompiled/scripts/package_109/Game2TotalGroupLeaderboardEvent.as","sourceSha256":"68b4d08ece76c5825606be580ff7c099447418900ab1d404134ca7ba5f716d49","mapLine":1429,"reportedName":"Game2TotalGroupLeaderboard","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["Game2TotalGroupLeaderboardComposer"],"typescript":["GAME2_TOTAL_GROUP_LEADERBOARD"]}},
@@ -26321,7 +23937,7 @@
       {"direction":"server_to_client","header":2522,"sourceClass":"class_2864","sourcePath":"decompiled/scripts/package_171/class_2864.as","sourceSha256":"cd330afa6e46578b2abcfeafc3e7f1786139425d68b9ae5223a17e0e77e3addb","mapLine":1535,"reportedName":"IsBadgeRequestFulfilled","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["BADGE_REQUEST_FULFILLED"]}},
       {"direction":"server_to_client","header":2526,"sourceClass":"class_3814","sourcePath":"decompiled/scripts/package_171/class_3814.as","sourceSha256":"d11a90f520a6736ca50ccf9ec69f2d0e6d62cf73a7b80881d0aa6198c583a68b","mapLine":1536,"reportedName":"BadgeInfo","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["BADGE_INFO"]}},
       {"direction":"server_to_client","header":2527,"sourceClass":"class_3361","sourcePath":"decompiled/scripts/package_215/class_3361.as","sourceSha256":"ee9f79f95f97b90a99b583c329cddba736467d05cd2fc38493f02019c035420a","mapLine":1537,"reportedName":"UserNftWardrobeSelection","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SelectedNftWardrobeOutfitComposer"],"typescript":["USER_NFT_WARDROBE_SELECTION"]}},
-      {"direction":"server_to_client","header":2534,"sourceClass":"class_3849","sourcePath":"decompiled/scripts/package_221/class_3849.as","sourceSha256":"b0e0a3525d9d414cb8dc7a2cd9dd3f18352e6fcd0f2e8898863778a8fbafd0ce","mapLine":1539,"reportedName":"IncomeRewardNotification","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["INCOME_REWARD_NOTIFICATION"]}},
+      {"direction":"server_to_client","header":2534,"sourceClass":"class_3849","sourcePath":"decompiled/scripts/package_221/class_3849.as","sourceSha256":"b0e0a3525d9d414cb8dc7a2cd9dd3f18352e6fcd0f2e8898863778a8fbafd0ce","mapLine":1539,"reportedName":"IncomeRewardNotification","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardNotificationComposer"],"typescript":["INCOME_REWARD_NOTIFICATION"]}},
       {"direction":"server_to_client","header":2535,"sourceClass":"class_2423","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/incoming/userdefinedroomevents/class_2423.as","sourceSha256":"36d72fe62f5b8f5406d69bf57f665e678aa245ab8cc4eef4321cc584631af042","mapLine":1540,"reportedName":"Open","namingSource":"Sulek","canonicalName":"WiredOpen","canonicalStatus":"semantic-verified","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":2536,"sourceClass":"class_1968","sourcePath":"decompiled/scripts/package_1/class_1968.as","sourceSha256":"8f1af55bbc0b2b6e691178abfa921f12aa9a63ec4abf3d166f6571d93c2f5552","mapLine":1541,"reportedName":"UserObject","namingSource":"Sulek","canonicalName":"UserObject","canonicalStatus":"semantic-verified","localBindings":{"csharp":["UserObjectComposer"],"typescript":["USER_INFO"]}},
       {"direction":"server_to_client","header":2537,"sourceClass":"class_3847","sourcePath":"decompiled/scripts/package_194/class_3847.as","sourceSha256":"0149094f27cc4f74cb371576050bade40bddf444aacbc1546d73bcbfdeb2b06e","mapLine":1542,"reportedName":"WiredTradeCancelled","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredChestTradeCancelledComposer"],"typescript":["WIRED_TRADE_CANCELLED"]}},
@@ -26347,7 +23963,7 @@
       {"direction":"server_to_client","header":2635,"sourceClass":"class_3230","sourcePath":"decompiled/scripts/package_73/class_3230.as","sourceSha256":"f046a6db21cc58490f36bd189da675d9a3434814c94d1c1dbc7a3c2b9db91eb0","mapLine":1563,"reportedName":"FloodControl","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["FloodControlComposer"],"typescript":["FLOOD_CONTROL"]}},
       {"direction":"server_to_client","header":2636,"sourceClass":"class_3568","sourcePath":"decompiled/scripts/package_65/class_3568.as","sourceSha256":"49f46b053d2f85b4e6e8a9c8ca67e15b17b14796bf123e7e5ade2c5e17f2534b","mapLine":1564,"reportedName":"NftTransferFee","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":2648,"sourceClass":"class_2582","sourcePath":"decompiled/scripts/package_50/class_2582.as","sourceSha256":"6f825955af953791838b2b7becedc65436aaf667c3e38fd5b4ca0ccd54f7b4f5","mapLine":1565,"reportedName":"ModeratorUserInfo","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ModeratorUserInfoComposer"],"typescript":["MODERATION_USER_INFO"]}},
-      {"direction":"server_to_client","header":2652,"sourceClass":"class_3036","sourcePath":"decompiled/scripts/package_5/class_3036.as","sourceSha256":"7099218d2a156ce685572f5ff67b59a951b0c3f0eedff8abe469a5d83be9cc58","mapLine":1566,"reportedName":"CatalogPageWithEarliestExpiry","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CommunityGoalHallOfFameComposer"],"typescript":["CATALOG_EARLIEST_EXPIRY"]}},
+      {"direction":"server_to_client","header":2652,"sourceClass":"class_3036","sourcePath":"decompiled/scripts/package_5/class_3036.as","sourceSha256":"7099218d2a156ce685572f5ff67b59a951b0c3f0eedff8abe469a5d83be9cc58","mapLine":1566,"reportedName":"CatalogPageWithEarliestExpiry","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["CATALOG_EARLIEST_EXPIRY"]}},
       {"direction":"server_to_client","header":2655,"sourceClass":"class_3890","sourcePath":"decompiled/scripts/package_50/class_3890.as","sourceSha256":"72987b1ce79dac3350cc6c6c2023a072dab1cbdff43a6afd7d965155a48b6da4","mapLine":1567,"reportedName":"IssueDeleted","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["ISSUE_DELETED"]}},
       {"direction":"server_to_client","header":2658,"sourceClass":"class_2565","sourcePath":"decompiled/scripts/package_44/class_2565.as","sourceSha256":"42fe9c9c52cb54df82fb1eee4261a28a85bffff82552ab65c43f0e23d78788a6","mapLine":1568,"reportedName":"GamePlayerValue","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GamePlayerValueComposer"],"typescript":["UNIT_NUMBER"]}},
       {"direction":"server_to_client","header":2660,"sourceClass":"class_2385","sourcePath":"decompiled/scripts/package_64/class_2385.as","sourceSha256":"a58a608944da18b09ef2a5f3714e8ce23310ddb3c5e3d1c614723986415e52d5","mapLine":1569,"reportedName":"ObjectDataUpdate","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ObjectDataUpdateComposer"],"typescript":["FURNITURE_DATA"]}},
@@ -26383,7 +23999,7 @@
       {"direction":"server_to_client","header":2861,"sourceClass":"class_2273","sourcePath":"decompiled/scripts/package_35/class_2273.as","sourceSha256":"77422350a97231259a2cc4a177cc42957abce44b1577e31a0466a4d4d2d637a7","mapLine":1609,"reportedName":"MarketplaceMakeOfferResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["MarketplaceMakeOfferResultComposer"],"typescript":["MARKETPLACE_ITEM_POSTED"]}},
       {"direction":"server_to_client","header":2863,"sourceClass":"NftEmeraldConvertResultMessageEvent","sourcePath":"decompiled/scripts/package_215/NftEmeraldConvertResultMessageEvent.as","sourceSha256":"a244a881a1b2eee2ef52d442766f4142183ad7f946b8516bb26f9fd5ca15c5d0","mapLine":1610,"reportedName":"NftEmeraldConvertResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":2866,"sourceClass":"class_3295","sourcePath":"decompiled/scripts/package_142/class_3295.as","sourceSha256":"ee51fdcca2bcf94ed069d67e4157b74d0641c98ce740938144330957cc9c0ba8","mapLine":1611,"reportedName":"TradingNotOpen","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["TRADE_NOT_OPEN"]}},
-      {"direction":"server_to_client","header":2878,"sourceClass":"class_3610","sourcePath":"decompiled/scripts/package_220/class_3610.as","sourceSha256":"92ae0a7e717c94544fb95fb5e37cfc3296d2e8b0470fd9502f38c829ca27aea3","mapLine":1613,"reportedName":"TryVerificationCodeResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["NewUserExperienceGiftOfferComposer"],"typescript":["PHONE_TRY_VERIFICATION_CODE_RESULT"]}},
+      {"direction":"server_to_client","header":2878,"sourceClass":"class_3610","sourcePath":"decompiled/scripts/package_220/class_3610.as","sourceSha256":"92ae0a7e717c94544fb95fb5e37cfc3296d2e8b0470fd9502f38c829ca27aea3","mapLine":1613,"reportedName":"TryVerificationCodeResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["PHONE_TRY_VERIFICATION_CODE_RESULT"]}},
       {"direction":"server_to_client","header":2882,"sourceClass":"class_2072","sourcePath":"decompiled/scripts/package_20/class_2072.as","sourceSha256":"6dfad61b2c9392c4d5336abe555b77d74463ac1670ec1396f1f36d2e92f12698","mapLine":1615,"reportedName":"FriendListFragment","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["BuddyListComposer"],"typescript":["MESSENGER_FRIENDS"]}},
       {"direction":"server_to_client","header":2893,"sourceClass":"class_2425","sourcePath":"decompiled/scripts/package_5/class_2425.as","sourceSha256":"29c0980536032e84f32be1518e2c17832315b86f49b489254c058dfceba3dbef","mapLine":1616,"reportedName":"ClubGiftSelected","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ClubGiftReceivedComposer"],"typescript":["CLUB_GIFT_SELECTED"]}},
       {"direction":"server_to_client","header":2897,"sourceClass":"class_2561","sourcePath":"decompiled/scripts/package_52/class_2561.as","sourceSha256":"af9eb1f7878d92017fac6b79343dd4028918a238b1c68a387ff77a8eb158be71","mapLine":1617,"reportedName":"PopularRoomTagsResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["PopularRoomTagsResultComposer"],"typescript":["ROOM_POPULAR_TAGS_RESULT"]}},
@@ -26401,14 +24017,14 @@
       {"direction":"server_to_client","header":2963,"sourceClass":"class_2421","sourcePath":"decompiled/scripts/package_50/class_2421.as","sourceSha256":"1b8d4b774d77a4d17a66db666860fcf850a9f8ca4279e13fd2da46c4485fc392","mapLine":1630,"reportedName":"UserChatlog","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ModeratorUserChatlogComposer"],"typescript":["MODTOOL_USER_CHATLOG"]}},
       {"direction":"server_to_client","header":2964,"sourceClass":"class_3535","sourcePath":"decompiled/scripts/package_101/class_3535.as","sourceSha256":"da6f77efa8fcc82968d29c0b8a1755e112c8799dd824b41a2184950c572a78c3","mapLine":1631,"reportedName":"SecondsUntil","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SecondsUntilComposer"],"typescript":["COMPETITION_SECONDS_UNTIL"]}},
       {"direction":"server_to_client","header":2965,"sourceClass":"class_2808","sourcePath":"decompiled/scripts/package_5/class_2808.as","sourceSha256":"9f5603162816a83fc1fc0565d5d4d609786c5f530944c8df626669ed608ecafb","mapLine":1632,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
-      {"direction":"server_to_client","header":2972,"sourceClass":"class_3529","sourcePath":"decompiled/scripts/package_101/class_3529.as","sourceSha256":"f4080164c2d015f1de44f8b06d3da6a558f24d35667446fcb536c442fe66f13b","mapLine":1633,"reportedName":"CurrentTimingCode","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CampaignComposer"],"typescript":["DESKTOP_CAMPAIGN","COMPETITION_TIMING_CODE"]}},
+      {"direction":"server_to_client","header":2972,"sourceClass":"class_3529","sourcePath":"decompiled/scripts/package_101/class_3529.as","sourceSha256":"f4080164c2d015f1de44f8b06d3da6a558f24d35667446fcb536c442fe66f13b","mapLine":1633,"reportedName":"CurrentTimingCode","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CampaignComposer"],"typescript":["COMPETITION_TIMING_CODE"]}},
       {"direction":"server_to_client","header":2980,"sourceClass":"class_2020","sourcePath":"decompiled/scripts/package_5/class_2020.as","sourceSha256":"8930b1059b62713920a4b9778bf49eb45186af9852391cd9fe4515d7d90a4ee0","mapLine":1635,"reportedName":"LtdRaffleResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["CATALOG_LTD_RAFFLE_RESULT"]}},
       {"direction":"server_to_client","header":2986,"sourceClass":"class_3516","sourcePath":"decompiled/scripts/package_77/class_3516.as","sourceSha256":"02cd27efc9bc7a83bfd2af313c565edd84af5da0767e1b36b6262d210b5400f8","mapLine":1636,"reportedName":"Game2StageRunning","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["Game2StageRunningComposer"],"typescript":["GAME2_STAGE_RUNNING"]}},
       {"direction":"server_to_client","header":2991,"sourceClass":"WiredUIOpenConfigurationMessageEvent","sourcePath":"decompiled/scripts/package_151/WiredUIOpenConfigurationMessageEvent.as","sourceSha256":"eb2c8f8c2b827f8f72e5865cb7a01d4b46c3f86840b0dc2c92a6618f36a45493","mapLine":1637,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"server_to_client","header":3016,"sourceClass":"class_3379","sourcePath":"decompiled/scripts/package_111/class_3379.as","sourceSha256":"ebb2694a0d1f99f3c9d24a57c5292da8c4829223f1b2992d537bcf5c6b899eb4","mapLine":1640,"reportedName":"AvatarEffectAdded","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["AvatarEffectAddedComposer"],"typescript":["USER_EFFECT_LIST_ADD"]}},
       {"direction":"server_to_client","header":3017,"sourceClass":"class_3367","sourcePath":"decompiled/scripts/package_33/class_3367.as","sourceSha256":"81632474a580b8deefd636883a43565dcfa3c3351c546579694c242ba506fd8d","mapLine":1641,"reportedName":"NavigatorCollapsedCategories","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["NavigatorCollapsedCategoriesComposer"],"typescript":["NAVIGATOR_COLLAPSED"]}},
       {"direction":"server_to_client","header":3023,"sourceClass":"class_2056","sourcePath":"decompiled/scripts/package_44/class_2056.as","sourceSha256":"7912f7c1f81df4b05ed47d7da738f6d0331f8fa2eba7caf4d64e82a84088c76d","mapLine":1642,"reportedName":"RoomReady","namingSource":"Sulek","canonicalName":"RoomReady","canonicalStatus":"semantic-verified","localBindings":{"csharp":["RoomReadyComposer"],"typescript":["ROOM_MODEL_NAME"]}},
-      {"direction":"server_to_client","header":3048,"sourceClass":"class_3512","sourcePath":"decompiled/scripts/package_73/class_3512.as","sourceSha256":"1eb54d5ddf89fcd2b0fb724d99f6bb22d53cac81fbff60943f8d62939d108fa9","mapLine":1644,"reportedName":"RemainingMutePeriod","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["MutedComposer"],"typescript":["ROOM_MUTE_USER","REMAINING_MUTE"]}},
+      {"direction":"server_to_client","header":3048,"sourceClass":"class_3512","sourcePath":"decompiled/scripts/package_73/class_3512.as","sourceSha256":"1eb54d5ddf89fcd2b0fb724d99f6bb22d53cac81fbff60943f8d62939d108fa9","mapLine":1644,"reportedName":"RemainingMutePeriod","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["MutedComposer"],"typescript":["REMAINING_MUTE"]}},
       {"direction":"server_to_client","header":3059,"sourceClass":"class_2302","sourcePath":"decompiled/scripts/package_20/class_2302.as","sourceSha256":"695706e9a38e39a6514aee27266b051a867b7dedb00cb30367bbabe947fbea03","mapLine":1645,"reportedName":"HabboSearchResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["HabboSearchResultComposer"],"typescript":["MESSENGER_SEARCH"]}},
       {"direction":"server_to_client","header":3068,"sourceClass":"class_3766","sourcePath":"decompiled/scripts/package_153/class_3766.as","sourceSha256":"12182aa3479042e8d99be53a6292a6c276a60f194738e7d1307fc838599aa023","mapLine":1646,"reportedName":"YouAreNotController","namingSource":"Sulek","canonicalName":"YouAreNotController","canonicalStatus":"semantic-verified","localBindings":{"csharp":["YouAreNotControllerComposer"],"typescript":["ROOM_RIGHTS_CLEAR"]}},
       {"direction":"server_to_client","header":3069,"sourceClass":"class_3353","sourcePath":"decompiled/scripts/package_44/class_3353.as","sourceSha256":"3f51a5ca952c0f8c9f518cc83c293b802dc35e060b6a63db85346672b33de98e","mapLine":1647,"reportedName":"RoomQueueStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["ROOM_QUEUE_STATUS"]}},
@@ -26444,7 +24060,7 @@
       {"direction":"server_to_client","header":3288,"sourceClass":"class_2683","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/incoming/userdefinedroomevents/class_2683.as","sourceSha256":"dfcaa538acbfe5b933787d9b600c6d77cab44f6b6355733e034182053f673082","mapLine":1677,"reportedName":"_-Gb","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredFurniHighlightComposer"],"typescript":["WIRED_FURNI_HIGHLIGHT"]}},
       {"direction":"server_to_client","header":3294,"sourceClass":"class_3372","sourcePath":"decompiled/scripts/package_9/class_3372.as","sourceSha256":"a37dabc68a66728ff7ccd92ef643cf550a01193435e7db1197a84512cbd2a4ff","mapLine":1678,"reportedName":"BadgeLeaderboardResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["BadgeLeaderboardComposer"],"typescript":[]}},
       {"direction":"server_to_client","header":3295,"sourceClass":"class_3737","sourcePath":"decompiled/scripts/package_142/class_3737.as","sourceSha256":"3f65082596377ffaf4786362275f1a78d062e3a754acfcdd06b5916784be6cf4","mapLine":1679,"reportedName":"TradingItemList","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["TradingUpdateComposer"],"typescript":["TRADE_LIST_ITEM"]}},
-      {"direction":"server_to_client","header":3304,"sourceClass":"class_3435","sourcePath":"decompiled/scripts/package_52/class_3435.as","sourceSha256":"12bdd2ae95379eb300e49f3af5b57f939673f6b8500af2115075848b65877d37","mapLine":1681,"reportedName":"GuestRoomSearchResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GuestRoomSearchResultComposer"],"typescript":["GUEST_ROOM_SEARCH_RESULT"]}},
+      {"direction":"server_to_client","header":3304,"sourceClass":"class_3435","sourcePath":"decompiled/scripts/package_52/class_3435.as","sourceSha256":"12bdd2ae95379eb300e49f3af5b57f939673f6b8500af2115075848b65877d37","mapLine":1681,"reportedName":"GuestRoomSearchResult","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GUEST_ROOM_SEARCH_RESULT"]}},
       {"direction":"server_to_client","header":3306,"sourceClass":"class_1963","sourcePath":"decompiled/scripts/package_5/class_1963.as","sourceSha256":"ae7c95a5ff56ab6540729033a3b76b6d5f58b208c30a51b5aa80ac6ee20b44b2","mapLine":1682,"reportedName":"GiftWrappingConfiguration","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GiftWrappingConfigurationComposer"],"typescript":["GIFT_WRAPPER_CONFIG"]}},
       {"direction":"server_to_client","header":3314,"sourceClass":"class_2103","sourcePath":"decompiled/scripts/package_35/class_2103.as","sourceSha256":"9cd29333db7f70f2b39d32ea9b32ec6a319ebc288fbcecfe4b063f8cc3900460","mapLine":1684,"reportedName":"MarketplaceItemStats","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["MarketplaceItemStatsComposer"],"typescript":["MARKETPLACE_ITEM_STATS"]}},
       {"direction":"server_to_client","header":3321,"sourceClass":"class_3190","sourcePath":"decompiled/scripts/package_2/class_3190.as","sourceSha256":"c68ae551e08aa6df53b51fdb0394d62ef64e5cdaa79ff5df76277eb1e629906b","mapLine":1685,"reportedName":"NoSuchFlat","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["NO_SUCH_FLAT"]}},
@@ -26469,7 +24085,7 @@
       {"direction":"server_to_client","header":3396,"sourceClass":"class_3620","sourcePath":"decompiled/scripts/package_91/class_3620.as","sourceSha256":"55023136468bf6f9acce57860944319f871dd9d3d8ba03566e8709b282954a43","mapLine":1707,"reportedName":"FurniList","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["FurniListComposer"],"typescript":["USER_FURNITURE"]}},
       {"direction":"server_to_client","header":3400,"sourceClass":"class_2229","sourcePath":"decompiled/scripts/package_20/class_2229.as","sourceSha256":"2cde2efe9fcb01c897769a728a84d7486a094403fafbafebdde50ee715e1e7a7","mapLine":1709,"reportedName":"FollowFriendFailed","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["FollowFriendFailedComposer"],"typescript":["MESSENGER_FOLLOW_FAILED"]}},
       {"direction":"server_to_client","header":3415,"sourceClass":"class_3155","sourcePath":"decompiled/scripts/package_73/class_3155.as","sourceSha256":"78723f586ac12c0a599c5f9101781d74520f322ba264dcee7fd081c85569ae42","mapLine":1710,"reportedName":"Whisper","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WhisperComposer"],"typescript":["UNIT_CHAT_WHISPER"]}},
-      {"direction":"server_to_client","header":3422,"sourceClass":"class_3311","sourcePath":"decompiled/scripts/package_138/class_3311.as","sourceSha256":"7a16dce269af04a9fe6a14618ee83e12048bba6111c5620955f9c7190aabae23","mapLine":1711,"reportedName":"TalentTrackLevel","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["TalentTrackLevelComposer"],"typescript":["TALENT_TRACK_LEVEL"]}},
+      {"direction":"server_to_client","header":3422,"sourceClass":"class_3311","sourcePath":"decompiled/scripts/package_138/class_3311.as","sourceSha256":"7a16dce269af04a9fe6a14618ee83e12048bba6111c5620955f9c7190aabae23","mapLine":1711,"reportedName":"TalentTrackLevel","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["TALENT_TRACK_LEVEL"]}},
       {"direction":"server_to_client","header":3429,"sourceClass":"class_2220","sourcePath":"decompiled/scripts/package_20/class_2220.as","sourceSha256":"fc2f8d720e3dbfbf93e63d8f0688200199b40841302fff4743e5a38a150fdb93","mapLine":1712,"reportedName":"RoomInviteError","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["MESSENGER_INVITE_ERROR"]}},
       {"direction":"server_to_client","header":3441,"sourceClass":"class_3007","sourcePath":"decompiled/scripts/package_161/class_3007.as","sourceSha256":"bffdde44846bedc67680f0be629cb59da50e427f1457a02deac96c62f3210ee0","mapLine":1713,"reportedName":"PostThread","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["ThreadCreatedComposer"],"typescript":["GROUP_FORUM_POST_THREAD"]}},
       {"direction":"server_to_client","header":3443,"sourceClass":"class_2033","sourcePath":"decompiled/scripts/package_5/class_2033.as","sourceSha256":"a31ccf0b9e535bba9539f07db9df529a2a68a502882dda4dc94ac39b311beadb","mapLine":1714,"reportedName":"HabboClubExtendOffer","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["HabboClubExtendOfferComposer"],"typescript":["CLUB_EXTENDED_OFFER"]}},
@@ -26510,7 +24126,7 @@
       {"direction":"server_to_client","header":3651,"sourceClass":"class_3042","sourcePath":"decompiled/scripts/package_185/class_3042.as","sourceSha256":"063c6ec1ee1f4eeec3d5e1301969c16f943bf78f1cdf952fc50acf583264616b","mapLine":1752,"reportedName":"RaidProtectionCapability","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RaidProtectionCapabilityComposer"],"typescript":[]}},
       {"direction":"server_to_client","header":3656,"sourceClass":"class_2950","sourcePath":"decompiled/scripts/package_157/class_2950.as","sourceSha256":"d392312d088e8dea35d3a7a4da14a570400d294d6ce772690d2e2a5866a67f79","mapLine":1753,"reportedName":"PollError","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["POLL_ERROR"]}},
       {"direction":"server_to_client","header":3660,"sourceClass":"class_3218","sourcePath":"decompiled/scripts/package_206/class_3218.as","sourceSha256":"89553b4dcc5cc426b4dc9a8a384e4b3f18cf724f59e399c291164846050ceeb2","mapLine":1754,"reportedName":"FigureSetIds","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["FigureSetIdsComposer"],"typescript":["USER_CLOTHING"]}},
-      {"direction":"server_to_client","header":3667,"sourceClass":"class_3595","sourcePath":"decompiled/scripts/package_221/class_3595.as","sourceSha256":"bf81dbbffb2b2ed7eb7c38333c8e3ca31af7935f854267a2c00a84212c993295","mapLine":1755,"reportedName":"IncomeRewardStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"server_to_client","header":3667,"sourceClass":"class_3595","sourcePath":"decompiled/scripts/package_221/class_3595.as","sourceSha256":"bf81dbbffb2b2ed7eb7c38333c8e3ca31af7935f854267a2c00a84212c993295","mapLine":1755,"reportedName":"IncomeRewardStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardStatusComposer"],"typescript":["INCOME_REWARD_STATUS"]}},
       {"direction":"server_to_client","header":3682,"sourceClass":"class_3715","sourcePath":"decompiled/scripts/package_150/class_3715.as","sourceSha256":"4edd6e5a0d6d029f0a02654d7aa3bba98739876440c96e847212aa222c54f884","mapLine":1756,"reportedName":"CampaignCalendarData","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CampaignCalendarDataComposer"],"typescript":["CAMPAIGN_CALENDAR_DATA"]}},
       {"direction":"server_to_client","header":3687,"sourceClass":"class_2827","sourcePath":"decompiled/scripts/package_122/class_2827.as","sourceSha256":"f16e13a3fde26c41b9b8594eb3dc298b773d2f8c27e36f92a18ba25ec3078f2f","mapLine":1757,"reportedName":"WiredErrorLogs","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredErrorLogsComposer"],"typescript":["WIRED_ERROR_LOGS"]}},
       {"direction":"server_to_client","header":3689,"sourceClass":"class_3779","sourcePath":"decompiled/scripts/package_104/class_3779.as","sourceSha256":"e7f0eea166d9407b1af594a0eb7e4a3929c26ad44a309e4a26089fbfd9d35bf8","mapLine":1758,"reportedName":"TradeNftAssetInventory","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
@@ -26754,7 +24370,7 @@
       {"direction":"client_to_server","header":1336,"sourceClass":"class_3387","sourcePath":"decompiled/scripts/package_37/class_3387.as","sourceSha256":"df4c66efc2c0c150b3b212b5ed4abe28737584ffbc255c93464bc91e40cf1415","mapLine":695,"reportedName":"GuideSessionCreate","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GUIDE_SESSION_CREATE"]}},
       {"direction":"client_to_server","header":1341,"sourceClass":"class_2784","sourcePath":"decompiled/scripts/package_55/class_2784.as","sourceSha256":"40232169c0f13c6b08fa347ec963c62cd4bbb34fff7bdfc4bece884be0ea64a1","mapLine":696,"reportedName":"GetBadges","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetBadgesEvent"],"typescript":["USER_BADGES"]}},
       {"direction":"client_to_server","header":1360,"sourceClass":"class_3785","sourcePath":"decompiled/scripts/package_25/class_3785.as","sourceSha256":"bfdb4397684ec7fa080314a6dd3ee6e774642af906d8ad52d3934667a763826f","mapLine":697,"reportedName":"GetSelectedBadges","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetSelectedBadgesEvent"],"typescript":["USER_BADGES_CURRENT"]}},
-      {"direction":"client_to_server","header":1365,"sourceClass":"class_2107","sourcePath":"decompiled/scripts/package_62/class_2107.as","sourceSha256":"e1467da94ce26368c3c01af1f5bdef67845efcc568f043cf5cfead970f5fb33c","mapLine":698,"reportedName":"SetUIFlags","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SetUIFlagsEvent"],"typescript":["CLIENT_TOOLBAR_TOGGLE","UPDATE_UI_FLAGS"]}},
+      {"direction":"client_to_server","header":1365,"sourceClass":"class_2107","sourcePath":"decompiled/scripts/package_62/class_2107.as","sourceSha256":"e1467da94ce26368c3c01af1f5bdef67845efcc568f043cf5cfead970f5fb33c","mapLine":698,"reportedName":"SetUIFlags","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SetUIFlagsEvent"],"typescript":["UPDATE_UI_FLAGS"]}},
       {"direction":"client_to_server","header":1372,"sourceClass":"WiredUIInputMessageComposer","sourcePath":"decompiled/scripts/package_196/WiredUIInputMessageComposer.as","sourceSha256":"11bfeac43f37988f8ffb75f54c3e64736fae50409711c838e9100730ed7ff310","mapLine":700,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":1374,"sourceClass":"class_2938","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/quest/class_2938.as","sourceSha256":"1223bdcadbbdfee88bf0b421dedf6d76c2585390ae286561e073a22351518ac5","mapLine":701,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":1385,"sourceClass":"class_3382","sourcePath":"decompiled/scripts/package_13/class_3382.as","sourceSha256":"1e4cef8528e7d0886d5e0032816b462e93c44d6dd1d1d7c6e31dfd5d2be2d589","mapLine":702,"reportedName":"GetCollectibleMintableItemTypes","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetCollectibleMintableItemTypesEvent"],"typescript":["GET_COLLECTIBLE_MINTABLE_ITEM_TYPES"]}},
@@ -26776,7 +24392,7 @@
       {"direction":"client_to_server","header":1465,"sourceClass":"class_3158","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/inventory/trading/class_3158.as","sourceSha256":"0e8a27b60bb6c1497211f01d68ff337efadc4c9f93de94998d4eb6574956c2dd","mapLine":718,"reportedName":"AddItemToTrade","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["TradingOfferItemEvent"],"typescript":["TRADE_ITEM"]}},
       {"direction":"client_to_server","header":1470,"sourceClass":"class_3388","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/userdefinedroomevents/wiredmenu/class_3388.as","sourceSha256":"261046e2b2641576288e3e90f3567afa5c3f73fde7a11ecf13000e9357dffb64","mapLine":719,"reportedName":"WiredUpdateRoom","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredRoomUpdateEvent"],"typescript":["WIRED_ROOM_UPDATE"]}},
       {"direction":"client_to_server","header":1471,"sourceClass":"class_2391","sourcePath":"decompiled/scripts/package_97/class_2391.as","sourceSha256":"60e55a6185769030ce63103c8afb7c201dfd1567add9d82292be31d60cf26e47","mapLine":720,"reportedName":"DropCarryItem","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["DropHandItemEvent"],"typescript":["UNIT_DROP_HAND_ITEM"]}},
-      {"direction":"client_to_server","header":1472,"sourceClass":"class_2304","sourcePath":"decompiled/scripts/package_31/class_2304.as","sourceSha256":"41b56583c297d1db856a3c7d7145344c6eaa3e0b4b9b496ae45dea117d8b6dab","mapLine":721,"reportedName":"IncomeRewardClaim","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"client_to_server","header":1472,"sourceClass":"class_2304","sourcePath":"decompiled/scripts/package_31/class_2304.as","sourceSha256":"41b56583c297d1db856a3c7d7145344c6eaa3e0b4b9b496ae45dea117d8b6dab","mapLine":721,"reportedName":"IncomeRewardClaim","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardClaimEvent"],"typescript":["INCOME_REWARD_CLAIM"]}},
       {"direction":"client_to_server","header":1486,"sourceClass":"class_2881","sourcePath":"decompiled/scripts/package_100/class_2881.as","sourceSha256":"a4f0544d20f7b4f36bb6065a0cfe6232446c84c339ee54e2ef106d11210c2873","mapLine":722,"reportedName":"SetMannequinName","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SetMannequinNameEvent"],"typescript":["MANNEQUIN_SAVE_NAME"]}},
       {"direction":"client_to_server","header":1490,"sourceClass":"class_2654","sourcePath":"decompiled/scripts/package_16/class_2654.as","sourceSha256":"e360492b1733ced21e40cf5ab6d5b6719ab3b7c55a75ab7fb3c64b8b14f79b11","mapLine":723,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":1491,"sourceClass":"class_1922","sourcePath":"decompiled/scripts/package_31/class_1922.as","sourceSha256":"b82de6d90e325088d292e95a8b5c94ed4e6639439d9732a74e9b0aaf199972c8","mapLine":724,"reportedName":"CreditVaultStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
@@ -26899,7 +24515,7 @@
       {"direction":"client_to_server","header":2322,"sourceClass":"class_3152","sourcePath":"decompiled/scripts/package_103/class_3152.as","sourceSha256":"de04fc786938103532686362744cc75dadf88c08cdcc224621f39fba6193bdd4","mapLine":859,"reportedName":"PostMessage","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["PostGroupContentEvent"],"typescript":["FORUM_POST_MESSAGE"]}},
       {"direction":"client_to_server","header":2324,"sourceClass":"ClickFurniMessageComposer","sourcePath":"decompiled/scripts/package_66/ClickFurniMessageComposer.as","sourceSha256":"190c0f339cef271bf7d488000d8c35e457a4b8951e7c5321162a06a838f84f62","mapLine":860,"reportedName":"ClickFurni","namingSource":"Sulek","canonicalName":"ClickFurni","canonicalStatus":"semantic-verified","localBindings":{"csharp":["ClickFurniEvent"],"typescript":["CLICK_FURNI"]}},
       {"direction":"client_to_server","header":2325,"sourceClass":"class_3296","sourcePath":"decompiled/scripts/package_3/class_3296.as","sourceSha256":"5daf1652620c20e0a8d841c080ef8a5d8015179d54821a932d9ec50a036a7ea1","mapLine":861,"reportedName":"CompleteDiffieHandshake","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["CompleteDiffieHandshakeEvent"],"typescript":["HANDSHAKE_COMPLETE_DIFFIE"]}},
-      {"direction":"client_to_server","header":2336,"sourceClass":"class_3159","sourcePath":"decompiled/scripts/package_66/class_3159.as","sourceSha256":"7d90bea238fe59ba8a331cf13a4ee3a2ecb8354fd74f27d10c366395489dd6cf","mapLine":862,"reportedName":"MountPet","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RideHorseEvent"],"typescript":["PET_RIDE","PET_MOUNT"]}},
+      {"direction":"client_to_server","header":2336,"sourceClass":"class_3159","sourcePath":"decompiled/scripts/package_66/class_3159.as","sourceSha256":"7d90bea238fe59ba8a331cf13a4ee3a2ecb8354fd74f27d10c366395489dd6cf","mapLine":862,"reportedName":"MountPet","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RideHorseEvent"],"typescript":["PET_MOUNT"]}},
       {"direction":"client_to_server","header":2341,"sourceClass":"class_3904","sourcePath":"decompiled/scripts/package_173/class_3904.as","sourceSha256":"d49d903f8568d1c3f640413ecda85249a28de6564f415fa93cb73b5a3b49f577","mapLine":863,"reportedName":"SelectInitialRoom","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":2342,"sourceClass":"class_3410","sourcePath":"decompiled/scripts/package_188/class_3410.as","sourceSha256":"2bf5cffcba584472f760027b78dcb0b2d1ff23ff971b105e3d14f3b8cf2f22c2","mapLine":864,"reportedName":"WiredTradeConfirm","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["WiredChestAcceptEvent"],"typescript":["WIRED_TRADE_ACCEPT"]}},
       {"direction":"client_to_server","header":2344,"sourceClass":"GetSnowWarGameTokensOfferComposer","sourcePath":"decompiled/scripts/package_16/GetSnowWarGameTokensOfferComposer.as","sourceSha256":"23701499c23fcdb1f4334ca1bcc964a28480b126ffad355ebfea959e7b8d891b","mapLine":865,"reportedName":"GetSnowWarGameTokensOffer","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetSnowWarGameTokensOfferEvent"],"typescript":["GET_SNOWWAR_GAME_TOKENS_OFFER"]}},
@@ -26916,7 +24532,7 @@
       {"direction":"client_to_server","header":2406,"sourceClass":"class_2800","sourcePath":"decompiled/scripts/package_25/class_2800.as","sourceSha256":"c02d148681139aebe501c17723e06e02ef2128883301aff7e18a914af3f379bf","mapLine":877,"reportedName":"UnblockGroupMember","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GROUP_UNBLOCK_MEMBER"]}},
       {"direction":"client_to_server","header":2411,"sourceClass":"class_3527","sourcePath":"decompiled/scripts/package_25/class_3527.as","sourceSha256":"833ee4f02ca4934e6da165dad06e6d306875c51eb7e1675c44bd91bb788c925a","mapLine":878,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":2414,"sourceClass":"class_3175","sourcePath":"decompiled/scripts/package_26/class_3175.as","sourceSha256":"fbe5761214f204fde538e817b0372bfd28dfa6dbd83ab9802990b29252e07b8f","mapLine":879,"reportedName":"GetUserFlatCats","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetUserFlatCatsEvent"],"typescript":["GET_USER_FLAT_CATS"]}},
-      {"direction":"client_to_server","header":2420,"sourceClass":"class_2375","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/landingview/class_2375.as","sourceSha256":"c736631050ee3c24935a789dbcc5b0d2152e7c652d017aec202401edd4e57dc8","mapLine":880,"reportedName":"GetPromoArticles","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetPromoArticlesEvent"],"typescript":["DESKTOP_NEWS","GET_PROMO_ARTICLES"]}},
+      {"direction":"client_to_server","header":2420,"sourceClass":"class_2375","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/landingview/class_2375.as","sourceSha256":"c736631050ee3c24935a789dbcc5b0d2152e7c652d017aec202401edd4e57dc8","mapLine":880,"reportedName":"GetPromoArticles","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetPromoArticlesEvent"],"typescript":["GET_PROMO_ARTICLES"]}},
       {"direction":"client_to_server","header":2421,"sourceClass":"class_2076","sourcePath":"decompiled/scripts/package_3/class_2076.as","sourceSha256":"c727931bc5e01f0d762149626d71b94cd2766a96c3617b06643ced6be3665255","mapLine":881,"reportedName":"SSOTicket","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["SSOTicketEvent"],"typescript":["SECURITY_TICKET"]}},
       {"direction":"client_to_server","header":2432,"sourceClass":"class_3581","sourcePath":"decompiled/scripts/package_63/class_3581.as","sourceSha256":"d19c6a52c5d3b84532da95e76f853989f4ff6a1ad83e35245e2c6da66fc61535","mapLine":882,"reportedName":"Game2LeaveGame","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["Game2LeaveLobbyEvent"],"typescript":["GAME2LEAVELOBBYMESSAGE"]}},
       {"direction":"client_to_server","header":2435,"sourceClass":"class_2676","sourcePath":"decompiled/scripts/package_155/class_2676.as","sourceSha256":"d37f65ea9c185b581745fd090f85a7562c067d0917f4fcdd20b280e92eb7a951","mapLine":883,"reportedName":"AddNftToTrade","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
@@ -26930,7 +24546,7 @@
       {"direction":"client_to_server","header":2488,"sourceClass":"class_2612","sourcePath":"decompiled/scripts/package_37/class_2612.as","sourceSha256":"a993c86e4b8cc7c8a214ecd015a74646ffa3bf43108d1259639f5ec52de19567","mapLine":891,"reportedName":"GetQuizQuestions","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetQuizQuestionsEvent"],"typescript":["GET_QUIZ_QUESTIONS"]}},
       {"direction":"client_to_server","header":2497,"sourceClass":"GetWeeklyGameRewardWinnersComposer","sourcePath":"decompiled/scripts/package_90/GetWeeklyGameRewardWinnersComposer.as","sourceSha256":"df50b3a6659f54160a651dc283760d75872c64858bc9c6336770a5157ae3d04d","mapLine":893,"reportedName":null,"namingSource":null,"canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":2498,"sourceClass":"class_1865","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/quest/class_1865.as","sourceSha256":"14f83c9f246e2ecd3d7f56f2b36d0ed9876188bc7f010717760cce4802bf4a05","mapLine":894,"reportedName":"ActivateQuest","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["ACTIVATE_QUEST"]}},
-      {"direction":"client_to_server","header":2513,"sourceClass":"class_3443","sourcePath":"decompiled/scripts/package_25/class_3443.as","sourceSha256":"19e4e408fe64464d51f88d192edeebffe4ba4c48c671542e196cbba31fa57be0","mapLine":895,"reportedName":"GetExtendedProfileByName","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetForumUserProfileEvent"],"typescript":["USER_PROFILE_BY_NAME"]}},
+      {"direction":"client_to_server","header":2513,"sourceClass":"class_3443","sourcePath":"decompiled/scripts/package_25/class_3443.as","sourceSha256":"19e4e408fe64464d51f88d192edeebffe4ba4c48c671542e196cbba31fa57be0","mapLine":895,"reportedName":"GetExtendedProfileByName","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["USER_PROFILE_BY_NAME"]}},
       {"direction":"client_to_server","header":2522,"sourceClass":"class_2356","sourcePath":"decompiled/scripts/package_83/class_2356.as","sourceSha256":"c579246c981a057be6824a0eddd792194b779369a9d19a52b40e4dcbde711d81","mapLine":896,"reportedName":"GetCraftingRecipesAvailable","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["GetCraftingRecipesAvailableEvent"],"typescript":["GET_CRAFTING_RECIPES_AVAILABLE"]}},
       {"direction":"client_to_server","header":2523,"sourceClass":"class_3765","sourcePath":"decompiled/scripts/package_207/class_3765.as","sourceSha256":"b9eb40239d5e41861c0719b9d0a0c3c77ee6e7177ca72c50a3bb62dd19b17b86","mapLine":897,"reportedName":"SaveRaidProtectionSettings","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":2529,"sourceClass":"class_2624","sourcePath":"decompiled/scripts/package_147/class_2624.as","sourceSha256":"3a2921d14c71a1c00ff6289fcf74d46f8d6582cc47a7f025f9508dbdf0f124f1","mapLine":898,"reportedName":"GetIsUserPartOfCompetition","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GET_IS_USER_PART_OF_COMPETITION"]}},
@@ -27121,7 +24737,7 @@
       {"direction":"client_to_server","header":3706,"sourceClass":"class_2734","sourcePath":"decompiled/scripts/package_66/class_2734.as","sourceSha256":"bd4cf1e629f15d484834a4fe6d78375d6ec22a3b2927e4a9616728981d63d313","mapLine":1105,"reportedName":"MoveEntityInFlat","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["MoveEntityInFlatEvent"],"typescript":["MOVE_ENTITY_IN_FLAT"]}},
       {"direction":"client_to_server","header":3709,"sourceClass":"class_3859","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/inventory/trading/class_3859.as","sourceSha256":"70e7c6d23e204bd1f34db6525867d9a82dc93e7d102c36b7e553e512ee85fdce","mapLine":1106,"reportedName":"ConfirmDeclineTrading","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["TradingCancelConfirmEvent"],"typescript":["TRADE_CANCEL"]}},
       {"direction":"client_to_server","header":3721,"sourceClass":"class_3446","sourcePath":"decompiled/scripts/com/sulake/habbo/communication/messages/outgoing/quest/class_3446.as","sourceSha256":"d9fcdf70ea3730e2a6b4ee8d9cb6b68f3aa94631350abfbe5012aae89c8cd2f5","mapLine":1107,"reportedName":"GetDailyQuest","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GET_DAILY_QUEST"]}},
-      {"direction":"client_to_server","header":3726,"sourceClass":"class_1895","sourcePath":"decompiled/scripts/package_31/class_1895.as","sourceSha256":"f6b045ee083fe68cfb81f8161e781e5c4e193f13f754cae368752289e4157ba3","mapLine":1108,"reportedName":"IncomeRewardStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
+      {"direction":"client_to_server","header":3726,"sourceClass":"class_1895","sourcePath":"decompiled/scripts/package_31/class_1895.as","sourceSha256":"f6b045ee083fe68cfb81f8161e781e5c4e193f13f754cae368752289e4157ba3","mapLine":1108,"reportedName":"IncomeRewardStatus","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["IncomeRewardStatusEvent"],"typescript":["INCOME_REWARD_STATUS"]}},
       {"direction":"client_to_server","header":3727,"sourceClass":"class_3219","sourcePath":"decompiled/scripts/package_37/class_3219.as","sourceSha256":"5e3c25e0d6d54d6d0bed2171bae60214af21e8bd45c090cbb4910f550c2c2f24","mapLine":1109,"reportedName":"GuideSessionInviteRequester","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":["GUIDE_SESSION_INVITE_REQUESTER"]}},
       {"direction":"client_to_server","header":3732,"sourceClass":"class_2636","sourcePath":"decompiled/scripts/package_66/class_2636.as","sourceSha256":"2d7b8694dbda0f0fbf081b9bb94d39e2d6646bf0c715d8b4bc07bc8f92c2d43e","mapLine":1110,"reportedName":"GiveSupplementToPet","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":[],"typescript":[]}},
       {"direction":"client_to_server","header":3739,"sourceClass":"class_1956","sourcePath":"decompiled/scripts/package_40/class_1956.as","sourceSha256":"164f1a39047a512835e8c9484827ada73cd2ba665d1234f30d8b59a8114a9bd5","mapLine":1111,"reportedName":"RespectPet","namingSource":"Sulek","canonicalName":null,"canonicalStatus":"unknown","localBindings":{"csharp":["RespectPetEvent"],"typescript":["PET_RESPECT"]}},

@@ -7,6 +7,7 @@ export class VoltSettingsEvent extends VoltEvent
     private _volumeSystem: number;
     private _volumeFurni: number;
     private _volumeTrax: number;
+    private _volumeWired: number = -1;
     private _oldChat: boolean;
     private _roomInvites: boolean;
     private _cameraFollow: boolean;
@@ -29,6 +30,7 @@ export class VoltSettingsEvent extends VoltEvent
         clone._volumeSystem = this._volumeSystem;
         clone._volumeFurni = this._volumeFurni;
         clone._volumeTrax = this._volumeTrax;
+        clone._volumeWired = this._volumeWired;
         clone._oldChat = this._oldChat;
         clone._roomInvites = this._roomInvites;
         clone._cameraFollow = this._cameraFollow;
@@ -70,6 +72,17 @@ export class VoltSettingsEvent extends VoltEvent
     public set volumeTrax(volume: number)
     {
         this._volumeTrax = volume;
+    }
+
+    /** -1 when the server sent no Wired volume. */
+    public get volumeWired(): number
+    {
+        return this._volumeWired;
+    }
+
+    public set volumeWired(volume: number)
+    {
+        this._volumeWired = volume;
     }
 
     public get oldChat(): boolean

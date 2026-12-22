@@ -6,7 +6,8 @@ import { BadgeImageReadyEvent, GetEventDispatcher, VoltToolbarAnimateIconEvent, 
 import { GetRoomSessionManager, GetSessionDataManager } from '@volt/session';
 import { GetRenderer, GetTexturePool, GetTickerTime, VoltLogger, NumberBank, TextureUtils, Vector3d } from '@volt/utils';
 import { WebGLRenderer, Container, Matrix, Point, PointData, Rectangle, RenderTexture, Sprite, Texture, Ticker } from 'pixi.js';
-import { DEFAULT_WIRED_CLICK_SETTINGS, normalizeWiredClickSettings, WiredClickSettings } from './utils/WiredClickSettings';
+import { DEFAULT_WIRED_CLICK_SETTINGS, normalizeWiredClickSettings, WIRED_CLICK_FURNI_PASS_THROUGH, WIRED_CLICK_USER_PASS_THROUGH, WiredClickSettings } from './utils/WiredClickSettings';
+import { CINEMATIC_CAMERA_FREE, CinematicCameraController, ICinematicCameraHost, ICinematicCameraState, ICinematicOperation } from './cinematic';
 import { GetRoomContentLoader } from './GetRoomContentLoader';
 import { GetRoomManager } from './GetRoomManager';
 import { GetRoomMessageHandler } from './GetRoomMessageHandler';
@@ -18,7 +19,7 @@ import { RoomObjectEventHandler } from './RoomObjectEventHandler';
 import { buildRoomObjectImageKey, DisposableTexture, RoomObjectImageCache, SharedImageResult } from './RoomObjectImageCache';
 import { RoomVariableEnum } from './RoomVariableEnum';
 import { ObjectAvatarCarryObjectUpdateMessage, ObjectAvatarChatUpdateMessage, ObjectAvatarDanceUpdateMessage, ObjectAvatarEffectUpdateMessage, ObjectAvatarExperienceUpdateMessage, ObjectAvatarExpressionUpdateMessage, ObjectAvatarFigureUpdateMessage, ObjectAvatarFlatControlUpdateMessage, ObjectAvatarGestureUpdateMessage, ObjectAvatarGuideStatusUpdateMessage, ObjectAvatarHabbiconUpdateMessage, ObjectAvatarMutedUpdateMessage, ObjectAvatarOwnMessage, ObjectAvatarPetGestureUpdateMessage, ObjectAvatarPlayerValueUpdateMessage, ObjectAvatarPlayingGameUpdateMessage, ObjectAvatarPostureUpdateMessage, ObjectAvatarSignUpdateMessage, ObjectAvatarSleepUpdateMessage, ObjectAvatarTypingUpdateMessage, ObjectAvatarUpdateMessage, ObjectAvatarUseObjectUpdateMessage, ObjectDataUpdateMessage, ObjectGroupBadgeUpdateMessage, ObjectHeightUpdateMessage, ObjectItemDataUpdateMessage, ObjectModelDataUpdateMessage, ObjectMoveUpdateMessage, ObjectRoomColorUpdateMessage, ObjectRoomFloorHoleUpdateMessage, ObjectRoomMaskUpdateMessage, ObjectRoomPlanePropertyUpdateMessage, ObjectRoomPlaneVisibilityUpdateMessage, ObjectRoomUpdateMessage, ObjectStateUpdateMessage, RoomObjectUpdateMessage } from './messages';
-import { CompanionAssetLibrary, CompanionEffects, CompanionLogic, RoomLogic, RoomMapData, RoomPlane, RoomVisualization } from './object';
+import { AvatarVisualization, CompanionAssetLibrary, CompanionEffects, CompanionLogic, RoomLogic, RoomMapData, RoomPlane, RoomVisualization } from './object';
 import { RoomRenderer } from './renderer';
 import { RoomAreaSelectionManager, RoomCamera, RoomData, RoomEnterEffect, RoomFurnitureData, RoomGeometry, RoomInstanceData, RoomObjectBadgeImageAssetListener } from './utils';
 
@@ -68,6 +69,10 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
     private _moveBlocked: boolean = false;
     private _tileClickHandler: ((roomId: number, x: number, y: number) => boolean) | null = null;
     private _wiredClickSettings: WiredClickSettings = DEFAULT_WIRED_CLICK_SETTINGS;
+    private _cinematicCameras: Map<number, CinematicCameraController> = new Map();
+    private _cinematicControl: Map<number, ICinematicCameraState> = new Map();
+    private _pendingCinematicOperations: Map<number, ICinematicOperation[]> = new Map();
+    private _cinematicHost: ICinematicCameraHost = null;
     private _roomDraggingAlwaysCenters: boolean = false;
     private _roomAllowsDragging: boolean = true;
     private _initializedCameraCanvases = new WeakSet<IRoomRenderingCanvas>();
@@ -170,12 +175,115 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
     public get wiredClickUserOption(): number
     {
+        if(this._cinematicControl.get(this._activeRoomId)?.allowClickUsers === false) return WIRED_CLICK_USER_PASS_THROUGH;
+
         return this._wiredClickSettings.userOption;
     }
 
     public get wiredClickFurniOption(): number
     {
+        if(this._cinematicControl.get(this._activeRoomId)?.allowClickFurni === false) return WIRED_CLICK_FURNI_PASS_THROUGH;
+
         return this._wiredClickSettings.furniOption;
+    }
+
+    /** Runs the operations of a cinematic Wired packet; they wait until the room canvas exists. */
+    public applyCinematicOperations(roomId: number, operations: readonly ICinematicOperation[]): void
+    {
+        if(!GetRoomSessionManager().getSession(roomId)) return;
+
+        if(!this.getRoomInstanceRenderingCanvas(roomId, 1))
+        {
+            const pending = this._pendingCinematicOperations.get(roomId) ?? [];
+
+            pending.push(...operations);
+            this._pendingCinematicOperations.set(roomId, pending);
+
+            return;
+        }
+
+        const camera = this.getCinematicCamera(roomId);
+
+        for(const operation of operations) camera.applyOperation(operation);
+    }
+
+    public getCinematicCameraState(roomId: number = this._activeRoomId): ICinematicCameraState
+    {
+        return this._cinematicCameras.get(roomId)?.state ?? CINEMATIC_CAMERA_FREE;
+    }
+
+    /** Height share of each letterbox bar, 0 to 1. */
+    public getCinematicLetterbox(roomId: number = this._activeRoomId): number
+    {
+        return this._cinematicCameras.get(roomId)?.letterbox ?? 0;
+    }
+
+    /** True while a Wired camera holds the room camera, including the zoom back after it ends. */
+    public isCinematicCameraControlled(roomId: number = this._activeRoomId): boolean
+    {
+        return this._cinematicControl.has(roomId);
+    }
+
+    /** Call before a zoom by hand: false when the Wired camera does not allow it. */
+    public prepareCinematicManualZoom(roomId: number = this._activeRoomId): boolean
+    {
+        return this._cinematicCameras.get(roomId)?.prepareManualZoom() ?? true;
+    }
+
+    private getCinematicCamera(roomId: number): CinematicCameraController
+    {
+        let camera = this._cinematicCameras.get(roomId);
+
+        if(!camera)
+        {
+            camera = new CinematicCameraController(roomId, this.cinematicHost);
+            this._cinematicCameras.set(roomId, camera);
+        }
+
+        return camera;
+    }
+
+    private get cinematicHost(): ICinematicCameraHost
+    {
+        if(this._cinematicHost) return this._cinematicHost;
+
+        this._cinematicHost = {
+            getCanvas: roomId => this.getRoomInstanceRenderingCanvas(roomId, 1),
+            setCanvasScale: (roomId, scale) => this.setRoomInstanceRenderingCanvasScale(roomId, 1, scale, null, null, false, true),
+            getObjectScreenLocation: (roomId, objectId, category) => this.getRoomObjectScreenLocation(roomId, objectId, category, 1),
+            getObjectCenterOffset: (roomId, objectId, category, figureBounds) =>
+            {
+                const visualization = this.getRoomObject(roomId, objectId, category)?.visualization;
+                const rectangle = (figureBounds && (visualization instanceof AvatarVisualization)) ? visualization.figureBounds : visualization?.getBoundingRectangle(true);
+
+                if(!rectangle || (rectangle.width <= 0) || (rectangle.height <= 0)) return null;
+
+                return new Point(rectangle.x + rectangle.width / 2, rectangle.y + rectangle.height / 2);
+            },
+            getBackgroundColor: roomId => this.getRoomInstance(roomId)?.model.getValue<number>(RoomVariableEnum.BACKGROUND_COLOR) ?? 0,
+            getObjectInstanceId: (roomId, objectId, category) => this.getRoomObject(roomId, objectId, category)?.instanceId ?? -1,
+            getObjectIds: (roomId, category) => (this.getRoomObjects(roomId, category) ?? []).map(object => ({ objectId: object.id, instanceId: object.instanceId })),
+            setControl: (roomId, engineControlled, state) =>
+            {
+                if(engineControlled) this._cinematicControl.set(roomId, state);
+                else this._cinematicControl.delete(roomId);
+            }
+        };
+
+        return this._cinematicHost;
+    }
+
+    private updateCinematicCameras(deltaTime: number): void
+    {
+        for(const [ roomId, operations ] of this._pendingCinematicOperations)
+        {
+            if(!this.getRoomInstanceRenderingCanvas(roomId, 1)) continue;
+
+            this._pendingCinematicOperations.delete(roomId);
+            this.applyCinematicOperations(roomId, operations);
+        }
+
+        for(const camera of this._cinematicCameras.values()) camera.update(deltaTime);
     }
 
     public destroyRoom(roomId: number): void
@@ -208,6 +316,10 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
     public removeRoomInstance(roomId: number): void
     {
+        this._cinematicCameras.get(roomId)?.dispose();
+        this._cinematicCameras.delete(roomId);
+        this._cinematicControl.delete(roomId);
+        this._pendingCinematicOperations.delete(roomId);
         this._furnitureMetadata?.delete(roomId);
         this._roomsWithInitializedObjects.delete(roomId);
         this._initializedRooms.delete(roomId);
@@ -463,7 +575,7 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
     public setRoomInstanceRenderingCanvasScale(roomId: number, canvasId: number, level: number, point: PointData = null, offsetPoint: PointData = null, isFlipForced: boolean = false, isAnimated: boolean = false): void
     {
-        if(!GetConfiguration().getValue('room.zoom.enabled', true)) return;
+        if(!GetConfiguration().getValue('room.zoom.enabled', true) && !this._cinematicControl.has(roomId)) return;
 
         // Discrete zoom levels are snapped; an animation frame passes its
         // fractional scale through untouched.
@@ -946,6 +1058,31 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         return (roomInstance.model.getValue<number>(RoomVariableEnum.CHOOSER_DISABLED) > 0);
     }
 
+    /** ConfigurationItemStates `cameraDisabled`: the photo camera is blocked in the room; the Wired camera is not. */
+    public setCameraDisabled(roomId: number, disabled: boolean): void
+    {
+        const roomInstance = this.getRoomInstance(roomId);
+
+        if(!roomInstance) return;
+
+        roomInstance.model.setValue(RoomVariableEnum.CAMERA_DISABLED, (disabled ? 1 : 0));
+    }
+
+    /** The colour drawn behind the room, shown through the blur of the Wired camera. */
+    public setRoomBackgroundColor(roomId: number, color: number): void
+    {
+        this.getRoomInstance(roomId)?.model.setValue(RoomVariableEnum.BACKGROUND_COLOR, color);
+    }
+
+    public get activeRoomHasCameraDisabled(): boolean
+    {
+        const roomInstance = this.getRoomInstance(this._activeRoomId);
+
+        if(!roomInstance) return false;
+
+        return (roomInstance.model.getValue<number>(RoomVariableEnum.CAMERA_DISABLED) > 0);
+    }
+
     /** AIR `setHanditemControlBlocked`: ConfigurationItemStates hides the pass and drop hand item buttons. */
     public setHanditemControlBlocked(roomId: number, blocked: boolean): void
     {
@@ -1005,7 +1142,11 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
         GetTexturePool().flushReleased();
 
+        this.updateCinematicCameras(ticker.deltaMS);
+
         this._roomManager.update(time, update);
+
+        for(const camera of this._cinematicCameras.values()) camera.render();
 
         this.reportInitializedRooms();
 
@@ -1303,7 +1444,7 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
             const camera = instanceData.roomCamera;
 
-            if(!camera) continue;
+            if(!camera || this._cinematicControl.has(instanceData.roomId)) continue;
 
             let location: IVector3D = null;
 
@@ -2287,6 +2428,8 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         instance.removeRoomObject(objectId, category);
         this.pruneBadgeImageListeners();
 
+        this._cinematicCameras.get(roomId)?.onObjectRemoved(objectId, category);
+
         if(GetEventDispatcher()) GetEventDispatcher().dispatchEvent(new RoomEngineObjectEvent(RoomEngineObjectEvent.REMOVED, roomId, objectId, category));
     }
 
@@ -3039,6 +3182,8 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
     {
         if(!GetConfiguration().getValue('room.zoom.enabled', true)) return;
 
+        if(!this.prepareCinematicManualZoom(this._activeRoomId)) return;
+
         const geometry = this.getRoomInstanceGeometry(this._activeRoomId, canvasId);
         const geometryRatio = (geometry && (geometry.scale > 0)) ? (geometry.scale / RoomGeometry.SCALE_ZOOMED_IN) : 1;
         const scale = (canvas.scale * geometryRatio);
@@ -3051,6 +3196,14 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
     private handleRoomDragging(canvas: IRoomRenderingCanvas, x: number, y: number, type: string, altKey: boolean, ctrlKey: boolean, shiftKey: boolean): boolean
     {
         if(this._roomObjectEventHandler.getGameInputHandler(this._activeRoomId)) return false;
+
+        if(this._cinematicControl.has(this._activeRoomId))
+        {
+            this._activeRoomIsDragged = false;
+            this._activeRoomWasDragged = false;
+
+            return false;
+        }
 
         const selectedData = this.getSelectedRoomObjectData(this._activeRoomId);
 
@@ -3288,17 +3441,16 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
     public getRoomObjectScreenLocation(roomId: number, objectId: number, objectType: number, canvasId: number = -1): Point
     {
-        if(canvasId == -1) canvasId = this._activeRoomActiveCanvas;
-
-        const geometry = this.getRoomInstanceGeometry(roomId, canvasId);
-
-        if(!geometry) return null;
-
         const roomObject = this.getRoomObject(roomId, objectId, objectType);
 
-        if(!roomObject) return null;
+        return roomObject ? this.getRoomLocationScreenPoint(roomId, roomObject.getLocation(), canvasId) : null;
+    }
 
-        const screenPoint = geometry.getScreenPoint(roomObject.getLocation());
+    public getRoomLocationScreenPoint(roomId: number, location: IVector3D, canvasId: number = -1): Point
+    {
+        if(canvasId == -1) canvasId = this._activeRoomActiveCanvas;
+
+        const screenPoint = this.getRoomInstanceGeometry(roomId, canvasId)?.getScreenPoint(location);
 
         if(!screenPoint) return null;
 
@@ -3316,9 +3468,6 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
         screenPoint.x += ((canvasWidth / 2) + renderingCanvas.screenOffsetX);
         screenPoint.y += ((canvasHeight / 2) + renderingCanvas.screenOffsetY);
-
-        screenPoint.x = Math.round(screenPoint.x);
-        screenPoint.y = Math.round(screenPoint.y);
 
         return screenPoint;
     }
@@ -4286,6 +4435,8 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
 
     public get moveBlocked(): boolean
     {
+        if(this._cinematicControl.get(this._activeRoomId)?.allowWalk === false) return true;
+
         return this._moveBlocked;
     }
 

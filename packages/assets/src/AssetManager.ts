@@ -233,7 +233,12 @@ export class AssetManager implements IAssetManager
                             return pinPixelArtSampling(resource.texture);
                         });
 
-                    await this.processAsset(bundle.texture, bundle.jsonFile);
+                    const data = bundle.jsonFile as IAssetData;
+
+                    // Some of Habbo's own bundles leave the name out. The file name is the library name.
+                    if(data && !data.name) data.name = bundleNameFromUrl(url);
+
+                    await this.processAsset(bundle.texture, data);
 
                     const retainedResource = decodedResources.pop();
 
@@ -398,7 +403,7 @@ export class AssetManager implements IAssetManager
             const imageUrl = ((mod as { default?: string }).default ?? mod) as string;
             const rawName = imageNameFromPath(path);
             const resource = await this._dependencies.loadImageResource({ source: imageUrl, allowAnimation: false });
-            const texture = resource.texture;
+            const texture = pinPixelArtSampling(resource.texture);
 
             if(!texture)
             {
@@ -493,7 +498,7 @@ export class AssetManager implements IAssetManager
             const imageUrl = ((mod as { default?: string }).default ?? mod) as string;
             const rawName = imageNameFromPath(path);
             const resource = await this._dependencies.loadImageResource({ source: imageUrl, allowAnimation: false });
-            const texture = resource.texture;
+            const texture = pinPixelArtSampling(resource.texture);
 
             if(!texture)
             {
@@ -550,6 +555,13 @@ const imageNameFromPath = (path: string): string =>
     const fileName = path.split('/').pop() ?? path;
 
     return fileName.replace(/\.(?:png|jpe?g|gif|webp|avif|svg|bmp)$/i, '');
+};
+
+const bundleNameFromUrl = (url: string): string =>
+{
+    const fileName = url.split(/[?#]/)[0].split('/').pop();
+
+    return fileName.replace(/\.[^.]+$/, '');
 };
 
 const errorMessage = (error: unknown): string => error instanceof Error ? error.message : String(error);

@@ -21,8 +21,6 @@ export * from './GuideSessionRequesterRoomMessageEvent';
 export * from './GuideSessionStartedMessageEvent';
 export * from './GuideTicketCreationResultMessageEvent';
 export * from './GuideTicketResolutionMessageEvent';
-export * from './HotelMergeNameChangeEvent';
 export * from './IssueCloseNotificationMessageEvent';
 export * from './QuizDataMessageEvent';
 export * from './QuizResultsMessageEvent';
-export * from './MyReportsStatusMessageEvent';

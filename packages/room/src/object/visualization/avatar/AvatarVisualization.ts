@@ -1,8 +1,8 @@
 import { AlphaTolerance, AvatarAction, AvatarGuideStatus, AvatarScaleType, AvatarSetType, IAdvancedMap, IAvatarEffectListener, IAvatarImage, IAvatarImageListener, IGraphicAsset, IObjectVisualizationData, IRoomGeometry, IRoomObject, IRoomObjectModel, IRoomObjectSprite, IRoomObjectVariableFxPile, IRoomObjectVariableFxPileHolder, RoomObjectSpriteType, RoomObjectVariable } from '@volt/api';
 import { GetAssetManager } from '@volt/assets';
 import { GetAvatarRenderManager, IsAvatarBadgeEffect } from '@volt/avatar';
-import { AdvancedMap } from '@volt/utils';
-import { Filter, Sprite, Texture } from 'pixi.js';
+import { AdvancedMap, TextureUtils } from '@volt/utils';
+import { Filter, Rectangle, Sprite, Texture } from 'pixi.js';
 import { RoomObjectSpriteVisualization } from '../RoomObjectSpriteVisualization';
 import { usesWiredHighlightCompositeSilhouette, WiredHighlightFilterCache } from '../WiredHighlightFilters';
 import { WiredHighlightSilhouette } from '../WiredHighlightSilhouette';
@@ -121,6 +121,8 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     private _needsUpdate: boolean;
     private _geometryUpdateCounter: number;
     private _additions: Map<number, IAvatarAddition>;
+    private _figureBounds: Rectangle = null;
+    private _figureBoundsKey: string = null;
 
     constructor()
     {
@@ -1346,6 +1348,7 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
         this._cachedAvatarEffects.reset();
 
         this._avatarImage = null;
+        this._figureBounds = null;
     }
 
     private getAddition(id: number): IAvatarAddition
@@ -1543,6 +1546,87 @@ export class AvatarVisualization extends RoomObjectSpriteVisualization implement
     public get canStandUp(): boolean
     {
         return this._canStandUp;
+    }
+
+    /** The visible pixels of the plain figure (posture only: no effect, item, sign or shadow), placed like the avatar sprite. */
+    public get figureBounds(): Rectangle
+    {
+        const key = `${ this._figure }|${ this._gender }|${ this._scale }|${ this._angle }|${ this._headAngle }|${ this._posture }|${ this._postureParameter }`;
+
+        if(!this._figureBounds || (this._figureBoundsKey !== key))
+        {
+            this._figureBounds = this.readFigureBounds();
+            this._figureBoundsKey = key;
+        }
+
+        return this._figureBounds.clone();
+    }
+
+    private readFigureBounds(): Rectangle
+    {
+        if(!this._figure || !this._scale || !this._data) return new Rectangle();
+
+        // Disposed right away: a second live image of the same figure makes the main image leave the atlas.
+        const avatar = this._data.createAvatarImage(this._figure, this._scale, this._gender);
+
+        if(!avatar) return new Rectangle();
+
+        try
+        {
+            avatar.setDirectionAngle(AvatarSetType.FULL, (((this._angle - 112.5) + 360) % 360));
+            avatar.initActionAppends();
+            avatar.appendAction(AvatarAction.POSTURE, this._posture, this._postureParameter);
+            avatar.endActionAppends();
+
+            if((this._headAngle !== this._angle) && (this._posture !== AvatarAction.POSTURE_LAY)) avatar.setDirectionAngle(AvatarSetType.HEAD, (((this._headAngle - 112.5) + 360) % 360));
+
+            const texture = avatar.processAsTexture(AvatarSetType.FULL, false);
+
+            if(!texture) return new Rectangle();
+
+            const { pixels, width, height } = TextureUtils.getPixels(texture);
+            let minX = width;
+            let minY = height;
+            let maxX = -1;
+            let maxY = -1;
+
+            for(let y = 0; y < height; y++)
+            {
+                for(let x = 0; x < width; x++)
+                {
+                    if(!pixels[(((y * width) + x) * 4) + 3]) continue;
+
+                    if(x < minX) minX = x;
+                    if(x > maxX) maxX = x;
+                    if(y < minY) minY = y;
+                    if(y > maxY) maxY = y;
+                }
+            }
+
+            if(maxX < 0) return new Rectangle();
+
+            let canvasOffsets = avatar.getCanvasOffsets();
+
+            if(!canvasOffsets || (canvasOffsets.length < 3)) canvasOffsets = AvatarVisualization.DEFAULT_CANVAS_OFFSETS;
+
+            const ratio = (texture.width / width);
+            const bounds = new Rectangle((minX * ratio), (minY * ratio), (((maxX - minX) + 1) * ratio), (((maxY - minY) + 1) * ratio));
+
+            bounds.x += (canvasOffsets[0] - (texture.width / 2));
+            bounds.y += (((-(texture.height) + (this._scale / 4)) + canvasOffsets[1]) + this._postureOffset);
+
+            if(this._isLaying)
+            {
+                bounds.x += (this._layXOffset - this._layYOffset);
+                bounds.y += Math.floor((this._layXOffset + this._layYOffset) / 2);
+            }
+
+            return bounds;
+        }
+        finally
+        {
+            avatar.dispose();
+        }
     }
 
     public get habbiconFacingDirection(): number

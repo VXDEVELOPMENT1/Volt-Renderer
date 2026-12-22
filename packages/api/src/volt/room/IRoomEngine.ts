@@ -52,6 +52,7 @@ export interface IRoomEngine
     getRoomObjectCount(roomId: number, categoryId: number): number;
     getRoomObjectBoundingRectangle(roomId: number, objectId: number, category: number, canvasId: number, cropTop?: boolean): Rectangle;
     getRoomObjectScreenLocation(roomId: number, objectId: number, objectType: number, canvasId?: number): Point;
+    getRoomLocationScreenPoint(roomId: number, location: IVector3D, canvasId?: number): Point;
     setRoomObjectVariableFxPile(roomId: number, objectId: number, category: number, pile: IRoomObjectVariableFxPile | null): boolean;
     getGenericRoomObjectImage(type: string, value: string, direction: IVector3D, scale: number, listener: IGetImageListener, bgColor?: number, extras?: string, objectData?: IObjectData, state?: number, frameCount?: number, posture?: string, originalId?: number): IImageResult;
     clearRoomObjectImageCache(type?: string): void;
@@ -110,6 +111,9 @@ export interface IRoomEngine
     readonly activeRoomHasFreeFurniMovementsMode: boolean;
     /** AIR: the room's ConfigurationItemStates disable the `:chooser` user list for non-controllers. */
     readonly activeRoomHasChooserDisabled: boolean;
+    /** The room's ConfigurationItemStates block the photo camera. */
+    readonly activeRoomHasCameraDisabled: boolean;
+    setRoomBackgroundColor(roomId: number, color: number): void;
     /** AIR: the room's ConfigurationItemStates hide the pass and drop hand item buttons. */
     readonly activeRoomHasHanditemControlBlocked: boolean;
     /** AIR: the room's ConfigurationItemStates hide the sprite layers tagged `invisible`. */

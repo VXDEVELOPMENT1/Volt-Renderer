@@ -34,17 +34,13 @@ export class OutgoingHeader
     public static GET_PRODUCT_OFFER = 3515;
     public static CLIENT_LATENCY = 521;
     public static CLIENT_PONG = 3351;
-    public static CLIENT_TOOLBAR_TOGGLE = 1365;
     public static CLIENT_VARIABLES = 270;
     public static GET_CURRENT_TIMING_CODE = 3634;
-    public static DESKTOP_NEWS = 2420;
     public static DESKTOP_VIEW = 1454;
     public static GET_BUNDLE_DISCOUNT_RULESET = 171;
-    public static EVENT_TRACKER = 65429;
     public static FIND_NEW_FRIENDS = 216;
     public static FURNITURE_ALIASES = 3241;
     public static FURNITURE_FLOOR_UPDATE = 3339;
-    public static FURNITURE_FLOOR_POSITION_UPDATE = 10019;
     public static FURNITURE_MULTISTATE = 1968;
     public static FURNITURE_PICKUP = 586;
     public static FURNITURE_PLACE = 63;
@@ -53,17 +49,9 @@ export class OutgoingHeader
     public static FURNITURE_RANDOMSTATE = 65426;
     public static FURNITURE_WALL_MULTISTATE = 2789;
     public static FURNITURE_WALL_UPDATE = 3120;
-    public static GAMES_INIT = 65444;
-    public static GAMES_LIST = 65390;
-    public static ACCEPTGAMEINVITE = 65423;
-    public static GAMEUNLOADEDMESSAGE = 65436;
     public static GETGAMEACHIEVEMENTSMESSAGE = 65475;
-    public static GETGAMESTATUSMESSAGE = 65437;
-    public static GETUSERGAMEACHIEVEMENTSMESSAGE = 65421;
     public static JOINQUEUEMESSAGE = 65471;
-    public static LEAVEQUEUEMESSAGE = 65458;
     public static RESETRESOLUTIONACHIEVEMENTMESSAGE = 1596;
-    public static GETWEEKLYGAMEREWARDWINNERS = 65479;
     public static GAME2GETACCOUNTGAMESTATUSMESSAGE = 770;
     public static GAME2CHECKGAMEDIRECTORYSTATUSMESSAGE = 2715;
     public static GAME2GETTOTALGROUPLEADERBOARD = 2878;
@@ -122,8 +110,6 @@ export class OutgoingHeader
     public static ITEM_DICE_CLOSE = 3438;
     public static ITEM_DIMMER_SAVE = 2358;
     public static ITEM_DIMMER_SETTINGS = 2578;
-    public static SET_BUILD_HEIGHT = 9351;
-    public static SET_BUILD_UNDERPASS = 7022;
     // Wired chests and wired trades.
     public static CHEST_OPEN = 1749; // package_95/class_2546
     public static CHEST_CLOSE = 2809; // package_95/class_2989
@@ -142,24 +128,23 @@ export class OutgoingHeader
     // CHEST_REQUEST_LOG and WIRED_CHEST_TRANSACTION_DETAILS are Volt-only ids.
     public static WIRED_TRANSACTION_GET_ROOM_LOGS = 3061;
     public static WIRED_TRANSACTION_GET_CHEST_LOGS = 5;
-    public static CHEST_REQUEST_LOG = 9318;
     // 9330-9333 belong to the Trax editor; the chests tab continues at 9334.
-    public static WIRED_CHEST_TRANSACTION_DETAILS = 9334;
     public static ITEM_DIMMER_TOGGLE = 3844;
     public static ITEM_EXCHANGE_REDEEM = 656;
     public static ITEM_PAINT = 1020;
     public static SET_AREA_HIDE = 2837;
     public static SET_OBJECT_DATA = 3875;
     public static ITEM_STACK_HELPER = 1533;
-    public static ITEM_STACK_HELPER_ADJACENT = 65449;
+    public static ITEM_STACK_HELPER_ADJACENT = 321;
     public static ITEM_WALL_CLICK = OutgoingHeader.FURNITURE_WALL_MULTISTATE;
     public static ITEM_WALL_UPDATE = OutgoingHeader.FURNITURE_WALL_UPDATE;
     public static MARKETPLACE_CONFIG = 1836;
     public static ACCEPT_FRIEND = 875;
     public static MESSENGER_CHAT = 2883;
+    public static MESSENGER_HABBICON = 3668;
+    public static MESSENGER_HISTORY = 1163;
     public static DECLINE_FRIEND = 1938;
     public static FOLLOW_FRIEND = 2215;
-    public static MESSENGER_FRIENDS = 462;
     public static MESSENGER_INIT = 1399;
     public static MESSENGER_RELATIONSHIPS = 1727;
     public static SET_RELATIONSHIP_STATUS = 1136;
@@ -173,25 +158,23 @@ export class OutgoingHeader
     public static RENAME_FRIEND_CATEGORY = 4082;
     public static REMOVE_FRIEND_CATEGORY = 4083;
     public static MOVE_FRIEND_TO_CATEGORY = 4084;
-    public static MARK_CONSOLE_READ = 4085;
     public static CONSOLE_TYPING = 4087;
     public static PLUGIN_MESSAGE = 4090;
     public static MOD_TOOL_USER_INFO = 3793;
     public static GET_USER_FLAT_CATS = 2414;
     public static NAVIGATOR_INIT = 3326;
     public static NAVIGATOR_SEARCH = 3982;
-    public static NAVIGATOR_SEARCH_CLOSE = 65467;
-    public static NAVIGATOR_SEARCH_OPEN = 65398;
-    public static NAVIGATOR_SEARCH_SAVE = 65461;
+    public static NAVIGATOR_ADD_COLLAPSED_CATEGORY = 1694;
+    public static NAVIGATOR_REMOVE_COLLAPSED_CATEGORY = 462;
+    public static NAVIGATOR_ADD_SAVED_SEARCH = 399;
     public static GET_USER_EVENT_CATS = 818;
-    public static NAVIGATOR_SETTINGS_SAVE = 65438;
-    public static NAVIGATOR_CATEGORY_LIST_MODE = 65478;
+    public static NAVIGATOR_WINDOW_PREFERENCES = 2581;
+    public static NAVIGATOR_SEARCH_CODE_VIEW_MODE = 2238;
     public static NAVIGATOR_DELETE_SAVED_SEARCH = 1145;
     public static PET_INFO = 559;
     public static PET_PICKUP = 1893;
     public static PET_PLACE = 2664;
     public static PET_RESPECT = 3739;
-    public static PET_RIDE = 2336;
     public static PET_MOVE = 2720;
     public static PET_OPEN_PACKAGE = 1587;
     public static PET_SELECTED = 2813;
@@ -220,7 +203,7 @@ export class OutgoingHeader
     public static COMPETITION_ROOM_SEARCH = 2653;
     public static FORWARD_TO_RANDOM_PROMOTED_ROOM = 1114;
     public static FORWARD_TO_SOME_ROOM = 3059;
-    public static GET_CATEGORIES_WITH_USER_COUNT = 65424;
+    public static GET_CATEGORIES_WITH_USER_COUNT = 2675;
     public static GET_GUEST_ROOM = 3474;
     public static GET_OFFICIAL_ROOMS = 387;
     public static GET_POPULAR_ROOM_TAGS = 3602;
@@ -241,7 +224,6 @@ export class OutgoingHeader
     public static ROOMS_WHERE_MY_FRIENDS_ARE = 995;
     public static ROOMS_WITH_HIGHEST_SCORE_SEARCH = 918;
     public static SET_ROOM_SESSION_TAGS = 502;
-    public static UPDATE_ROOM_THUMBNAIL = 65454;
     public static ROOM_KICK = 716;
     public static ROOM_LIKE = 1820;
     public static ROOM_MODEL = 65460;
@@ -343,9 +325,6 @@ export class OutgoingHeader
     public static WIRED_USER_VARIABLES_REQUEST = 10024;
     public static WIRED_USER_VARIABLE_UPDATE = 10025;
     public static WIRED_USER_VARIABLE_MANAGE = 10026;
-    public static WIRED_USER_INSPECT_MOVE = 10027;
-    public static WIRED_FURNI_RUNTIME_STATE_REQUEST = 10028;
-    public static WIRED_FEATURE_CAPABILITIES = 10029;
     public static WIRED_ARRAY_INSPECTION_REQUEST = 10034;
     public static WIRED_ARRAY_INSPECTION_UPDATE = 10035;
     // AIR 13 wired leftovers, all on their official ids.
@@ -371,7 +350,6 @@ export class OutgoingHeader
     public static MANNEQUIN_SAVE_LOOK = 3539;
     public static PRESENT_OPEN_PRESENT = 3466;
     public static CATALOG_SELECT_VIP_GIFT = 1146;
-    public static USER_IGNORE_ID = 65433;
     public static USER_IGNORE = 1042;
     public static USER_UNIGNORE = 3878;
     public static MODTOOL_REQUEST_ROOM_INFO = 327;
@@ -407,17 +385,12 @@ export class OutgoingHeader
     // AIR 13 marketplace: 1228 cancel every own offer, 2058 clear the own sold/expired history,
     // 1551 make one offer out of several identical items.
     public static MARKETPLACE_CANCEL_ALL_OFFERS = 876;
-    public static MARKETPLACE_CLEAR_OWN_HISTORY = 65462;
     // AIR 13 club extend confirmation (ClubDiscountPromoExtension).
-    public static HABBO_CLUB_EXTEND_CONFIRM = 65427;
     // AIR 13 help: 2935 ask for my reports, 3063 appeal one of them.
-    public static GET_MY_REPORTS_STATUS = 65443;
-    public static APPEAL_REPORT = 65440;
     public static CATALOG_REQUESET_PET_BREEDS = 1137;
     public static APPROVE_NAME = 1723;
-    public static UNIT_GIVE_HANDITEM_PET = 65446;
-    public static PET_MOUNT = OutgoingHeader.PET_RIDE;
-    public static PET_SUPPLEMENT = 65388;
+    public static UNIT_GIVE_HANDITEM_PET = 3825;
+    public static PET_MOUNT = 2336;
     public static GET_BADGE_INFO = 1785;
     public static FURNITURE_GROUP_INFO = 1787;
     public static ACHIEVEMENT_RESOLUTION_OPEN = 3501;
@@ -425,15 +398,14 @@ export class OutgoingHeader
     public static REMOVE_PET_SADDLE = 1960;
     public static TOGGLE_PET_RIDING = 1830;
     public static TOGGLE_PET_BREEDING = 944;
-    public static UNSEEN_RESET_CATEGORY = 65428;
-    public static UNSEEN_RESET_ITEMS = 65459;
+    public static UNSEEN_RESET_CATEGORY = 2733;
+    public static UNSEEN_RESET_ITEMS = 1721;
     public static COMMUNITY_GOAL_VOTE_COMPOSER = 3129;
-    public static GET_PROMO_ARTICLES = OutgoingHeader.DESKTOP_NEWS;
+    public static GET_PROMO_ARTICLES = 2420;
     public static ACCEPT_QUEST = 702;
     public static ACTIVATE_QUEST = 2498;
     public static CANCEL_QUEST = 2940;
     public static FRIEND_REQUEST_QUEST_COMPLETE = 3470;
-    public static GET_COMMUNITY_GOAL_EARNED_PRIZES = 65448;
     public static GET_COMMUNITY_GOAL_HALL_OF_FAME = 2855;
     public static GET_COMMUNITY_GOAL_PROGRESS = 2904;
     public static GET_CONCURRENT_USERS_GOAL_PROGRESS = 2132;
@@ -442,7 +414,6 @@ export class OutgoingHeader
     public static GET_QUESTS = 3505;
     public static GET_SEASONAL_QUESTS_ONLY = 2620;
     public static OPEN_QUEST_TRACKER = 3512;
-    public static REDEEM_COMMUNITY_GOAL_PRIZE = 65381;
     public static REJECT_QUEST = 3830;
     public static START_CAMPAIGN = 1788;
     // AIR 13 daily tasks and reward track (client -> server); GET_REWARD_TRACKS is custom, the official client is pushed
@@ -452,13 +423,6 @@ export class OutgoingHeader
     public static CLAIM_REWARD_TRACK_PRIZE = 1069;
     public static PURCHASE_REWARD_TRACK_PREMIUM = 541;
     // Reward track staff editor (custom, 10100-10199).
-    public static GET_REWARD_TRACK_ADMIN_DATA = 10100;
-    public static SAVE_REWARD_TRACK = 10101;
-    public static SAVE_REWARD_TRACK_TASK = 10102;
-    public static SAVE_REWARD_TRACK_PRIZE = 10103;
-    public static DELETE_REWARD_TRACK_ENTITY = 10104;
-    public static SEARCH_REWARD_TRACK_FURNI = 10106;
-    public static SAVE_REWARD_TRACK_TEXTS = 10108;
     public static GET_BONUS_RARE_INFO = 3781;
     public static CRAFT = 3269;
     public static CRAFT_SECRET = 158;
@@ -485,10 +449,7 @@ export class OutgoingHeader
     public static CHECK_USERNAME = 3262;
     public static OPEN_CAMPAIGN_CALENDAR_DOOR_STAFF = 3027;
     public static OPEN_CAMPAIGN_CALENDAR_DOOR = 3048;
-    public static GET_CATALOG_PAGE_EXPIRATION = 65389;
     public static GET_CATALOG_PAGE_WITH_EARLIEST_EXP = 3873;
-    public static GET_DIRECT_CLUB_BUY_AVAILABLE = 65384;
-    public static GET_HABBO_BASIC_MEMBERSHIP_EXTEND_OFFER = 65400;
     public static GET_HABBO_CLUB_EXTEND_OFFER = 3663;
     public static GET_IS_OFFER_GIFTABLE = 3020;
     public static GET_LIMITED_OFFER_APPEARING_NEXT = 1848;
@@ -514,7 +475,6 @@ export class OutgoingHeader
     public static ROOM_COMPETITION_INIT = 3146;
     public static SUBMIT_ROOM_TO_COMPETITION = 2870;
     public static VOTE_FOR_ROOM = 1558;
-    public static GET_GIFT = 65456;
     public static RESET_PHONE_NUMBER_STATE = 3250;
     public static SET_PHONE_NUMBER_VERIFICATION_STATUS = 2313;
     public static TRY_PHONE_NUMBER = 2206;
@@ -534,9 +494,7 @@ export class OutgoingHeader
     public static CHAT_REVIEW_GUIDE_VOTE = 2793;
     public static CHAT_REVIEW_SESSION_CREATE = 3783;
     public static DELETE_PENDING_CALLS_FOR_HELP = 1665;
-    public static GET_CFH_STATUS = 65447;
-    public static GET_FAQ_CATEGORY = 65431;
-    public static GET_FAQ_TEXT = 65466;
+    public static GET_CFH_STATUS = 3464;
     public static GET_GUIDE_REPORTING_STATUS = 3228;
     public static GET_PENDING_CALLS_FOR_HELP = 1005;
     public static GET_QUIZ_QUESTIONS = 2488;
@@ -552,7 +510,6 @@ export class OutgoingHeader
     public static GUIDE_SESSION_REQUESTER_CANCELS = 3796;
     public static GUIDE_SESSION_RESOLVED = 594;
     public static POST_QUIZ_ANSWERS = 1851;
-    public static SEARCH_FAQS = 65463;
     public static POLL_ANSWER = 1229;
     public static POLL_REJECT = 966;
     public static POLL_START = 2649;
@@ -567,8 +524,6 @@ export class OutgoingHeader
     public static NEW_USER_EXPERIENCE_SCRIPT_PROCEED = 21;
     public static HANDSHAKE_INIT_DIFFIE = 827;
     public static HANDSHAKE_COMPLETE_DIFFIE = 2325;
-    public static WELCOME_OPEN_GIFT = 65450;
-    public static WELCOME_GIFT_CHANGE_EMAIL = 65397;
     public static EMAIL_GET_STATUS = 2182;
     public static EMAIL_CHANGE = 1751;
     public static APPROVE_ALL_MEMBERSHIP_REQUESTS = 106;
@@ -582,32 +537,12 @@ export class OutgoingHeader
     public static RENTABLE_EXTEND_RENT_OR_BUYOUT_FURNI = 1845;
     public static RENTABLE_GET_RENT_OR_BUYOUT_OFFER = 3359;
 
-    public static FURNITURE_PICKUP_ALL = 10017;
-
-    public static CATALOG_PRODUCT_METADATA = 10081;
-    public static CATALOG_RUNTIME_CONFIGURATION = 10082;
-
     public static DELETE_ITEM = 10018;
-    public static DELETE_PET = 10030;
-    public static DELETE_BADGE = 10031;
-
-    public static ROOM_REMOVE_BACKGROUND = 7020;
-    public static ROOM_REMOVE_PAINT = 7021;
 
 
     // Custom features — IDs 9300+ reserved
-    public static EARNINGS_REQUEST = 9308;
-    public static EARNINGS_CLAIM = 9309;
-    public static EARNINGS_CLAIM_ALL = 9310;
-    public static PRESS_KEYBIND = 9311;
-    public static GET_TRAX_EDITOR_SONGS = 9330;
-    public static TRAX_EDITOR_BUY_SONG = 9331;
-    public static TRAX_EDITOR_SAVE_SONG = 9332;
-    public static TRAX_EDITOR_DELETE_SONG = 9333;
-    public static REQUEST_MESSENGER_CONVERSATIONS = 4900;
-    public static REQUEST_MESSENGER_HISTORY = 4901;
-    public static SEND_MESSENGER_MESSAGE = 4902;
-    public static MARK_MESSENGER_READ = 4903;
+    public static INCOME_REWARD_STATUS = 3726;
+    public static INCOME_REWARD_CLAIM = 1472;
     // SnowStorm (AIR Game2 messages).
     public static GAME2LOADSTAGEREADYMESSAGE = 3294;
     public static GAME2SETUSERMOVETARGETMESSAGE = 58;
@@ -624,9 +559,6 @@ export class OutgoingHeader
     public static GAME2GETFRIENDSLEADERBOARD = 3278;
     public static GAME2GETWEEKLYLEADERBOARD = 1937;
     public static GAME2GETWEEKLYFRIENDSLEADERBOARD = 423;
-
-    public static USER_SETTINGS_PRIVACY = 9415;
-    public static REQUEST_OFFLINE_MESSAGES = 9416;
     // Trigger habbicon (client -> server). 9417 to match emulator TriggerHabbiconEvent.
     public static TRIGGER_HABBICON = 2296;
     // AIR 13 avatar editor hot looks tab (client -> server). 9360 to match emulator GetHotLooksEvent.
@@ -645,16 +577,14 @@ export class OutgoingHeader
     public static USER_UNBLOCK = 3280;
     // AIR 13 replenish respect / notification feed activation / ambassador unmute, official ids.
     public static REPLENISH_RESPECT = 2791;
-    public static ACTIVATE_NOTIFICATIONS = 65435;
     public static UNMUTE_USER = 65434;
     // AIR 13 UpdateUIFlags. The official id is 733; the emulator has always listened on 2313,
     // where the unused CLIENT_TOOLBAR_TOGGLE name was already declared, so this is its alias.
-    public static UPDATE_UI_FLAGS = OutgoingHeader.CLIENT_TOOLBAR_TOGGLE;
+    public static UPDATE_UI_FLAGS = 1365;
     // AIR 13 Discord preferences (client -> server), official ids.
     public static DISCORD_PREFERENCES = 630;
-    public static DISCORD_UPDATE_PREFERENCES = 65445;
     // AIR 13 self donation tool (client -> server), official id.
-    public static SELF_DONATION = 65452;
+    public static SELF_DONATION = 3403;
     // October AIR RecolorFurniture (package_100.class_2402), official id.
     public static RECOLOR_FURNITURE = 3284;
     // October AIR new wired editors and widgets, official ids.
@@ -674,6 +604,8 @@ export class OutgoingHeader
     public static WIRED_UI_UPDATE_CONFIGURATION = 2196;
     public static WIRED_UI_INPUT = 1372;
     public static WIRED_UI_CLOSE = 727;
+    public static COMPLETE_CINEMATIC_SPEECH = 1992;
+    public static CINEMATIC_CAMERA_SKIP = 628;
     public static WIRED_CONTRACT_GET_CONTENTS = 2361; // package_193/class_3912
     public static WIRED_CONTRACT_UPDATE = 1639; // package_193/class_3038
     public static GET_COLLECTIBLE_WALLET_ADDRESSES = 3908; // package_13/class_3120
